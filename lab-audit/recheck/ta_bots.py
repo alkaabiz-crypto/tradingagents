@@ -4,7 +4,9 @@ import sys, numpy as np, pandas as pd
 sys.path.insert(0, '/home/user/aud'); sys.path.insert(0, '/home/user/aud/indep')
 from load import load_hd
 from eng import basket
-X = load_hd('SPXUSD'); X = X['2011-06-01':]
+import os
+MKT = os.environ.get('MKT', 'SPXUSD')
+X = load_hd(MKT); X = X['2011-06-01':]
 t = X.index; ny = t.tz_localize('UTC').tz_convert('America/New_York'); mm = (ny.hour * 60 + ny.minute).values
 o, h, l, c = (X[k].values.astype(np.float64) for k in 'ohlc')
 nyd = ny.tz_localize(None).normalize()
@@ -25,6 +27,8 @@ tr = pd.concat([H_ - L_, (H_ - C_.shift()).abs(), (L_ - C_.shift()).abs()], axis
 D['atr'] = tr.rolling(14).mean(); s200 = C_.rolling(200).mean(); D['trend'] = np.sign(C_ - s200)
 D['ibs'] = (C_ - L_) / (H_ - L_)
 hh2 = H_.rolling(2).max(); ll2 = L_.rolling(2).min(); D['wr2'] = (hh2 - C_) / (hh2 - ll2) * -100
+ll5 = L_.rolling(5).min().shift(); hh5 = H_.rolling(5).max().shift(); D['lo5'] = C_ <= ll5; D['hi5'] = C_ >= hh5
+hh5w = H_.rolling(5).max(); ll5w = L_.rolling(5).min(); D['wr5'] = (hh5w - C_) / (hh5w - ll5w) * -100
 D['calm'] = ((D.atr / C_).rolling(252, min_periods=60).rank(pct=True) < 0.7)
 D['exL'] = C_ > H_.shift(); D['exS'] = C_ < L_.shift()
 D = D.dropna(subset=['atr'])
@@ -33,15 +37,19 @@ up = D.trend > 0; dn = D.trend < 0
 SIG = {
     'ibs': np.where((D.ibs < 0.2) & up, 1, 0),
     'ibs10': np.where((D.ibs < 0.1) & up, 1, 0),
+    'low5': np.where(D.lo5 & up, 1, np.where(D.hi5 & dn, -1, 0)),
+    'wr5_90calm': np.where(D.calm & (D.wr5 < -90) & up, 1, 0),
     'wr80calm': np.where(D.calm & (D.wr2 < -80) & up, 1, np.where(D.calm & (D.wr2 > -20) & dn, -1, 0)),
 }
 BOTS = {
+    'US500 5-day-low DCA':       dict(sig='low5', step=0.25, stepm=1.0, lots=[0.14, 0.21], tp=0.3, stop=0.0, exit='5day', win='once', addm=1),
+    'USTEC %R5-90 calm DCA':     dict(sig='wr5_90calm', step=0.6, stepm=1.0, lots=[0.05, 0.10], tp=0.3, stop=1.5, exit='none', win='day', addm=1),
     'A  %R2-80 calm DCA':        dict(sig='wr80calm', step=0.15, stepm=1.0, lots=[0.14, 0.21, 0.32], tp=0.5, stop=3.0, exit='sigoff', win='once', addm=0),
     'B  %R2-80 calm 5-day DCA':  dict(sig='wr80calm', step=0.6, stepm=1.5, lots=[0.14, 0.28], tp=0.5, stop=3.0, exit='5day', win='once', addm=0),
     'IBS long DCA':              dict(sig='ibs', step=0.25, stepm=1.5, lots=[0.14, 0.14, 0.14], tp=0.5, stop=0.0, exit='sigoff', win='once', addm=0),
     'IBS<0.1 all-day DCA':       dict(sig='ibs10', step=0.4, stepm=1.0, lots=[0.14, 0.28], tp=0.5, stop=3.0, exit='5day', win='day', addm=1),
 }
-SPREAD, SLIP = 0.40, 0.10
+SPREAD, SLIP = (1.12, 0.30) if MKT == 'NSXUSD' else (0.40, 0.10)
 decs = D.dec.values; dok = D.dec_ok.values; atr = D.atr.values; trn = D.trend.values; exL = D.exL.values; exS = D.exS.values
 P_NOW = c[-1]
 # trend sign valid at each minute = trend of the latest decision at/before it
@@ -79,6 +87,7 @@ def stats(R, a, b_, col='spnl', wcol='sworst'):
 if __name__ == '__main__':
     allR = {}
     for nm, b in BOTS.items():
+        if ('USTEC' in nm) != (MKT == 'NSXUSD'): continue
         R = run(b); allR[nm] = R
         p1 = stats(R, '2012-01-01', '2024-01-01'); p2 = stats(R, '2024-01-01', '2026-12-01')
         r1 = stats(R, '2012-01-01', '2024-01-01', 'pnl', 'worst')
@@ -86,4 +95,4 @@ if __name__ == '__main__':
         print('   by year:', R.groupby(R.t1.dt.year).spnl.sum().round(0).astype(int).to_dict())
         for sm in (2.0,):
             pass
-    pd.to_pickle(allR, '/home/user/aud/indep/ta_res.pkl')
+    pd.to_pickle(allR, f'/home/user/aud/indep/ta_res_{MKT}.pkl')

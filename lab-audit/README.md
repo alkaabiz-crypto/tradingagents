@@ -43,3 +43,9 @@ This uses my own engine (research/audit_recheck/), my own data load and daily ba
 | IBS<0.1 all-day | +$93, $245 | +$304, $97 | drop $245, 2025 +415: REPRODUCED (2024 +140, 2026 +245) |
 With 3x costs and entering 2 minutes late, each bot stays positive and the drops move by at most about $35.
 All 4 together on one $1,000 account: 2012-23 worst drop between $440 (closed baskets) and $800 (every open basket at its worst), which FAILS $300. 2024+ is +$1,080/yr with a $134-289 drop. IBS pair alone pre-2024: $253-531. A+B alone: $252-496. So run one bot per $1,000, not all on one account.
+
+## Re-check of the newest claims (Nov 29 2026, 23:45 UTC). Same independent engine, today's prices; the data check passed.
+- **US500 5-day-low DCA** (0.14 + 0.21 at 0.25 ATR, TP 0.3 ATR, 5-day cap): 2012-23 +$963 ($80/yr), drop $157; 2024+ +$344 ($120/yr), drop $114. REPRODUCED exactly. Not stated in the claim: 2012 lost $69 and 2023 lost $10.
+- **USTEC %R5-90 calm** alone: 2012-23 $91/yr, drop $210; 2024+ $195/yr, drop $124. 2014 lost $37.
+- **$1,000 pair, USTEC %R5-90 calm + US500 IBS<0.1 all-day:** no losing year 2012-2026 (REPRODUCED). 2024 +350, 2025 +574, 2026 +434 to 13 Nov (claimed 405/589/471). 2012-26 $245/yr; since 2024 $499/yr. Worst drop $182 (closed baskets) to $392 (both bots at their worst on the same day). The claimed $251 sits in that range, but the extreme case breaks $300.
+- **10,000 AED four-bot set (A + USTEC %R5 + IBS long + IBS<0.1):** no losing year (REPRODUCED). 2024 +864, 2025 +1,267, 2026 +931 (claimed 919/1,282/968). 2012-26 $593/yr, since 2024 $1,098/yr. Worst drop $393-734; the claimed $524 sits in that range. $734 is 27% of 10,000 AED.
