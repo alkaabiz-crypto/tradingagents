@@ -32,3 +32,14 @@ histdata 1-min data was downloaded fresh and loaded as New York local time with 
 
 ## Still open (needs Hazza's PC)
 - Exness's own BTC/ETH D1 bars and spreads at 00:00 UTC have not been checked. They decide which feed (Yahoo or Binance) the Exness price is closer to. Export them from MT5 when the PC is on.
+
+## Independent re-check of the 4 US500 DCA bots (Nov 29 2026, 23:00 UTC)
+This uses my own engine (research/audit_recheck/), my own data load and daily bars, today's-price sizing, Exness 0.40 spread plus 0.10 slippage per fill, and adverse same-bar fills (stop or add before TP, no TP in a bar that added). The data check passed.
+| Bot | 2012-23 $/yr, worst drop | 2024+ $/yr, worst drop | Claimed |
+|---|---|---|---|
+| A %R2-80 calm | +$164, $266 | +$368, $84 (2024 +320, 2025 +419, 2026 +316; only 2017 -34) | drop $266/$84, 2024 +320, 2025 +418, 2026 +305: REPRODUCED |
+| B %R2-80 calm 5-day | +$107, $169 | +$176, $58 | $169/$58, 152/214/132: REPRODUCED |
+| IBS long | +$125, $258 | +$230, $194 | drop $258, 194/274/181: REPRODUCED, but 2023 was -$129, so "every year green" is wrong |
+| IBS<0.1 all-day | +$93, $245 | +$304, $97 | drop $245, 2025 +415: REPRODUCED (2024 +140, 2026 +245) |
+With 3x costs and entering 2 minutes late, each bot stays positive and the drops move by at most about $35.
+All 4 together on one $1,000 account: 2012-23 worst drop between $440 (closed baskets) and $800 (every open basket at its worst), which FAILS $300. 2024+ is +$1,080/yr with a $134-289 drop. IBS pair alone pre-2024: $253-531. A+B alone: $252-496. So run one bot per $1,000, not all on one account.
