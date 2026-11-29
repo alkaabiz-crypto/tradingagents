@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 134** (+60 energy residual, 2026-11-28) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 158** (+60 energy residual 2026-11-28, +24 turn of month 2026-11-29) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -581,3 +581,13 @@ Luck bar t >= 3.76 for 60. Best: COP 1-day reversal long, +43 bp a trade post-20
 only 2 of 60 cleared the basic period/cost gates, none came near the bar. Pattern: buying the stock after it LAGS oil
 (long residual) is mostly positive since 2020 but lost in 2014-19, so it is not stable. Shorting after it runs ahead,
 and residual momentum, do nothing. Verdict: FAIL, no paper sleeve. Rules tried: 134.
+
+## 2026-11-29 — Turn of the month (smallwins/turn_of_month.py, 24 systems): 0 PASS, one lead
+Academic idea (Lakonishok & Smidt 1988; McConnell & Xu 2008): returns bunch in the last day + first 3 days of a month.
+8 markets x 3 windows, long, Exness spread, swap-free. Luck bar t >= 3.53 for 24.
+- Lead: GLD first 3 trading days of the month: +46 bp a trade post-2014 (OOS +32, HOLDOUT +59, win 56%), t 3.26:
+  close to but BELOW the bar, and it lost before 2014 (-0.6 bp), so it is not stable. Not a sleeve; re-check in 2027.
+- BTC: +215 bp per 4-day window (t 2.6) but BTC's normal 4-day drift is large too; fails the bar.
+- US indexes: positive (+22 to +31 bp, t 1.4-1.9) as the papers say, but too weak at this sample size.
+- The LAST day of the month is NOT good any more: negative in 7 of 8 markets since 2014 (opposite of the 1980s papers).
+- Oil (USO, XLE): nothing. Rules tried: 158.
