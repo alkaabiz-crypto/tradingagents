@@ -27,12 +27,16 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-11-27,,CVX,Hold,NONE,4.4514,,,,,no trade,,,gemini
 2026-11-27,,COP,Hold,NONE,3.6521,,,,,no trade,,,gemini
 2026-11-27,,OXY,Hold,NONE,1.5615,,,,,no trade,,,gemini
-2026-11-27,,XLE,error,NONE,1.3932,,,,,no trade,,,none
 2026-11-27,,USO,Hold,NONE,4.7536,,,,,no trade,,,gemini
 2026-11-27,,SPY,Hold,NONE,17.1114,,,,,no trade,,,gemini
 2026-11-27,,QQQ,Hold,NONE,23.3186,,,,,no trade,,,gemini
-2026-11-27,,IWM,error,NONE,6.2864,,,,,no trade,,,none
-2026-11-27,,GLD,error,NONE,8.9229,,,,,no trade,,,none
-2026-11-27,,SLV,error,NONE,1.9564,,,,,no trade,,,none
-2026-11-27,,LLY,error,NONE,38.4071,,,,,no trade,,,none
-2026-11-27,,NVDA,error,NONE,15.3529,,,,,no trade,,,none
+2026-11-27,,XLE,Buy,LONG,1.3936,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,IWM,Sell,SHORT,6.2879,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,GLD,Sell,SHORT,8.925,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,SLV,Sell,SHORT,1.9571,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,LLY,Buy,LONG,38.4071,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,NVDA,Buy,LONG,15.3529,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,AAPL,Sell,SHORT,7.7736,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,MSFT,Underweight,SHORT,16.8943,,,,,open,,,mistral codestral+ministral14b
+2026-11-27,,AMZN,Hold,NONE,10.8329,,,,,no trade,,,mistral codestral+ministral14b
+2026-11-27,,TSLA,Buy,LONG,20.1129,,,,,open,,,mistral codestral+ministral14b
