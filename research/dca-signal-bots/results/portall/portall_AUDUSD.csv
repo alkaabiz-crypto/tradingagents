@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+AUDUSD,A %R2-80 calm,33 dd360 n222 w80%,beat False,22 dd169 n61 w80%,beat False,0.0%,3/6,14:0 15:67 16:-78 17:-243 18:146 19:-51 20:18 21:62 22:-60 23:26 24:-100 25:93 26:29,False
+AUDUSD,B %R2-80 calm 5-day,-3 dd235 n218 w81%,beat False,-27 dd77 n62 w81%,beat False,0.0%,4/6,14:-20 15:24 16:-121 17:-58 18:61 19:-14 20:12 21:19 22:38 23:48 24:-30 25:27 26:-24,False
+AUDUSD,U %R5-90 calm,45 dd57 n100 w92%,beat False,75 dd61 n73 w93%,beat True,0.0%,5/6,14:3 15:0 16:55 17:-2 18:0 19:0 20:8 21:10 22:-21 23:-8 24:-29 25:89 26:15,False
+AUDUSD,I IBS long,119 dd151 n126 w81%,beat False,48 dd109 n62 w84%,beat False,0.0%,4/4,14:-35 15:0 16:87 17:34 18:7 19:2 20:87 21:14 22:-56 23:-21 24:-24 25:23 26:49,False
+AUDUSD,T IBS<0.1 all-day,172 dd131 n103 w83%,beat False,21 dd72 n63 w83%,beat False,0.0%,6/6,14:-20 15:0 16:114 17:41 18:15 19:2 20:118 21:-13 22:-22 23:-63 24:-25 25:33 26:13,False
+AUDUSD,W Turnaround Tue,50 dd76 n130 w82%,beat False,-131 dd140 n61 w74%,beat False,0.0%,5/6,14:-30 15:0 16:46 17:-17 18:20 19:0 20:40 21:12 22:-5 23:-14 24:-124 25:39 26:-60,False
+AUDUSD,D 2-signal dip,111 dd109 n109 w82%,beat False,-46 dd75 n48 w83%,beat False,0.0%,6/6,14:-6 15:0 16:40 17:16 18:2 19:2 20:43 21:41 22:3 23:-30 24:-26 25:0 26:-20,False
+AUDUSD,Q 3-signal quick dip,-23 dd62 n229 w88%,beat False,-27 dd44 n116 w86%,beat False,0.0%,0/4,14:-1 15:0 16:-1 17:9 18:0 19:0 20:19 21:-4 22:-31 23:-14 24:-14 25:1 26:-15,False
+AUDUSD,L 5-day low,434 dd75 n171 w94%,beat True,-29 dd95 n43 w84%,beat False,0.0%,4/4,14:54 15:56 16:103 17:-37 18:71 19:8 20:25 21:55 22:119 23:-22 24:-53 25:9 26:11,False

@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+ETH,A %R2-80 calm,-455 dd537 n102 w75%,beat False,-613 dd1055 n77 w73%,beat False,0.0%,0/6,20:-159 21:-223 22:20 23:-144 24:-510 25:-366 26:264,False
+ETH,B %R2-80 calm 5-day,-147 dd335 n106 w79%,beat False,-55 dd344 n79 w82%,beat False,0.0%,1/6,20:-85 21:-132 22:12 23:58 24:-220 25:19 26:147,False
+ETH,U %R5-90 calm,-40 dd169 n37 w92%,beat False,-85 dd93 n16 w81%,beat False,0.0%,0/6,20:10 21:-47 22:0 23:-3 24:8 25:-93 26:0,False
+ETH,I IBS long,398 dd456 n86 w90%,beat False,-97 dd267 n48 w77%,beat False,0.0%,0/4,20:-149 21:354 22:0 23:167 24:-61 25:-68 26:31,False
+ETH,T IBS<0.1 all-day,-260 dd536 n54 w78%,beat False,-195 dd285 n27 w63%,beat False,0.0%,0/6,20:-120 21:-205 22:0 23:50 24:35 25:-226 26:-4,False
+ETH,W Turnaround Tue,-22 dd298 n105 w82%,beat False,29 dd191 n43 w74%,beat False,0.0%,1/6,20:-42 21:15 22:-121 23:110 24:33 25:37 26:-40,False
+ETH,D 2-signal dip,98 dd177 n59 w81%,beat False,-135 dd228 n28 w79%,beat False,0.0%,5/6,20:77 21:23 22:-107 23:79 24:-105 25:-70 26:39,False
+ETH,Q 3-signal quick dip,17 dd78 n137 w85%,beat False,-23 dd74 n62 w85%,beat False,0.0%,3/4,20:5 21:11 22:-11 23:3 24:0 25:-24 26:0,False
+ETH,L 5-day low,204 dd157 n81 w89%,beat False,-1 dd235 n65 w86%,beat False,0.0%,3/4,20:86 21:161 22:28 23:-93 24:-93 25:48 26:44,False

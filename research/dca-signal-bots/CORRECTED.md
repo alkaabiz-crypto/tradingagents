@@ -59,3 +59,10 @@ Data audit passed for every market used (FRA40 now passes; STOXX50, AUS200, HK50
   quick-exit family is weaker than D, so D stays the main pick.
 - USTEC 0/16, UK100 0/12, JP225 0/12, GER40 0/12, FRA40 0/12, silver 0/12.
 - Gold IBS same-day variants pass (remote/metals_oil/) but are no better than bot G and most profit is 2025-26.
+
+## Rule port to every market (Nov 30, code/portall.py, results/portall/)
+The 9 paper rules (A, B, U, I, T, W, D, Q, L), unchanged in ATR units at min lots, on 15 audited markets.
+Pass only where they were found: US500 (A, I, W, D; B, L, Q borderline on one baseline with a 2014 start) and USTEC (U).
+GER40, UK100, JP225, FRA40, gold, silver, EURUSD, GBPUSD, USDJPY, AUDUSD, BTC, ETH: 0 pass. Most are profitable but
+either the drop is too big (USTEC I/T/W, gold, silver, JP225) or they do not beat random days (FX, UK100).
+Closest miss: USDJPY D 2-signal dip (2014-23 +$413 drop $135, 2024+ +$151 drop $84) fails only the 2024+ random-day test.

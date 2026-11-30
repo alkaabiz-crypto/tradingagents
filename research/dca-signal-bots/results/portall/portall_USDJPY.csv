@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+USDJPY,A %R2-80 calm,312 dd360 n201 w80%,beat False,388 dd353 n57 w91%,beat False,0.0%,0/6,14:-169 15:68 16:161 17:-177 18:-1 19:117 20:89 21:59 22:98 23:22 24:-257 25:444 26:201,False
+USDJPY,B %R2-80 calm 5-day,-212 dd330 n199 w80%,beat False,150 dd126 n55 w87%,beat False,0.0%,2/6,14:-27 15:-26 16:-64 17:-70 18:3 19:57 20:1 21:9 22:-30 23:-61 24:-72 25:152 26:70,False
+USDJPY,U %R5-90 calm,66 dd118 n141 w91%,beat False,-5 dd56 n36 w92%,beat False,0.0%,3/6,14:57 15:-24 16:0 17:15 18:25 19:-3 20:8 21:4 22:-39 23:17 24:-24 25:19 26:-2,False
+USDJPY,I IBS long,279 dd340 n167 w86%,beat False,-60 dd278 n31 w81%,beat False,0.0%,1/4,14:36 15:69 16:10 17:26 18:41 19:-7 20:-192 21:107 22:62 23:106 24:-117 25:24 26:33,False
+USDJPY,T IBS<0.1 all-day,-3 dd274 n134 w83%,beat False,-217 dd355 n25 w68%,beat False,0.0%,1/6,14:-24 15:-41 16:0 17:79 18:35 19:-9 20:0 21:62 22:-192 23:86 24:-181 25:-103 26:54,False
+USDJPY,W Turnaround Tue,-220 dd479 n191 w81%,beat False,-190 dd321 n49 w82%,beat False,0.0%,0/6,14:-27 15:68 16:31 17:50 18:-157 19:-17 20:-38 21:21 22:-120 23:-27 24:-163 25:-29 26:-14,False
+USDJPY,D 2-signal dip,413 dd135 n137 w86%,beat True,151 dd84 n30 w90%,beat False,0.0%,6/6,14:48 15:56 16:3 17:29 18:53 19:-8 20:-4 21:80 22:31 23:103 24:23 25:75 26:53,False
+USDJPY,Q 3-signal quick dip,9 dd76 n303 w88%,beat False,34 dd33 n59 w93%,beat False,0.0%,3/4,14:7 15:-10 16:0 17:-26 18:1 19:-5 20:-1 21:15 22:-10 23:35 24:-6 25:22 26:16,False
+USDJPY,L 5-day low,27 dd208 n170 w88%,beat False,51 dd137 n55 w93%,beat False,0.0%,4/4,14:33 15:-10 16:-109 17:82 18:22 19:-10 20:-58 21:-1 22:89 23:-6 24:-17 25:121 26:-53,False

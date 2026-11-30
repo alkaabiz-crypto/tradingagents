@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+BTC,A %R2-80 calm,-2536 dd2942 n111 w73%,beat False,141 dd1398 n77 w81%,beat False,5.3%,0/6,20:-1298 21:-771 22:-50 23:-416 24:-903 25:250 26:794,False
+BTC,B %R2-80 calm 5-day,-1743 dd1885 n111 w78%,beat False,-190 dd685 n79 w80%,beat False,1.1%,0/6,20:-680 21:-694 22:-145 23:-223 24:-350 25:21 26:139,False
+BTC,U %R5-90 calm,-194 dd368 n71 w86%,beat False,-101 dd264 n49 w86%,beat False,0.0%,1/6,20:-22 21:132 22:0 23:-304 24:-20 25:-150 26:69,False
+BTC,I IBS long,-541 dd1386 n64 w77%,beat False,541 dd595 n56 w82%,beat False,1.4%,0/4,20:-445 21:144 22:0 23:-80 24:327 25:64 26:151,False
+BTC,T IBS<0.1 all-day,-187 dd654 n56 w82%,beat False,-210 dd504 n37 w70%,beat False,0.8%,0/6,20:-22 21:63 22:0 23:-227 24:-305 25:6 26:89,False
+BTC,W Turnaround Tue,-353 dd1360 n103 w83%,beat False,398 dd279 n58 w84%,beat False,0.6%,0/6,20:145 21:-457 22:0 23:-110 24:270 25:71 26:30,False
+BTC,D 2-signal dip,-696 dd1034 n58 w79%,beat False,-4 dd460 n45 w84%,beat False,0.8%,0/6,20:-210 21:-419 22:0 23:36 24:-219 25:63 26:152,False
+BTC,Q 3-signal quick dip,276 dd151 n149 w89%,beat False,77 dd254 n122 w89%,beat False,0.0%,4/4,20:26 21:223 22:0 23:27 24:-27 25:83 26:21,False
+BTC,L 5-day low,439 dd530 n85 w92%,beat False,694 dd261 n62 w90%,beat True,0.6%,0/4,20:229 21:234 22:238 23:-262 24:300 25:178 26:215,False

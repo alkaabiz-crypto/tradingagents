@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+EURUSD,A %R2-80 calm,769 dd594 n227 w85%,beat False,226 dd133 n69 w80%,beat False,0.0%,0/6,14:118 15:-219 16:-190 17:325 18:380 19:121 20:132 21:-66 22:12 23:92 24:44 25:128 26:47,False
+EURUSD,B %R2-80 calm 5-day,218 dd340 n226 w84%,beat False,43 dd107 n65 w78%,beat False,0.0%,3/6,14:52 15:-148 16:-84 17:147 18:69 19:44 20:70 21:-10 22:27 23:19 24:45 25:71 26:-79,False
+EURUSD,U %R5-90 calm,-163 dd229 n122 w88%,beat False,49 dd83 n64 w94%,beat False,0.0%,0/6,14:4 15:-36 16:-73 17:6 18:-30 19:0 20:-0 21:-40 22:0 23:8 24:26 25:-3 26:24,False
+EURUSD,I IBS long,108 dd230 n145 w83%,beat False,173 dd61 n53 w81%,beat False,0.0%,4/4,14:41 15:-95 16:29 17:186 18:24 19:0 20:99 21:-114 22:20 23:-85 24:34 25:152 26:22,False
+EURUSD,T IBS<0.1 all-day,343 dd171 n148 w84%,beat False,133 dd52 n58 w79%,beat False,0.0%,6/6,14:3 15:12 16:94 17:171 18:-12 19:0 20:-11 21:22 22:36 23:29 24:-6 25:167 26:-25,False
+EURUSD,W Turnaround Tue,160 dd125 n120 w85%,beat False,22 dd92 n54 w80%,beat False,0.0%,6/6,14:-2 15:-45 16:27 17:128 18:-35 19:0 20:30 21:-7 22:5 23:58 24:-44 25:120 26:-55,False
+EURUSD,D 2-signal dip,185 dd206 n119 w82%,beat False,128 dd56 n46 w76%,beat False,0.0%,6/6,14:40 15:-75 16:23 17:185 18:-65 19:0 20:64 21:29 22:26 23:-46 24:38 25:83 26:7,False
+EURUSD,Q 3-signal quick dip,31 dd72 n271 w90%,beat False,24 dd28 n101 w86%,beat False,0.0%,4/4,14:10 15:-23 16:-2 17:46 18:-4 19:0 20:-1 21:12 22:18 23:-25 24:8 25:18 26:-3,False
+EURUSD,L 5-day low,401 dd136 n164 w93%,beat True,-48 dd138 n52 w83%,beat False,0.0%,4/4,14:40 15:62 16:84 17:3 18:-17 19:66 20:-19 21:24 22:118 23:35 24:-1 25:-36 26:-12,False

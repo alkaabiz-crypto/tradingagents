@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+GBPUSD,A %R2-80 calm,70 dd657 n218 w81%,beat False,-136 dd327 n67 w81%,beat False,0.0%,0/6,14:81 15:-250 16:239 17:-70 18:-64 19:-405 20:198 21:-23 22:46 23:270 24:55 25:-282 26:91,False
+GBPUSD,B %R2-80 calm 5-day,-12 dd533 n214 w82%,beat False,-95 dd210 n65 w78%,beat False,0.0%,1/6,14:34 15:-195 16:24 17:-43 18:-75 19:-158 20:38 21:131 22:23 23:174 24:90 25:-128 26:-58,False
+GBPUSD,U %R5-90 calm,-60 dd212 n138 w89%,beat False,154 dd45 n68 w94%,beat False,0.0%,1/6,14:8 15:-115 16:0 17:20 18:-56 19:19 20:37 21:-21 22:0 23:50 24:72 25:121 26:-39,False
+GBPUSD,I IBS long,-502 dd986 n150 w79%,beat False,8 dd142 n62 w82%,beat False,0.1%,0/4,14:23 15:-134 16:0 17:34 18:-271 19:-241 20:-79 21:26 22:25 23:115 24:10 25:56 26:-58,False
+GBPUSD,T IBS<0.1 all-day,92 dd301 n121 w83%,beat False,16 dd118 n61 w84%,beat False,0.0%,3/6,14:7 15:-109 16:0 17:160 18:-103 19:-26 20:-63 21:63 22:-32 23:196 24:-33 25:40 26:10,False
+GBPUSD,W Turnaround Tue,354 dd274 n177 w82%,beat False,-240 dd277 n48 w69%,beat False,0.0%,5/6,14:22 15:-90 16:0 17:99 18:43 19:-84 20:10 21:155 22:25 23:175 24:-142 25:75 26:-172,False
+GBPUSD,D 2-signal dip,85 dd411 n132 w80%,beat False,-10 dd151 n58 w83%,beat False,0.0%,1/6,14:17 15:-203 16:0 17:128 18:-139 19:-118 20:143 21:60 22:0 23:197 24:81 25:-41 26:-50,False
+GBPUSD,Q 3-signal quick dip,-77 dd163 n282 w88%,beat False,30 dd49 n117 w90%,beat False,0.0%,0/4,14:-5 15:-31 16:0 17:16 18:-78 19:-32 20:55 21:18 22:0 23:-19 24:27 25:-3 26:6,False
+GBPUSD,L 5-day low,533 dd202 n186 w90%,beat True,-6 dd92 n54 w87%,beat False,0.0%,4/4,14:53 15:96 16:-2 17:111 18:17 19:-6 20:-105 21:40 22:190 23:131 24:25 25:-25 26:-7,False

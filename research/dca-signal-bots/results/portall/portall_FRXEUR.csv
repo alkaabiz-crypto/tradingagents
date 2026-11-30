@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+FRXEUR,A %R2-80 calm,-202 dd1027 n195 w79%,beat False,193 dd377 n66 w82%,beat False,0.0%,0/6,15:-198 16:456 17:309 18:-418 19:-176 20:-125 21:3 22:69 23:-202 24:257 25:186 26:-250,False
+FRXEUR,B %R2-80 calm 5-day,5 dd611 n190 w86%,beat False,80 dd169 n63 w89%,beat False,0.0%,0/6,15:-147 16:408 17:269 18:-362 19:-94 20:77 21:29 22:-36 23:-211 24:103 25:15 26:-37,False
+FRXEUR,U %R5-90 calm,43 dd230 n173 w89%,beat False,-140 dd192 n75 w87%,beat False,0.0%,3/6,15:-91 16:-14 17:109 18:-68 19:-23 20:-80 21:89 22:28 23:75 24:-0 25:-29 26:-111,False
+FRXEUR,I IBS long,-317 dd1196 n193 w85%,beat False,118 dd170 n74 w80%,beat False,0.2%,0/4,15:-77 16:92 17:255 18:-288 19:189 20:-878 21:248 22:150 23:-67 24:105 25:117 26:-104,False
+FRXEUR,T IBS<0.1 all-day,-5 dd444 n163 w87%,beat False,-240 dd386 n84 w82%,beat False,0.0%,0/6,15:-50 16:117 17:243 18:-106 19:34 20:-102 21:174 22:23 23:-403 24:68 25:-120 26:-189,False
+FRXEUR,W Turnaround Tue,653 dd297 n191 w92%,beat False,-119 dd223 n72 w88%,beat False,0.0%,5/6,15:383 16:-17 17:154 18:-51 19:17 20:-40 21:152 22:126 23:-94 24:27 25:53 26:-199,False
+FRXEUR,D 2-signal dip,-48 dd340 n164 w84%,beat False,-108 dd238 n61 w79%,beat False,0.0%,1/6,15:-188 16:69 17:214 18:-197 19:49 20:-56 21:46 22:46 23:-83 24:9 25:17 26:-135,False
+FRXEUR,Q 3-signal quick dip,-237 dd484 n383 w87%,beat False,-85 dd125 n129 w84%,beat False,0.0%,0/4,15:-67 16:32 17:64 18:-95 19:-18 20:-268 21:101 22:14 23:-28 24:-2 25:11 26:-94,False
+FRXEUR,L 5-day low,372 dd461 n159 w94%,beat False,-225 dd408 n55 w93%,beat False,0.0%,0/4,15:-33 16:358 17:70 18:-95 19:86 20:-352 21:53 22:204 23:55 24:1 25:-275 26:49,False
