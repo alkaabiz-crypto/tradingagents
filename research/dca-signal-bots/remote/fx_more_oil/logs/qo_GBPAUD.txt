@@ -1,0 +1,17 @@
+GBPAUD 2500 pre pass 1148 also post ok 928 rankcorr 0.37
+              n  thr  dirm   win  step  stepm  ne   am   tp  stop      exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+1368       low5    0  long   day   0.0    2.0   3  1.0  0.0   0.0      2day     1  none    902.0   178.0    371    307     130.0     72.0      79      62
+1803       wr10    0  long  once   0.0    2.0   3  2.0  0.0   0.0    sigoff     0  calm    827.0   197.0     75     72      73.0     23.0      12      12
+1720      ibs10    0  both   day   0.0    2.0   3  2.0  0.0   3.0      2day     1  none    774.0   276.0    528    432      79.0    128.0     166     132
+2048       low5    0  both  once   0.0    1.0   2  2.0  0.0   2.0   nextdec     0  calm    710.0   223.0    162    136     154.0     77.0      46      40
+691        rsi3    0  both  once   0.0    1.0   3  2.0  0.0   3.0    sigoff     0  none    685.0   180.0    185    184      39.0    122.0      38      37
+721        wr10    0  both   day   0.0    2.0   3  2.0  0.0   0.0      2day     1  calm    664.0   273.0    473    425      89.0    136.0     103      92
+1378       rsi3    0  long  once   0.0    1.0   3  2.0  0.0   0.0    sigoff     0  none    650.0   285.0     83     75     111.0     95.0      13      12
+1006        wr2    0  long   day   0.0    1.0   2  2.0  0.0   3.0      2day     0  calm    632.0   162.0    268    221     153.0    115.0      68      55
+1961   turn_tue    0  both  once   0.0    2.0   3  2.0  0.0   3.0    sigoff     0  none    623.0   265.0    168    166     143.0     16.0      42      42
+75          ibs    0  both  once   0.0    2.0   2  2.0  0.0   3.0  nextopen     0  calm    611.0   103.0    358    329      44.0     85.0      92      86
+1423   turn_tue    0  both  once   0.0    2.0   3  2.0  0.0   0.0    sigoff     0  none    598.0   281.0    169    169      85.0      8.0      42      42
+124    ibs_rsi2    0  both  once   0.0    2.0   2  2.0  0.0   1.0   nextdec     1  none    597.0    69.0    307    296      94.0     40.0      64      63
+2186       low5    0  long   day   0.0    2.0   2  2.0  0.0   3.0  nextopen     0  none    590.0   258.0    471    360     131.0     71.0      98      74
+2122  connorsR3    0  long  once   0.0    1.0   3  2.0  0.0   1.0   nextdec     1  none    590.0   149.0    134    128      16.0    126.0      27      25
+531         ibs    0  both  once   0.0    1.0   3  2.0  0.0   1.0   nextdec     0  none    572.0   297.0    543    508     121.0    136.0     129     122

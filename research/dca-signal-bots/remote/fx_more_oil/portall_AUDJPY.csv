@@ -1,0 +1,10 @@
+market,bot,pre,pre_base,post,post_base,wk_dd>300,neigh,years,PASS
+AUDJPY,A %R2-80 calm,133 dd646 n185 w82%,beat False,239 dd133 n59 w86%,beat False,0.0%,0/6,15:164 16:-39 17:-134 18:3 19:-72 20:-117 21:-2 22:38 23:290 24:11 25:267 26:-41,False
+AUDJPY,B %R2-80 calm 5-day,233 dd127 n181 w83%,beat False,189 dd60 n58 w88%,beat False,0.0%,6/6,15:44 16:12 17:-23 18:50 19:-20 20:6 21:46 22:54 23:57 24:22 25:158 26:7,False
+AUDJPY,U %R5-90 calm,-9 dd73 n117 w90%,beat False,-32 dd67 n33 w85%,beat False,0.0%,1/6,15:0 16:7 17:-5 18:-28 19:0 20:-2 21:35 22:-8 23:-7 24:-18 25:5 26:-19,False
+AUDJPY,I IBS long,-80 dd281 n128 w79%,beat False,-11 dd288 n39 w90%,beat False,0.0%,2/4,15:-64 16:7 17:-26 18:-68 19:0 20:22 21:69 22:-70 23:76 24:-124 25:50 26:61,False
+AUDJPY,T IBS<0.1 all-day,218 dd108 n103 w84%,beat False,-103 dd200 n26 w73%,beat False,0.0%,6/6,15:-31 16:-10 17:33 18:0 19:0 20:45 21:44 22:75 23:63 24:-96 25:-39 26:32,False
+AUDJPY,W Turnaround Tue,-191 dd287 n127 w79%,beat False,-65 dd129 n56 w82%,beat False,0.0%,0/6,15:-42 16:-8 17:-13 18:-0 19:0 20:-100 21:-41 22:142 23:-88 24:-70 25:45 26:-42,False
+AUDJPY,D 2-signal dip,-338 dd462 n98 w77%,beat False,9 dd67 n38 w82%,beat False,0.0%,0/6,15:-38 16:1 17:-58 18:-59 19:0 20:-47 21:28 22:-182 23:66 24:-13 25:62 26:-43,False
+AUDJPY,Q 3-signal quick dip,-110 dd139 n211 w85%,beat False,-87 dd116 n82 w85%,beat False,0.0%,0/4,15:8 16:-5 17:-34 18:-23 19:0 20:-37 21:7 22:-28 23:2 24:-54 25:8 26:-44,False
+AUDJPY,L 5-day low,107 dd129 n153 w88%,beat False,-12 dd119 n44 w91%,beat False,0.0%,3/4,15:-8 16:-19 17:-9 18:2 19:-39 20:108 21:-56 22:66 23:62 24:-76 25:70 26:-7,False

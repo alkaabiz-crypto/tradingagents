@@ -1,0 +1,22 @@
+EURAUD picked-on-2012-19 top20: 2020-26 pnl median 163 min -234 share dd<=300 0.95 | all configs median 28 | calm share in top20 0.1
+             n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+2420       wr2    0  long  none  616.0  117.0  235.0  158.0
+1800     ibs10    0  both  none  373.0   98.0  239.0  142.0
+766      ibs10    0  long  none  331.0  101.0  204.0  181.0
+23         wr2    0  long  none  297.0   78.0  248.0   61.0
+1752       ibs    0  long  none  353.0  121.0  308.0   98.0
+2170     ibs10    0  long  none  276.0   46.0  165.0   79.0
+1655       wr2    0  both  none  270.0   35.0  201.0   70.0
+772      ibs10    0  both  calm  268.0   34.0   71.0   70.0
+1247   fri_dip    0  long  none  321.0  127.0 -234.0  315.0
+1941       wr2    0  long  none  248.0   52.0  144.0   71.0
+1472     ibs10    0  both  none  248.0   93.0  112.0  192.0
+760        wr2    0  both  none  237.0   99.0  161.0  123.0
+2257     ibs10    0  long  none  236.0   28.0  164.0   50.0
+1651       wr2    0  long  none  229.0   30.0  110.0   61.0
+1152  turn_tue    0  both  none  229.0   73.0   -6.0  159.0
+770        wr2    0  long  none  222.0   36.0  129.0   54.0
+1845   fri_dip    0  both  none  222.0  102.0  262.0   37.0
+1249     ibs10    0  both  none  203.0   43.0   21.0   77.0
+321        wr2    0  both  none  203.0   75.0  200.0   63.0
+699      ibs10    0  both  calm  200.0   34.0  131.0   65.0

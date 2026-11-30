@@ -1,0 +1,17 @@
+AUDJPY 2500 pre pass 480 also post ok 279 rankcorr 0.31
+              n  thr  dirm   win  step  stepm  ne   am   tp  stop    exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+2397       rsi2    0  long  once   0.0    2.0   3  2.0  0.0   3.0  sigoff     1  none    471.0   238.0    101     97     -73.0    455.0      38      35
+1984    fri_dip    0  both  once   0.0    2.0   3  2.0  0.0   0.0  sigoff     0  none    414.0   145.0    109    108    -752.0   1392.0      32      31
+2023       wr10    0  long  once   0.0    2.0   3  2.0  0.0   0.0  sigoff     0  calm    380.0   123.0     46     45    -898.0   1518.0      12      11
+2406    fri_dip    0  long  once   0.0    1.0   3  2.0  0.0   1.0  sigoff     1  none    348.0   206.0    109    105    -106.0    188.0      32      29
+215         wr2    0  long  once   0.0    2.0   3  2.0  0.0   3.0  sigoff     0  calm    345.0   180.0     57     53      83.0     51.0      11      11
+814         wr2    0  long   day   0.0    2.0   2  2.0  0.0   0.0    2day     1  none    345.0    99.0    190    151     -68.0    162.0      48      36
+1705       low5    0  long  once   0.0    1.0   3  2.0  0.0   0.0  sigoff     1  calm    345.0   259.0     62     58     188.0     89.0      24      23
+1800      ibs10    0  both  once   0.0    2.0   3  2.0  0.0   1.0    2day     1  none    337.0   121.0    227    223     187.0     50.0      49      49
+2204  connorsR3    0  long  once   0.0    2.0   3  2.0  0.0   0.0  sigoff     1  none    303.0   145.0     65     61    -354.0    719.0      22      19
+2454       rsi2    0  long  once   0.0    1.0   3  2.0  0.0   3.0  sigoff     1  calm    271.0   249.0     81     77     126.0    189.0      31      29
+426         ibs    0  long  once   0.0    2.0   2  2.0  0.0   3.0  sigoff     0  calm    264.0   126.0    148    140      27.0    143.0      39      38
+630     fri_dip    0  long   day   0.0    2.0   1  2.0  0.0   3.0  sigoff     0  none    241.0   214.0    360    323      43.0    152.0     112     101
+1667      ibs10    0  long   day   0.0    1.0   2  2.0  0.0   3.0    2day     0  none    240.0   117.0    285    260    -101.0    228.0      61      51
+325    ibs_rsi2    0  both  once   0.0    2.0   3  2.0  0.0   3.0  sigoff     0  calm    232.0   117.0    182    177      86.0     39.0      47      47
+29         low5    0  long  once   0.0    2.0   3  2.0  0.0   0.0  sigoff     1  none    231.0   148.0     78     73    -337.0    719.0      28      26

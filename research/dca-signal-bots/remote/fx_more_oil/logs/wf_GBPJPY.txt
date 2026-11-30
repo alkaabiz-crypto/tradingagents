@@ -1,0 +1,22 @@
+GBPJPY picked-on-2012-19 top20: 2020-26 pnl median -41 min -964 share dd<=300 0.6 | all configs median -110 | calm share in top20 0.1
+                     n  thr  dirm  filt  a_pnl   a_dd  b_pnl    b_dd
+76    candle_rev_trend    0  long  none  701.0  135.0  -27.0   398.0
+2314               wr2    0  long  none  557.0  155.0 -964.0  1708.0
+1557               wr2    0  both  none  374.0  115.0   22.0   209.0
+2166              wr10    0  both  none  813.0  297.0 -492.0   929.0
+2176  candle_rev_trend    0  long  none  510.0  187.0 -366.0   689.0
+231   candle_rev_trend    0  long  none  240.0   85.0  -35.0   271.0
+1870           fri_dip    0  both  calm  234.0   87.0  370.0    71.0
+2186              wr10    0  both  none  230.0   78.0  -83.0   323.0
+200               wr10    0  both  none  227.0   88.0 -163.0   198.0
+1619              wr10    0  both  none  225.0   95.0   -0.0   244.0
+595               low5    0  long  none  558.0  251.0 -409.0   568.0
+1787             down3    0  long  none  399.0  185.0  -59.0   283.0
+1879             ibs10    0  long  none  210.0   68.0 -117.0   220.0
+1374              wr10    0  both  none  206.0   80.0  -24.0   325.0
+786               wr10    0  both  none  206.0   98.0  130.0   133.0
+244            fri_dip    0  long  none  489.0  242.0  815.0   448.0
+946               wr10    0  both  none  202.0   82.0  -76.0   168.0
+724            fri_dip    0  long  none  192.0   79.0  186.0    76.0
+2202             ibs10    0  both  none  187.0   60.0  -48.0   108.0
+2409           fri_dip    0  both  calm  180.0   44.0   -8.0   147.0

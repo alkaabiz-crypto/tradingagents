@@ -1,0 +1,8 @@
+USDCHF fri_dip nextopen 2012-19 $242 dd49 n81 w93% | 2020-26 $227 dd19 n58 w100%
+USDCHF fri_dip nextopen 2012-19 $122 dd23 n81 w81% | 2020-26 $164 dd12 n58 w93%
+GBPJPY fri_dip sigoff 2012-19 $192 dd219 n388 w91% | 2020-26 $742 dd93 n476 w94%
+EURGBP candle_rev_trend sigoff 2012-19 $314 dd201 n155 w92% | 2020-26 $480 dd77 n167 w91%
+EURAUD ibs10 nextopen 2012-19 $276 dd46 n110 w99% | 2020-26 $165 dd79 n83 w95%
+EURAUD fri_dip nextopen 2012-19 $222 dd102 n113 w89% | 2020-26 $262 dd37 n58 w97%
+EURAUD ibs_rsi2 nextdec 2012-19 $138 dd103 n196 w94% | 2020-26 $325 dd40 n190 w98%
+GBPAUD low5 sigoff 2012-19 $293 dd116 n298 w92% | 2020-26 $313 dd66 n221 w94%

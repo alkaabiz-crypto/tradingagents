@@ -1,0 +1,22 @@
+USDCHF picked-on-2012-19 top20: 2020-26 pnl median 105 min -516 share dd<=300 0.9 | all configs median -33 | calm share in top20 0.15
+                     n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+1453           fri_dip    0  both  none  324.0   87.0  145.0  149.0
+333            fri_dip    0  both  none  242.0   49.0  227.0   19.0
+1756           fri_dip    0  long  none  220.0   83.0  201.0   18.0
+2094             ibs10    0  both  none  250.0  125.0  -55.0  176.0
+1481           fri_dip    0  both  none  198.0   69.0  155.0   13.0
+2435              rsi3    0  both  none  195.0   64.0  181.0   66.0
+1530           fri_dip    0  both  calm  179.0   48.0  125.0   24.0
+593   candle_rev_trend    0  long  none  167.0   55.0 -119.0  277.0
+1571           fri_dip    0  both  none  162.0   32.0  151.0   38.0
+1216           fri_dip    0  long  none  138.0   31.0   74.0   54.0
+1201           fri_dip    0  both  none  136.0   45.0  154.0   32.0
+523   candle_rev_trend    0  both  calm  133.0  103.0 -266.0  326.0
+1027  candle_rev_trend    0  both  none  215.0  171.0 -516.0  670.0
+630            fri_dip    0  both  calm  125.0   44.0   54.0   60.0
+1564           fri_dip    0  long  none  122.0   23.0  164.0   12.0
+468           ibs_rsi2    0  both  none  181.0  153.0  219.0   97.0
+1417           fri_dip    0  both  none  116.0   38.0   84.0   11.0
+215                ibs    0  long  none  149.0  129.0  -43.0  229.0
+1582             ibs10    0  both  none  113.0   36.0  -13.0  122.0
+2032              rsi2    0  both  none  112.0   72.0   22.0  103.0

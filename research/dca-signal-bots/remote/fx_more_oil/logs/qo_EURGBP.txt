@@ -1,0 +1,17 @@
+EURGBP 2500 pre pass 553 also post ok 446 rankcorr 0.32
+                     n  thr  dirm   win  step  stepm  ne   am   tp  stop      exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+2123  candle_rev_trend    0  both   day   0.0    1.0   3  2.0  0.0   3.0    sigoff     1  none    645.0   201.0    262    240     149.0     56.0      60      55
+2258           fri_dip    0  long   day   0.0    2.0   1  2.0  0.0   3.0    sigoff     0  none    379.0   229.0    375    333      13.0     44.0      57      50
+1939  candle_rev_trend    0  long   day   0.0    2.0   2  2.0  0.0   3.0    sigoff     1  none    376.0   140.0    160    140      23.0     58.0      34      30
+1597             down3    0  long   day   0.0    2.0   2  2.0  0.0   1.0    sigoff     1  none    312.0   277.0    287    253      74.0     59.0      37      34
+983          connorsR3    0  long  once   0.0    1.0   3  2.0  0.0   1.0    sigoff     1  none    302.0   144.0     78     71      94.0     43.0      13      13
+595            fri_dip    0  both  once   0.0    2.0   2  2.0  0.0   3.0    sigoff     1  none    292.0   144.0    121    111      21.0     59.0      20      19
+2497              wr10    0  long   day   0.0    2.0   2  1.0  0.0   3.0      2day     1  none    249.0   166.0    286    231       8.0     35.0      36      27
+2088              low5    0  long   day   0.0    2.0   3  1.0  0.0   0.0      2day     1  none    246.0   211.0    277    220      59.0     24.0      44      35
+514                ibs    0  long  once   0.0    1.0   2  2.0  0.0   0.0  nextopen     0  none    245.0   179.0    273    240     137.0     32.0      64      60
+57             fri_dip    0  both  once   0.0    1.0   1  1.0  0.0   0.0    sigoff     1  none    239.0    80.0    119    106      15.0     27.0      20      17
+1588              rsi3    0  long  once   0.0    1.0   3  2.0  0.0   0.0    sigoff     0  none    237.0   281.0     53     47      96.0     16.0      12      12
+1194           fri_dip    0  long   day   0.0    2.0   1  1.0  0.0   0.0    sigoff     0  none    221.0   179.0    355    313      -3.0     35.0      52      44
+552   candle_rev_trend    0  both   day   0.0    2.0   2  2.0  0.0   2.0    sigoff     1  calm    215.0    96.0    158    143      49.0     32.0      45      40
+874              ibs10    0  both  once   0.0    1.0   2  2.0  0.0   3.0      2day     1  none    213.0   258.0    230    188      58.0    116.0      72      60
+1678           fri_dip    0  long  once   0.0    1.0   1  2.0  0.0   0.0    sigoff     1  none    213.0   101.0    121    118      -4.0     42.0      21      20

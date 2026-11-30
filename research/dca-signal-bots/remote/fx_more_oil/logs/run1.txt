@@ -1,0 +1,8 @@
+BCOUSD finished Mon Nov 30 16:18:29 UTC 2026
+USDCAD finished Mon Nov 30 16:24:48 UTC 2026
+USDCHF finished Mon Nov 30 16:30:14 UTC 2026
+NZDUSD finished Mon Nov 30 16:35:44 UTC 2026
+EURJPY finished Mon Nov 30 16:41:41 UTC 2026
+GBPJPY finished Mon Nov 30 16:47:44 UTC 2026
+EURGBP finished Mon Nov 30 16:56:42 UTC 2026
+AUDJPY finished Mon Nov 30 17:04:37 UTC 2026

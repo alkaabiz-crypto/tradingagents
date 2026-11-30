@@ -1,0 +1,22 @@
+EURJPY picked-on-2012-19 top20: 2020-26 pnl median 153 min -391 share dd<=300 0.7 | all configs median 10 | calm share in top20 0.2
+             n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+1110     low10    0  both  none  363.0   87.0  -44.0  243.0
+1366   fri_dip    0  both  none  511.0  159.0  397.0  186.0
+96       ibs10    0  long  none  684.0  213.0  303.0  912.0
+1299     down3    0  long  none  611.0  194.0  307.0  357.0
+1080      low5    0  long  none  470.0  150.0  296.0  210.0
+878      low10    0  long  none  308.0   84.0 -391.0  496.0
+1313  ibs_rsi2    0  long  none  308.0   70.0  176.0  134.0
+1083     ibs10    0  both  calm  553.0  185.0 -134.0  449.0
+409   ibs_rsi2    0  long  none  390.0  130.0   89.0  160.0
+503        ibs    0  long  calm  344.0  115.0  480.0  111.0
+1684     ibs10    0  both  none  453.0  154.0   16.0  262.0
+1474  ibs_rsi2    0  long  none  293.0   99.0  -29.0  243.0
+2354       wr2    0  long  none  343.0  121.0  424.0  106.0
+1984       wr2    0  long  none  279.0   53.0  -50.0  341.0
+190   ibs_rsi2    0  long  none  276.0   83.0  130.0  108.0
+356        ibs    0  long  calm  347.0  128.0  522.0  125.0
+1963      low5    0  long  none  283.0  105.0 -302.0  353.0
+321        wr2    0  both  none  438.0  173.0  241.0  168.0
+499      down3    0  long  calm  253.0   79.0  228.0   88.0
+86       ibs10    0  long  none  252.0   51.0  -15.0  143.0

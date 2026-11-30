@@ -1,0 +1,17 @@
+NZDUSD 2500 pre pass 590 also post ok 152 rankcorr 0.47
+             n  thr  dirm   win  step  stepm  ne   am   tp  stop    exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+188      ibs10    0  long   day   0.0    2.0   3  2.0  0.0   0.0  sigoff     1  none    512.0   138.0    248    240     190.0    113.0      85      82
+1890       wr2    0  both  once   0.0    2.0   2  2.0  0.0   1.0    2day     1  none    407.0   117.0    198    162    -191.0    213.0      68      49
+2209     low10    0  long   day   0.0    1.0   3  2.0  0.0   3.0  sigoff     1  none    392.0   183.0    335    306    -143.0    241.0      69      59
+452        ibs    0  long  once   0.0    1.0   3  2.0  0.0   3.0  sigoff     0  calm    390.0   146.0    202    196     -16.0    117.0      48      45
+1009      wr10    0  long  once   0.0    1.0   3  2.0  0.0   2.0    2day     0  calm    372.0   112.0     69     61     -23.0     95.0      14      12
+2324   fri_dip    0  long   day   0.0    1.0   3  2.0  0.0   2.0  sigoff     1  calm    344.0   189.0    244    212    -175.0    220.0      62      51
+2341  ibs_rsi2    0  both  once   0.0    1.0   3  1.0  0.0   3.0    2day     1  none    312.0   123.0    272    215     -69.0    102.0      68      50
+1039     ibs10    0  both  once   0.0    1.0   2  2.0  0.0   3.0    2day     1  none    270.0   103.0    206    169    -149.0    212.0      70      54
+1752  ibs_rsi2    0  long   day   0.0    1.0   3  2.0  0.0   2.0  sigoff     1  calm    265.0   148.0    580    569    -149.0    211.0     126     119
+895   ibs_rsi2    0  long  once   0.0    2.0   2  2.0  0.0   0.0  sigoff     1  none    258.0   274.0    104     95     -82.0    207.0      31      25
+1640   fri_dip    0  long  once   0.0    1.0   3  2.0  0.0   1.0  sigoff     1  none    240.0   159.0    123    115     -14.0    100.0      30      27
+1959      wr10    0  long   day   0.0    2.0   2  2.0  0.0   1.0    2day     0  none    238.0   120.0    339    312    -201.0    216.0      92      76
+1044       wr2    0  both   day   0.0    2.0   2  2.0  0.0   3.0  sigoff     1  none    236.0   239.0    390    354    -229.0    375.0     128     115
+2442  ibs_rsi2    0  long   day   0.0    1.0   3  2.0  0.0   2.0  sigoff     1  none    233.0   268.0    711    691    -207.0    285.0     181     170
+638   ibs_rsi2    0  long   day   0.0    1.0   3  2.0  0.0   3.0    2day     1  calm    232.0   182.0    232    194     -69.0    154.0      58      42

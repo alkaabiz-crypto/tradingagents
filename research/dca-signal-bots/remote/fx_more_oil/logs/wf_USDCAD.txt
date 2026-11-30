@@ -1,0 +1,22 @@
+USDCAD picked-on-2012-19 top20: 2020-26 pnl median -15 min -486 share dd<=300 0.6 | all configs median -16 | calm share in top20 0.3
+              n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+2076      down3    0  both  calm  819.0  173.0 -461.0  767.0
+1946      down3    0  both  none  729.0  174.0   55.0  551.0
+1555       rsi3    0  both  none  505.0  134.0   65.0  199.0
+1996      low10    0  both  none  337.0   79.0   53.0  191.0
+1835  connorsR3    0  long  none  585.0  175.0  137.0  349.0
+2190  connorsR3    0  both  none  330.0   97.0 -123.0  231.0
+546        rsi2    0  both  calm  324.0   77.0   20.0  146.0
+1053      down3    0  both  none  318.0   91.0    1.0  318.0
+387       low10    0  both  none  312.0   78.0  -75.0  197.0
+195       low10    0  long  none  638.0  213.0 -486.0  623.0
+1608       wr10    0  both  none  338.0  114.0   81.0  221.0
+2421       rsi2    0  both  calm  421.0  144.0 -120.0  337.0
+776       low10    0  both  none  285.0   57.0   71.0  111.0
+544        rsi2    0  long  none  364.0  129.0  254.0   78.0
+1691      down3    0  both  calm  380.0  138.0 -241.0  489.0
+2317       rsi2    0  both  none  303.0  112.0   30.0  173.0
+192   connorsR3    0  both  none  269.0   63.0  -81.0  179.0
+111        rsi2    0  both  none  269.0   99.0 -122.0  174.0
+1238      down3    0  both  calm  363.0  137.0 -333.0  532.0
+237       low10    0  both  calm  276.0  105.0  -31.0  170.0

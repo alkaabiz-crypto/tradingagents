@@ -1,0 +1,17 @@
+BCOUSD 2500 pre pass 477 also post ok 284 rankcorr 0.23
+             n  thr  dirm   win  step  stepm  ne   am   tp  stop      exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+755       rsi2    0  both  once   0.0    1.0   2  1.0  0.0   0.0    sigoff     1  calm   1317.0   285.0    132    124    -678.0   1189.0      31      26
+1243  ibs_rsi2    0  both  once   0.0    2.0   2  1.0  0.0   3.0    sigoff     0  calm   1052.0   221.0    186    180    -179.0    445.0      43      40
+1252     ibs10    0  both  once   0.0    2.0   3  1.0  0.0   3.0      2day     0  none    890.0   254.0    235    188     216.0    337.0      66      55
+1663      rsi3    0  both  once   0.0    2.0   3  2.0  0.0   2.0    sigoff     0  calm    805.0   284.0    104    102     224.0     50.0      23      23
+1676     ibs10    0  both  once   0.0    2.0   2  2.0  0.0   3.0  nextopen     1  none    800.0   253.0    247    182     206.0    578.0      68      52
+1176     ibs10    0  both  once   0.0    2.0   3  2.0  0.0   2.0  nextopen     0  none    800.0   253.0    247    182     286.0    578.0      68      52
+2181  ibs_rsi2    0  long  once   0.0    2.0   2  1.0  0.0   3.0    sigoff     0  calm    780.0   268.0     79     75     139.0    119.0       6       6
+2075     ibs10    0  both  once   0.0    2.0   2  2.0  0.0   2.0  nextopen     0  none    776.0   282.0    257    237    -219.0    726.0      70      61
+1701      wr10    0  both  once   0.0    2.0   3  2.0  0.0   3.0      2day     0  calm    758.0   290.0    158    152     227.0     94.0      33      33
+539       low5    0  both  once   0.0    2.0   3  2.0  0.0   0.0      2day     1  calm    672.0   216.0    143    118     351.0    126.0      41      38
+1422      wr10    0  both  once   0.0    1.0   1  2.0  0.0   3.0    sigoff     0  calm    666.0   238.0    136    130      63.0    156.0      30      29
+1438      rsi3    0  both  once   0.0    1.0   1  2.0  0.0   3.0    sigoff     1  calm    661.0   208.0    105    102     179.0     47.0      22      22
+1618       wr2    0  long   day   0.0    2.0   1  1.0  0.0   0.0      2day     1  none    639.0   276.0    408    361    -388.0    553.0      61      49
+2395       ibs    0  both  once   0.0    2.0   0  2.0  0.0   0.0    sigoff     1  calm    609.0   190.0    327    290    -156.0    440.0      75      65
+954   ibs_rsi2    0  both  once   0.0    2.0   1  2.0  0.0   3.0    sigoff     1  calm    607.0   298.0    191    184    -206.0    480.0      48      45

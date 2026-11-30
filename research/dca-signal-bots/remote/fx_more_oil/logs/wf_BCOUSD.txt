@@ -1,0 +1,22 @@
+BCOUSD picked-on-2012-19 top20: 2020-26 pnl median 161 min -461 share dd<=300 0.3 | all configs median 89 | calm share in top20 0.5
+             n  thr  dirm  filt  a_pnl   a_dd   b_pnl    b_dd
+798        wr2    0  both  none  706.0  182.0  1066.0   573.0
+1590   fri_dip    0  long  calm  498.0  159.0  -461.0   571.0
+1252     ibs10    0  both  none  655.0  210.0   452.0   337.0
+467      ibs10    0  both  none  329.0  107.0   219.0   207.0
+865      ibs10    0  both  none  329.0  107.0   219.0   207.0
+755       rsi2    0  both  calm  762.0  285.0  -122.0  1189.0
+849      ibs10    0  long  none  262.0   66.0   313.0   490.0
+1696      wr10    0  both  calm  352.0  137.0   361.0   230.0
+907      low10    0  both  calm  390.0  154.0   133.0   235.0
+1243  ibs_rsi2    0  both  calm  550.0  221.0   323.0   445.0
+844       rsi2    0  both  calm  250.0  101.0    26.0   405.0
+237        wr2    0  both  none  285.0  117.0  -291.0   401.0
+881       rsi2    0  both  calm  260.0  107.0     4.0   413.0
+1059     ibs10    0  both  none  287.0  123.0   331.0   197.0
+2055   fri_dip    0  long  none  467.0  203.0  -188.0   638.0
+2075     ibs10    0  both  none  640.0  282.0   -83.0   742.0
+194       wr10    0  both  calm  250.0  111.0   141.0   255.0
+2116   fri_dip    0  long  calm  229.0  103.0  -313.0   442.0
+797       rsi3    0  both  calm  650.0  298.0   654.0   383.0
+2404       wr2    0  both  none  509.0  236.0   180.0   620.0

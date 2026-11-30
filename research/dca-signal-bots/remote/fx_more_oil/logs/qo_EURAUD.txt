@@ -1,0 +1,17 @@
+EURAUD 2500 pre pass 737 also post ok 577 rankcorr 0.29
+              n  thr  dirm   win  step  stepm  ne   am   tp  stop      exit  addm  filt  pre_pnl  pre_dd  pre_n  pre_w  post_pnl  post_dd  post_n  post_w
+2420        wr2    0  long  once   0.0    1.0   2  2.0  0.0   0.0    sigoff     1  none    745.0   187.0    146    140     144.0    122.0      34      33
+1131        ibs    0  both  once   0.0    2.0   2  2.0  0.0   0.0    sigoff     1  calm    570.0   282.0    363    340      23.0    177.0      92      90
+1752        ibs    0  long  once   0.0    2.0   3  1.0  0.0   0.0    sigoff     1  none    563.0   121.0    332    320     121.0     67.0      69      67
+29         wr10    0  both   day   0.0    1.0   2  2.0  0.0   2.0      2day     1  calm    531.0   276.0    319    262     -69.0    323.0      65      50
+1841        wr2    0  long   day   0.0    2.0   2  2.0  0.0   0.0      2day     1  none    527.0   223.0    368    283     114.0     71.0      74      56
+1092  connorsR3    0  both   day   0.0    2.0   3  2.0  0.0   0.0  nextopen     0  none    502.0   288.0    732    610      76.0    195.0     230     186
+1800      ibs10    0  both  once   0.0    2.0   3  2.0  0.0   1.0      2day     1  none    482.0   187.0    253    250     130.0     69.0      64      64
+1336   turn_tue    0  both  once   0.0    2.0   3  2.0  0.0   0.0    sigoff     0  none    480.0   220.0    162    160      69.0     61.0      40      40
+23          wr2    0  long  once   0.0    2.0   3  2.0  0.0   0.0    sigoff     1  none    475.0    78.0    151    150     108.0     35.0      34      34
+2423        ibs    0  long  once   0.0    1.0   2  2.0  0.0   0.0  nextopen     0  none    471.0   278.0    355    312     194.0     89.0      74      69
+3     connorsR3    0  both   day   0.0    1.0   3  2.0  0.0   2.0  nextopen     0  none    435.0   291.0    524    417     236.0    176.0     162     128
+372         ibs    0  both  once   0.0    2.0   1  2.0  0.0   0.0    sigoff     1  calm    428.0   101.0    362    339      30.0    106.0      91      89
+1124   ibs_rsi2    0  long  once   0.0    2.0   3  2.0  0.0   3.0    sigoff     1  none    428.0   150.0    182    181      77.0     92.0      36      36
+2143        wr2    0  both   day   0.0    2.0   1  1.0  0.0   0.0    sigoff     0  none    419.0   238.0    609    544     -84.0    169.0     125     106
+766       ibs10    0  long  once   0.0    1.0   2  2.0  0.0   1.0  nextopen     0  none    416.0   207.0    157    117     119.0     46.0      36      29

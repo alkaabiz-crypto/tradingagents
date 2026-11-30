@@ -1,0 +1,22 @@
+AUDJPY picked-on-2012-19 top20: 2020-26 pnl median 28 min -687 share dd<=300 0.7 | all configs median -28 | calm share in top20 0.7
+             n  thr  dirm  filt  a_pnl   a_dd  b_pnl    b_dd
+1507       wr2    0  both  calm  743.0  260.0   40.0   406.0
+19       down3    0  both  calm  280.0  123.0 -218.0   294.0
+1123     ibs10    0  both  none  397.0  182.0  -73.0   306.0
+1495  ibs_rsi2    0  both  calm  193.0   71.0   69.0   183.0
+1966     down3    0  both  calm  398.0  212.0 -431.0   483.0
+1984   fri_dip    0  both  none  180.0   91.0 -513.0  1392.0
+1800     ibs10    0  both  none  212.0  121.0  316.0   103.0
+215        wr2    0  long  calm  204.0  119.0  230.0   180.0
+1282       wr2    0  both  calm  165.0  119.0  -25.0   247.0
+2023      wr10    0  long  calm  169.0  123.0 -687.0  1518.0
+1078     down3    0  both  calm  154.0  113.0 -266.0   276.0
+325   ibs_rsi2    0  both  calm  155.0  117.0  165.0    53.0
+1140       wr2    0  both  calm  187.0  142.0  -18.0   244.0
+1128       wr2    0  long  calm  164.0  124.0  126.0   265.0
+858        wr2    0  long  calm  131.0   58.0   16.0   156.0
+52         wr2    0  long  none  113.0   53.0  159.0   180.0
+1289       wr2    0  long  none  107.0   95.0 -133.0   582.0
+398   turn_tue    0  long  none  106.0   42.0   79.0    54.0
+1849     ibs10    0  both  calm  105.0   69.0  116.0    70.0
+272   turn_tue    0  both  calm  103.0   58.0   61.0    88.0

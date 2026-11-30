@@ -1,0 +1,22 @@
+EURGBP picked-on-2012-19 top20: 2020-26 pnl median 106 min -113 share dd<=300 1.0 | all configs median 19 | calm share in top20 0.05
+                     n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+514                ibs    0  long  none  220.0  111.0  162.0  179.0
+983          connorsR3    0  long  none  267.0  143.0  129.0  144.0
+1413               wr2    0  long  none  200.0  120.0  104.0  120.0
+162              ibs10    0  long  none  169.0  108.0  103.0  136.0
+2123  candle_rev_trend    0  both  none  314.0  201.0  480.0   77.0
+1274             ibs10    0  both  none  153.0   94.0   42.0   92.0
+1939  candle_rev_trend    0  long  none  209.0  140.0  190.0  120.0
+1678           fri_dip    0  long  none  148.0  101.0   60.0   42.0
+462                ibs    0  long  none  143.0   70.0  107.0  167.0
+229               rsi3    0  long  none  144.0  103.0  -23.0  111.0
+57             fri_dip    0  both  none  140.0   80.0  114.0   43.0
+550              ibs10    0  both  none  139.0   79.0   60.0   59.0
+595            fri_dip    0  both  none  189.0  144.0  125.0  131.0
+624                wr2    0  both  none  279.0  225.0 -113.0  252.0
+946                wr2    0  both  none  148.0  120.0   34.0  220.0
+1058           fri_dip    0  both  none  122.0   41.0   52.0   33.0
+763              ibs10    0  long  none  120.0   41.0   96.0   63.0
+552   candle_rev_trend    0  both  calm  113.0   96.0  151.0   42.0
+2258           fri_dip    0  long  none  252.0  229.0  140.0  211.0
+1597             down3    0  long  none  248.0  232.0  137.0  191.0

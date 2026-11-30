@@ -1,0 +1,22 @@
+NZDUSD picked-on-2012-19 top20: 2020-26 pnl median -14 min -127 share dd<=300 0.95 | all configs median -32 | calm share in top20 0.4
+                     n  thr  dirm  filt  a_pnl   a_dd  b_pnl   b_dd
+188              ibs10    0  long  none  344.0  138.0  358.0  113.0
+728            fri_dip    0  long  calm  226.0   91.0  -17.0  113.0
+1640           fri_dip    0  long  none  234.0  128.0   17.0  109.0
+816   candle_rev_trend    0  both  calm  194.0  117.0  -76.0  184.0
+702              low10    0  both  calm  347.0  212.0 -127.0  410.0
+2209             low10    0  long  none  290.0  183.0  -40.0  249.0
+149            fri_dip    0  long  none  149.0   48.0  -11.0   97.0
+1021             low10    0  both  none  196.0  133.0 -111.0  257.0
+2146             low10    0  long  none  203.0  141.0   31.0  255.0
+1959              wr10    0  long  none  137.0   85.0 -100.0  221.0
+452                ibs    0  long  calm  187.0  146.0  187.0  117.0
+421            fri_dip    0  both  none  132.0  106.0   17.0  137.0
+941               wr10    0  both  calm  197.0  160.0   31.0  168.0
+82             fri_dip    0  long  none  121.0   97.0  -42.0  131.0
+1752          ibs_rsi2    0  long  calm  179.0  148.0  -64.0  211.0
+497            fri_dip    0  both  none  118.0   70.0   21.0   86.0
+1009              wr10    0  long  calm  131.0  112.0  218.0   95.0
+1877               wr2    0  both  none  110.0   46.0  -35.0  203.0
+352               wr10    0  long  none  110.0   89.0   32.0   95.0
+583            fri_dip    0  both  calm  108.0   64.0  -84.0  128.0
