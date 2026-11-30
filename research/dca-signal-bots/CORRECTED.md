@@ -82,3 +82,7 @@ used for a decision (VIX settles 16:15 NY, after the 15:56 entry).
 
 ## FX crosses + oil (remote/fx_more_oil/): 8 small passers on USDCHF, GBPJPY, EURGBP, EURAUD, GBPAUD -> paper F5-F12 (shadow).
 UKOIL data passes with a Wednesday 10:30 EIA anchor but no bot passes. EURCHF and WTI data fail the audit.
+
+## US stocks (remote/stocks_daily/, daily-bar worst-case engine, Yahoo vs Nasdaq audit passed for 15 tickers)
+Paper rules pass on MSFT Q, META Q, NVDA T. Grid + walk-forward survivors only on NVDA and MSFT. On paper (shadow, 1 share):
+S1 MSFT Q, S2 META Q, S3 NVDA T, S4 MSFT IBS, S5 NVDA 2-signal dip. ~$20-150/yr each.
