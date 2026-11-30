@@ -7,7 +7,7 @@ BOTS=[('A %R2-80 calm','SPXUSD',('wr2','both','once',.15,1.0,2,1.5,.5,3.0,'sigof
       ('I IBS long','SPXUSD',('ibs','long','once',.25,1.5,2,1.0,.5,0.0,'sigoff',0),('ibs',),'none'),
       ('T IBS<0.1 day','SPXUSD',('ibs10','long','day',.4,1.0,1,2.0,.5,3.0,'5day',1),('ibs10',),'none'),
       ('W Turnaround Tue','SPXUSD',('turn_tue','long','day',.6,1.0,1,2.0,.5,3.0,'5day',1),('turn_tue',),'none'),
-      ('D 2-signal dip','SPXUSD',('dip2','both','once',.4,1.5,1,2.0,.5,0.0,'sigoff',1),('dip2',),'calm'),
+      ('D 2-signal dip','SPXUSD',('dip2','both','once',.4,1.5,1,2.0,.5,3.0,'sigoff',1),('dip2',),'calm'),
       ('L 5-day low','SPXUSD',('low5','both','once',.25,1.0,1,1.5,.3,0.0,'5day',1),('low5',),'none')]
 cur={}; real={}
 for name,p,cfg,sg,filt in BOTS:

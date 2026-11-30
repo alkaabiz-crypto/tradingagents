@@ -19,7 +19,7 @@ BOTS = {  # sess: 'cash' = 09:30-15:55 NY bar, signal at 15:56; 'fx1630' = 16:30
  'US500 5-day-low DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='low5', dirm='both', win='once', step=0.25, stepm=1.0, ne=1, lots=[0.14, 0.21], tp=0.3, stop=0.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
  'Gold IBS long DCA (390-min cap)': dict(fut='GC=F', cash='GC=F', raw=True, sess='fx1630', sig='ibs', dirm='long', win='once', step=0.6, stepm=1.0, ne=1, lots=[0.01, 0.02], tp=0.2, stop=1.5, tptr=0.0, exit='eod', addm=1, spread=0.20, slip=0.05, cs=100.0),
  'US500 Turnaround Tuesday DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='turn_tue', dirm='long', win='day', step=0.6, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
- 'US500 2-signal dip DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='dip2', filt='calm', dirm='long', win='once', step=0.4, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=0.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 2-signal dip DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='dip2', filt='calm', dirm='long', win='once', step=0.4, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
  'US500 IBS<0.1 all-day DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='ibs10', dirm='long', win='day', step=0.4, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', spread=0.40, slip=0.10, cs=1.0),
 }
 def yahoo(sym, interval, rng):

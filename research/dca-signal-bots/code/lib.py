@@ -11,6 +11,7 @@ SIGS=['ibs','low10','wr2','rsi2','connorsR3','candle_rev','candle_rev_trend','ca
 GRID=dict(dirm=['both','long','short'],win=['once','day'],step=[0.15,0.25,0.4,0.6,1.0],stepm=[1.0,1.5],nextra=[0,1,2,3,4],
           am=[1.0,1.5,2.0],tp=[0.05,0.1,0.2,0.3,0.5],stop=[0.0,0.75,1.5,3.0],exit=['none','sigoff','nextdec','5day','eod'],addm=[0,1])
 COST.update({'ETXEUR':(1.5,0.5,1.10,0.1),'FRXEUR':(1.2,0.4,1.10,0.1),'AUXAUD':(1.5,0.5,0.66,0.1),'HKXHKD':(8.0,3.0,0.128,1.0)}); NAME.update({'ETXEUR':'STOXX50','FRXEUR':'FRA40','AUXAUD':'AUS200','HKXHKD':'HK50'})
+for _k in ['SPXUSD','NSXUSD']: COST[_k+'E']=COST[_k]; NAME[_k+'E']=NAME[_k]+' 15:25'
 for _k in ['SPXUSD','NSXUSD','GRXEUR','UKXGBP']: COST[_k+'O']=COST[_k]; NAME[_k+'O']=NAME[_k]+' open'
 for _k in ['SPXUSD','NSXUSD','XAUUSD','BTC','EURUSD','GRXEUR','UKXGBP','ETH','GBPUSD','USDJPY','AUDUSD']:
     for _tf in ['1h','4h']: COST[_k+'_'+_tf]=COST[_k]; NAME[_k+'_'+_tf]=NAME[_k]+' '+_tf

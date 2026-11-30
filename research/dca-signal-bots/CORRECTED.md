@@ -42,3 +42,12 @@ Candle/oil/macro skip-filters (25 rules + walk-forward ML) do not beat random sk
 candle + oil + macro features, retrained yearly) predicts the 2-day move no better than "always up" and fails as an entry.
 %R calm and calm re-tunes fail on gold, UK100, JP225, GER40, FRA40, USOIL, UKOIL, silver, BTC, ETH. Gap fades, 1h/4h bars,
 EURUSD and other FX fail or are too small. BTC 10-day-low DCA and UK100 Friday-dip pass but earn too little.
+
+## Robustness checks (Nov 30 morning)
+- Walk-forward of the selection process (pick on 2012-19 only, test 2020-26): the 2-signal confluence family is the most
+  robust (top 20 picks all profitable 2020-26, min +$677, 65% kept the drop under $300). Single-signal dips: 40%; %R: 15%.
+  So real drops can be 1.5-3x the backtest drop. Plan for about 2x.
+- Monte Carlo (20-day block bootstrap of daily marked equity, 3-year paths), 95th percentile drop: D $183, B $183,
+  W $219, U + D $278, U + T $357, T + D $376, A + U + I + T + W $655.
+- Basket stop on %R2-80 calm: none/2/3/4 ATR give drops of $695/$430/$266/$314. D now uses a 3 ATR stop (drop $206 -> $168).
+- Deciding at 15:25 NY instead of 15:56 keeps every bot profitable, but US500 drops grow 1.5-2x. Enter at the cash close.

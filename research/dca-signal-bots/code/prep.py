@@ -112,6 +112,7 @@ def signals(D):
 CFG = {  # decision time convention
     'GRXEUR': ('Europe/Berlin', '09:00', '17:25'), 'UKXGBP': ('Europe/London', '08:00', '16:25'), 'JPXJPY': ('Asia/Tokyo', '09:00', '14:55'),
     'XAGUSD': ('ny', None, '16:30'), 'WTIUSD': ('ny', None, '14:25'), 'GBPUSD': ('ny', None, '16:30'), 'USDJPY': ('ny', None, '16:30'), 'AUDUSD': ('ny', None, '16:30'), 'ETH': ('utc', None, '00:00'),
+    'SPXUSDE': ('ny', '09:30', '15:25'), 'NSXUSDE': ('ny', '09:30', '15:25'),
     'SPXUSD': ('ny', '09:30', '15:55'), 'NSXUSD': ('ny', '09:30', '15:55'),
     'XAUUSD': ('ny', None, '16:30'), 'EURUSD': ('ny', None, '16:30'), 'BCOUSD': ('ny', None, '14:25'),
     'BTC': ('utc', None, '00:00'),
@@ -119,7 +120,7 @@ CFG = {  # decision time convention
 }
 
 def build(p):
-    X = load_bn(p) if p in ('BTC', 'ETH') else load_hd(p)
+    X = load_bn(p) if p in ('BTC', 'ETH') else load_hd(p[:-1] if p in ('SPXUSDE', 'NSXUSDE') else p)
     X = X['2012-01-01':]
     if p == 'GRXEUR':  # histdata GER40 file holds another index from Jun 2020 to Dec 2023 (audit Nov 29): drop it
         X = X[(X.index < '2020-06-01') | (X.index >= '2024-01-01')]
