@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from eng2 import run2
 # kill: each bot stops at -$300 of its own; core pair (USTEC IBS + US500 %R2 + Gold 3-down) also -$300 combined
 START = os.environ.get('DCA_START', '2026-11-30'); KILL = -300.0
-def FX(p, sp): return dict(fut=p + '=X', cash=p + '=X', raw=True, sess='fx1630', spread=sp, slip=0.00002, cs=100000.0, tptr=0.0)
+def FX(p, sp, cs=100000.0, slip=0.00002): return dict(fut=p + '=X', cash=p + '=X', raw=True, sess='fx1630', spread=sp, slip=slip, cs=cs, tptr=0.0)
 GOLD = dict(fut='GC=F', cash='GC=F', raw=True, sess='fx1630', spread=0.20, slip=0.05, cs=100.0, tptr=0.0)
 BOTS = {  # sess: 'cash' = 09:30-15:55 NY bar, signal at 15:56; 'fx1630' = 16:30-to-16:30 NY day, signal at 16:31
  # Nov 29 21:15 UTC: histdata DST bug fixed -> only US500 %R2 still passes. USTEC IBS, USTEC 5-day low, US500 IBS<0.1, Gold 3-down, USTEC RSI3 removed.
@@ -26,10 +26,20 @@ BOTS = {  # sess: 'cash' = 09:30-15:55 NY bar, signal at 15:56; 'fx1630' = 16:30
  'US500 IBS<0.1 all-day DCA': dict(code='T', group='indices', slug='T_us500_ibs10_allday', fut='ES=F', cash='^GSPC', sess='cash', sig='ibs10', dirm='long', win='day', step=0.4, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', spread=0.40, slip=0.10, cs=1.0),
  # Nov 30 wider search: forex passers (small, ~$20-80/yr at 0.01 lot) and extra gold same-day versions
  'USTEC VIX reversal quick DCA': dict(code='V', group='indices', slug='V_ustec_vix_reversal', fut='NQ=F', cash='^NDX', sess='cash', sig='vix_rev', dirm='long', win='once', step=0.10, stepm=1.5, ne=2, lots=[0.05, 0.05, 0.05], tp=0.15, stop=3.0, tptr=0.0, exit='sigoff', addm=1, spread=1.12, slip=0.30, cs=1.0),
+ 'US500 2-signal dip VIX-calm quick DCA': dict(code='E', group='indices', slug='E_us500_2signal_dip_vix', fut='ES=F', cash='^GSPC', sess='cash', sig='dip2', filt='vixlo', dirm='long', win='once', step=0.15, stepm=1.0, ne=1, lots=[0.14, 0.14], tp=0.3, stop=0.0, tptr=0.0, exit='sigoff', addm=0, spread=0.40, slip=0.10, cs=1.0),
  'EURUSD RSI2 2-day DCA': dict(code='F1', group='forex', slug='F1_eurusd_rsi2_2day', **FX('EURUSD', 0.00012), sig='rsi2', dirm='both', win='once', step=0.15, stepm=1.5, ne=2, lots=[0.01, 0.02, 0.02], tp=0.3, stop=0.0, exit='2day', addm=1),
  'EURUSD %R10 next-open DCA': dict(code='F2', group='forex', slug='F2_eurusd_wr10_nextopen', **FX('EURUSD', 0.00012), sig='wr', n=10, thr=90, dirm='long', win='day', step=0.10, stepm=1.5, ne=3, lots=[0.01, 0.02, 0.04, 0.08], tp=0.3, stop=0.0, exit='nextopen', addm=0),
  'GBPUSD 5-day-low next-open DCA': dict(code='F3', group='forex', slug='F3_gbpusd_low5_nextopen', **FX('GBPUSD', 0.00015), sig='low5', dirm='both', win='once', step=0.15, stepm=1.0, ne=2, lots=[0.01, 0.02, 0.04], tp=0.2, stop=3.0, exit='nextopen', addm=1),
  'GBPUSD RSI3 calm 2-day DCA': dict(code='F4', group='forex', slug='F4_gbpusd_rsi3_calm_2day', **FX('GBPUSD', 0.00015), sig='rsi3', filt='calm', dirm='both', win='day', step=0.40, stepm=1.0, ne=2, lots=[0.01, 0.02, 0.04], tp=0.3, stop=1.0, exit='2day', addm=1),
+ # Nov 30 FX crosses search (remote/fx_more_oil/): 8 small passers, shadow. cs = USD per 1.0 price unit per lot (Nov 2026 rates)
+ 'USDCHF Friday-dip next-open DCA': dict(code='F5', group='forex', slug='F5_usdchf_fridip_a', **FX('USDCHF', 0.00018, 119217.9, 0.00003), sig='fri_dip', dirm='long', win='once', step=0.10, stepm=1.0, ne=2, lots=[0.01, 0.02, 0.04], tp=0.15, stop=0.0, exit='nextopen', addm=1),
+ 'USDCHF Friday-dip next-open DCA v2': dict(code='F6', group='forex', slug='F6_usdchf_fridip_b', **FX('USDCHF', 0.00018, 119217.9, 0.00003), sig='fri_dip', dirm='long', win='once', step=0.15, stepm=1.0, ne=1, lots=[0.01, 0.02], tp=0.2, stop=1.5, exit='nextopen', addm=1),
+ 'GBPJPY Friday-dip calm DCA': dict(code='F7', group='forex', slug='F7_gbpjpy_fridip_calm', **FX('GBPJPY', 0.03, 626.17, 0.004), sig='fri_dip', filt='calm', dirm='long', win='day', step=0.15, stepm=1.0, ne=1, lots=[0.01, 0.02], tp=0.15, stop=1.5, exit='sigoff', addm=1),
+ 'EURGBP candle-reversal DCA': dict(code='F8', group='forex', slug='F8_eurgbp_candle_rev', **FX('EURGBP', 0.00015, 132100.0), sig='candle_rev_trend', dirm='both', win='day', step=0.25, stepm=1.0, ne=3, lots=[0.01, 0.02, 0.02, 0.03], tp=0.2, stop=3.0, exit='sigoff', addm=1),
+ 'EURAUD IBS<0.1 next-open DCA': dict(code='F9', group='forex', slug='F9_euraud_ibs10', **FX('EURAUD', 0.00026, 67730.0, 0.00004), sig='ibs10', dirm='long', win='once', step=0.15, stepm=1.0, ne=3, lots=[0.01, 0.02, 0.04, 0.08], tp=0.1, stop=1.5, exit='nextopen', addm=1),
+ 'EURAUD Friday-dip next-open DCA': dict(code='F10', group='forex', slug='F10_euraud_fridip', **FX('EURAUD', 0.00026, 67730.0, 0.00004), sig='fri_dip', dirm='long', win='once', step=0.10, stepm=1.0, ne=2, lots=[0.01, 0.02, 0.04], tp=0.15, stop=0.0, exit='nextopen', addm=1),
+ 'EURAUD IBS+RSI2 next-day DCA': dict(code='F11', group='forex', slug='F11_euraud_ibs_rsi2', **FX('EURAUD', 0.00026, 67730.0, 0.00004), sig='ibs_rsi2', dirm='both', win='once', step=0.10, stepm=1.5, ne=2, lots=[0.01, 0.02, 0.02], tp=0.1, stop=1.0, exit='nextdec', addm=1),
+ 'GBPAUD 5-day-low DCA': dict(code='F12', group='forex', slug='F12_gbpaud_low5', **FX('GBPAUD', 0.00032, 67730.0, 0.00004), sig='low5', dirm='long', win='day', step=0.4, stepm=1.0, ne=3, lots=[0.01, 0.01, 0.01, 0.01], tp=0.2, stop=1.0, exit='sigoff', addm=1),
  'Gold IBS same-day DCA v1': dict(code='G1', group='gold', slug='G1_gold_ibs_sameday', **GOLD, sig='ibs', dirm='long', win='once', step=0.4, stepm=1.5, ne=1, lots=[0.01, 0.02], tp=0.3, stop=0.0, exit='eod', addm=0),
  'Gold IBS same-day DCA v2': dict(code='G2', group='gold', slug='G2_gold_ibs_sameday_4orders', **GOLD, sig='ibs', dirm='long', win='once', step=0.4, stepm=1.5, ne=3, lots=[0.01, 0.02, 0.04, 0.08], tp=0.3, stop=1.0, exit='eod', addm=0),
  'Gold IBS same-day quick DCA v3': dict(code='G3', group='gold', slug='G3_gold_ibs_sameday_quick', **GOLD, sig='ibs', dirm='long', win='once', step=0.4, stepm=1.0, ne=3, lots=[0.01, 0.01, 0.01, 0.01], tp=0.1, stop=3.0, exit='eod', addm=1),
@@ -86,6 +96,14 @@ def signal(name, D, up, dn, b=None):
         pos = np.searchsorted(v.index.values, D.index.values, side='left') - 1
         r = np.where(pos >= 0, rev.values[np.clip(pos, 0, None)], False)
         return np.where(r & up, 1, 0)
+    if name == 'fri_dip': return np.where((D.index.dayofweek == 4) & (c < c.shift()).values & up, 1, 0)
+    if name == 'ibs_rsi2':
+        r = rsi(c, 2).values; return np.where((ibs < 0.25) & (r < 20) & up, 1, np.where((ibs > 0.75) & (r > 80) & dn, -1, 0))
+    if name == 'candle_rev_trend':  # tradingagents analytics.candles (copied as candles.py)
+        from candles import detect_patterns, candle_features
+        DD = D[['Open', 'High', 'Low', 'Close']]; P_ = detect_patterns(DD); f = candle_features(DD)
+        bull = (P_.hammer | P_.bull_engulfing | P_.key_reversal_up | P_.morning_star).values; bear = (P_.shooting_star | P_.bear_engulfing | P_.key_reversal_down | P_.evening_star).values
+        return np.where(bull & f.at_10d_low.values & up, 1, np.where(bear & f.at_10d_high.values & dn, -1, 0))
     if name == 'rsi2':
         r = rsi(c, 2).values; return np.where((r < 10) & up, 1, np.where((r > 90) & dn, -1, 0))
     if name == 'rsi3':
@@ -122,6 +140,11 @@ def bot(name, b):
         a14 = pd.concat([ch - cl, (ch - cc.shift()).abs(), (cl - cc.shift()).abs()], axis=1).max(axis=1).rolling(14).mean()
         cp = (a14 / cc).rolling(252, min_periods=60).rank(pct=True); cp.index = pd.DatetimeIndex(cp.index).normalize()
         calm = (cp.reindex(D.index, method='ffill') < 0.7).fillna(False).values; sig = np.where(calm, sig, 0)
+    if b.get('filt') == 'vixlo':  # prior-day VIX close below its 70th percentile of the last 252 days (research F_pct_lo)
+        v = yahoo('^VIX', '1d', '2y').c; v.index = pd.DatetimeIndex(v.index).tz_localize('UTC').tz_convert('America/New_York').tz_localize(None).normalize()
+        v = v[~v.index.duplicated(keep='last')]; pc = v.rolling(252).rank(pct=True)
+        pos = np.searchsorted(v.index.values, D.index.values, side='left') - 1
+        sig = np.where((pos >= 0) & (pc.values[np.clip(pos, 0, None)] < 0.7), sig, 0)
     if b['dirm'] == 'long': sig = np.where(sig > 0, sig, 0)
     tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1).rolling(14).mean().fillna(0).values
     exL = (c > h.shift()).values; exS = (c < l.shift()).values; trend = np.where(up, 1.0, np.where(dn, -1.0, 0.0))
@@ -131,7 +154,7 @@ def bot(name, b):
     di = np.searchsorted(dt, t, side='right') - 1; ok = di >= 0; dic = np.clip(di, 0, None); since = np.where(ok, t - dt[dic], 10**9)
     s = np.where(ok, sig[dic], 0).astype(float); allow = ok & (since < 5) if b.get('win', 'once') == 'once' else ok; dec0 = ok & (since == 0)
     z = np.zeros(len(t), np.bool_)
-    eL, eS = (dec0 & exL[dic], dec0 & exS[dic]) if b['exit'] == 'sigoff' else (z, z)
+    eL, eS = (dec0 & exL[dic], dec0 & exS[dic]) if b['exit'] == 'sigoff' else ((dec0, dec0) if b['exit'] == 'nextdec' else (z, z))
     atr = np.where(ok, tr[dic], 0.0); ad = np.where(ok, trend[dic], 0.0)
     rec = np.zeros((5000, 4)); L = np.zeros(12); L[:len(b['lots'])] = b['lots']
     r = run2(M.o.values, M.h.values, M.l.values, M.c.values, s, allow, ad, eL, eS, atr, 0, len(t), b['step'], b['stepm'], L, b['ne'], b['tp'], b['stop'], {'5day': 7200, 'eod': 390, 'nextopen': 1000, '2day': 2000}.get(b['exit'], 0),
@@ -160,7 +183,7 @@ if __name__ == '__main__':
            'bots': res, 'plan_10k_aed_total': pt}
     # board files: one per market group, one row per bot (read by the Paper Trading Board refresh)
     PG = os.path.join(os.path.dirname(HERE), 'paper_groups'); os.makedirs(PG, exist_ok=True)
-    MK = {'I': 'US500', 'A': 'US500', 'B': 'US500', 'U': 'USTEC', 'L': 'US500', 'W': 'US500', 'D': 'US500', 'T': 'US500', 'Q': 'US500', 'V': 'USTEC', 'G': 'XAUUSD (gold)', 'G1': 'XAUUSD (gold)', 'G2': 'XAUUSD (gold)', 'G3': 'XAUUSD (gold)', 'F1': 'EURUSD', 'F2': 'EURUSD', 'F3': 'GBPUSD', 'F4': 'GBPUSD'}
+    MK = {'I': 'US500', 'A': 'US500', 'B': 'US500', 'U': 'USTEC', 'L': 'US500', 'W': 'US500', 'D': 'US500', 'T': 'US500', 'Q': 'US500', 'V': 'USTEC', 'E': 'US500', 'G': 'XAUUSD (gold)', 'G1': 'XAUUSD (gold)', 'G2': 'XAUUSD (gold)', 'G3': 'XAUUSD (gold)', 'F1': 'EURUSD', 'F2': 'EURUSD', 'F3': 'GBPUSD', 'F4': 'GBPUSD', 'F5': 'USDCHF', 'F6': 'USDCHF', 'F7': 'GBPJPY', 'F8': 'EURGBP', 'F9': 'EURAUD', 'F10': 'EURAUD', 'F11': 'EURAUD', 'F12': 'GBPAUD'}
     now = pd.Timestamp.utcnow().strftime('%Y-%m-%d %H:%M')
     for g, title in (('indices', 'Indices'), ('forex', 'Forex'), ('gold', 'Gold')):  # one file per market group
         rows = []

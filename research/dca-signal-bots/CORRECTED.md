@@ -76,3 +76,9 @@ used for a decision (VIX settles 16:15 NY, after the 15:56 entry).
   then down > 5% next day, USTEC above 200-day): 2012-23 +$502 drop $101 (87/87 won), 2024+ +$197 drop $51 (28/28 won), no
   losing year. Walk-forward: trend-gated VIX-reversal picks stay profitable 2020-26 (+$342..+$566). On paper as bot V.
 - Trading the VIX CFD itself: no 1-minute VIX history, not testable to our standard.
+- VIX combos (Nov 30 evening): 2-signal dip only when prior-day VIX < its 70th percentile passes on US500 (7 of 12 settings);
+  walk-forward: all picks profitable 2020-26 but drops often > $300 (like D). Paper bot E (quick TP 0.3, 2012-23 +$877 drop $167,
+  2024+ +$288 drop $62). USTEC VIX-reversal walk-forward: every top pick profitable 2020-26 (+$242..+$751). Confirms V.
+
+## FX crosses + oil (remote/fx_more_oil/): 8 small passers on USDCHF, GBPJPY, EURGBP, EURAUD, GBPAUD -> paper F5-F12 (shadow).
+UKOIL data passes with a Wednesday 10:30 EIA anchor but no bot passes. EURCHF and WTI data fail the audit.
