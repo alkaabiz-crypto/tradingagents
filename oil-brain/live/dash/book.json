@@ -4,11 +4,11 @@
    "strategy": "Month-end Treasuries",
    "symbol": "IEF",
    "start_usd": 3000,
-   "equity_usd": 3000.05,
-   "pnl_usd": 0.05,
-   "position": "Long",
-   "reason": "1 NYSE trading days left in the month after 2026-11-27",
-   "price_date": "2026-11-27"
+   "equity_usd": 2998.47,
+   "pnl_usd": -1.53,
+   "position": "Cash",
+   "reason": "0 NYSE trading days left in the month after 2026-11-30",
+   "price_date": "2026-11-30"
   },
   {
    "strategy": "Bitcoin trend",
@@ -18,7 +18,7 @@
    "pnl_usd": 0.0,
    "position": "Cash",
    "reason": "28-day return -23.4%",
-   "price_date": "2026-11-28"
+   "price_date": "2026-11-29"
   },
   {
    "strategy": "Ether trend",
@@ -27,8 +27,8 @@
    "equity_usd": 1500.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "28-day return -26.9%",
-   "price_date": "2026-11-28"
+   "reason": "28-day return -27.2%",
+   "price_date": "2026-11-29"
   },
   {
    "strategy": "Follow big oil days",
@@ -37,34 +37,34 @@
    "equity_usd": 3000.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "no big day in the last 5 sessions (today z -0.47)",
-   "price_date": "2026-11-27"
+   "reason": "no big day in the last 5 sessions (today z -0.07)",
+   "price_date": "2026-11-30"
   },
   {
    "strategy": "TradingAgents verdicts (long-only)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 5027.33,
-   "pnl_usd": 27.33,
+   "equity_usd": 5052.0,
+   "pnl_usd": 52.0,
    "position": "Long",
-   "reason": "targets: QQQ +1.0, NVDA +1.0; buy-and-hold $5,050",
-   "price_date": "2026-11-27"
+   "reason": "targets: QQQ +1.0, NVDA +1.0; buy-and-hold $5,083",
+   "price_date": "2026-11-30"
   },
   {
    "strategy": "TradingAgents verdicts (long/short)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 5027.08,
-   "pnl_usd": 27.08,
+   "equity_usd": 5054.61,
+   "pnl_usd": 54.61,
    "position": "Long",
-   "reason": "targets: QQQ +1.0, NVDA +1.0, GLD -0.5; buy-and-hold $5,050",
-   "price_date": "2026-11-27"
+   "reason": "targets: SPY -1.0, QQQ +1.0, NVDA +1.0, GLD -0.5; buy-and-hold $5,083",
+   "price_date": "2026-11-30"
   }
  ],
  "meta": [
   {
    "label": "Paper book updated",
-   "value": "2026-11-29 21:40 UTC"
+   "value": "2026-11-30 21:39 UTC"
   },
   {
    "label": "Started",
