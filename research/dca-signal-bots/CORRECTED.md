@@ -51,3 +51,11 @@ EURUSD and other FX fail or are too small. BTC 10-day-low DCA and UK100 Friday-d
   W $219, U + D $278, U + T $357, T + D $376, A + U + I + T + W $655.
 - Basket stop on %R2-80 calm: none/2/3/4 ATR give drops of $695/$430/$266/$314. D now uses a 3 ATR stop (drop $206 -> $168).
 - Deciding at 15:25 NY instead of 15:56 keeps every bot profitable, but US500 drops grow 1.5-2x. Enter at the cash close.
+
+## Wider search (Nov 30 afternoon, quick exits: next open / same day / 2-day / signal-off, TP 0.1-0.3 ATR)
+Data audit passed for every market used (FRA40 now passes; STOXX50, AUS200, HK50 still fail; histdata oil fails).
+- US500: 3 of 16 pass. New paper bot Q "3-signal quick dip" (3+ of 8 dip signals, calm, one 0.14 lot, TP 0.15 ATR):
+  2012-23 +$468 drop $104 (92% wins), 2024+ +$196 drop $98 (93% wins). Small but many quick wins. Walk-forward of the
+  quick-exit family is weaker than D, so D stays the main pick.
+- USTEC 0/16, UK100 0/12, JP225 0/12, GER40 0/12, FRA40 0/12, silver 0/12.
+- Gold IBS same-day variants pass (remote/metals_oil/) but are no better than bot G and most profit is 2025-26.

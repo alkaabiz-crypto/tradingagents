@@ -11,16 +11,17 @@ BOTS = {  # sess: 'cash' = 09:30-15:55 NY bar, signal at 15:56; 'fx1630' = 16:30
  # Nov 29 21:15 UTC: histdata DST bug fixed -> only US500 %R2 still passes. USTEC IBS, USTEC 5-day low, US500 IBS<0.1, Gold 3-down, USTEC RSI3 removed.
  # Nov 29 21:55 UTC: price-level fix (baskets sized at today's index level) -> US500 %R2 fails (2012-23 drop $603), removed.
  # corrected-data passers (audit passed, price-level scaled): IBS long drop $258, IBS<0.1 all-day drop $245; together $403 -> each has its own -$300 kill
- 'US500 IBS long DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='ibs', dirm='long', step=0.25, stepm=1.5, ne=2, lots=[0.14, 0.14, 0.14], tp=0.5, stop=0.0, tptr=0.0, exit='sigoff', addm=0, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 IBS long DCA': dict(code='I', group='indices', slug='I_us500_ibs_long', fut='ES=F', cash='^GSPC', sess='cash', sig='ibs', dirm='long', step=0.25, stepm=1.5, ne=2, lots=[0.14, 0.14, 0.14], tp=0.5, stop=0.0, tptr=0.0, exit='sigoff', addm=0, spread=0.40, slip=0.10, cs=1.0),
  # Nov 29 22:40 UTC: full %R re-optimisation (3,000 settings, today's prices, audit passed): 5 of 16 pass all checks; best two added.
- 'US500 %R2-80 calm DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='wr', n=2, thr=80, filt='calm', dirm='both', win='once', step=0.15, stepm=1.0, ne=2, lots=[0.14, 0.21, 0.32], tp=0.5, stop=3.0, tptr=0.0, exit='sigoff', addm=0, spread=0.40, slip=0.10, cs=1.0),
- 'US500 %R2-80 calm 5-day DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='wr', n=2, thr=80, filt='calm', dirm='both', win='once', step=0.6, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', addm=0, spread=0.40, slip=0.10, cs=1.0),
- 'USTEC %R5-90 calm DCA': dict(fut='NQ=F', cash='^NDX', sess='cash', sig='wr', n=5, thr=90, filt='calm', dirm='long', win='day', step=0.6, stepm=1.0, ne=1, lots=[0.05, 0.10], tp=0.3, stop=1.5, tptr=0.0, exit='none', addm=1, spread=1.12, slip=0.30, cs=1.0),
- 'US500 5-day-low DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='low5', dirm='both', win='once', step=0.25, stepm=1.0, ne=1, lots=[0.14, 0.21], tp=0.3, stop=0.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
- 'Gold IBS long DCA (390-min cap)': dict(fut='GC=F', cash='GC=F', raw=True, sess='fx1630', sig='ibs', dirm='long', win='once', step=0.6, stepm=1.0, ne=1, lots=[0.01, 0.02], tp=0.2, stop=1.5, tptr=0.0, exit='eod', addm=1, spread=0.20, slip=0.05, cs=100.0),
- 'US500 Turnaround Tuesday DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='turn_tue', dirm='long', win='day', step=0.6, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
- 'US500 2-signal dip DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='dip2', filt='calm', dirm='long', win='once', step=0.4, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
- 'US500 IBS<0.1 all-day DCA': dict(fut='ES=F', cash='^GSPC', sess='cash', sig='ibs10', dirm='long', win='day', step=0.4, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', spread=0.40, slip=0.10, cs=1.0),
+ 'US500 %R2-80 calm DCA': dict(code='A', group='indices', slug='A_us500_wr2_80_calm', fut='ES=F', cash='^GSPC', sess='cash', sig='wr', n=2, thr=80, filt='calm', dirm='both', win='once', step=0.15, stepm=1.0, ne=2, lots=[0.14, 0.21, 0.32], tp=0.5, stop=3.0, tptr=0.0, exit='sigoff', addm=0, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 %R2-80 calm 5-day DCA': dict(code='B', group='indices', slug='B_us500_wr2_80_calm_5day', fut='ES=F', cash='^GSPC', sess='cash', sig='wr', n=2, thr=80, filt='calm', dirm='both', win='once', step=0.6, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', addm=0, spread=0.40, slip=0.10, cs=1.0),
+ 'USTEC %R5-90 calm DCA': dict(code='U', group='indices', slug='U_ustec_wr5_90_calm', fut='NQ=F', cash='^NDX', sess='cash', sig='wr', n=5, thr=90, filt='calm', dirm='long', win='day', step=0.6, stepm=1.0, ne=1, lots=[0.05, 0.10], tp=0.3, stop=1.5, tptr=0.0, exit='none', addm=1, spread=1.12, slip=0.30, cs=1.0),
+ 'US500 5-day-low DCA': dict(code='L', group='indices', slug='L_us500_5day_low', fut='ES=F', cash='^GSPC', sess='cash', sig='low5', dirm='both', win='once', step=0.25, stepm=1.0, ne=1, lots=[0.14, 0.21], tp=0.3, stop=0.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
+ 'Gold IBS long DCA (390-min cap)': dict(code='G', group='gold', slug='G_gold_ibs_long', fut='GC=F', cash='GC=F', raw=True, sess='fx1630', sig='ibs', dirm='long', win='once', step=0.6, stepm=1.0, ne=1, lots=[0.01, 0.02], tp=0.2, stop=1.5, tptr=0.0, exit='eod', addm=1, spread=0.20, slip=0.05, cs=100.0),
+ 'US500 Turnaround Tuesday DCA': dict(code='W', group='indices', slug='W_us500_turnaround_tue', fut='ES=F', cash='^GSPC', sess='cash', sig='turn_tue', dirm='long', win='day', step=0.6, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', addm=1, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 2-signal dip DCA': dict(code='D', group='indices', slug='D_us500_2signal_dip', fut='ES=F', cash='^GSPC', sess='cash', sig='dip2', filt='calm', dirm='long', win='once', step=0.4, stepm=1.5, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 3-signal quick dip DCA': dict(code='Q', group='indices', slug='Q_us500_3signal_quick_dip', fut='ES=F', cash='^GSPC', sess='cash', sig='dip3', filt='calm', dirm='long', win='day', step=0.15, stepm=1.5, ne=0, lots=[0.14], tp=0.15, stop=0.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
+ 'US500 IBS<0.1 all-day DCA': dict(code='T', group='indices', slug='T_us500_ibs10_allday', fut='ES=F', cash='^GSPC', sess='cash', sig='ibs10', dirm='long', win='day', step=0.4, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', spread=0.40, slip=0.10, cs=1.0),
 }
 def yahoo(sym, interval, rng):
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval={interval}&range={rng}"
@@ -54,13 +55,13 @@ def signal(name, D, up, dn, b=None):
         return np.where((wr < -thr) & up, 1, np.where((wr > -(100 - thr)) & dn, -1, 0))
     ibs = ((c - l) / (h - l).replace(0, np.nan)).values
     if name == 'ibs': return np.where((ibs < 0.2) & up, 1, np.where((ibs > 0.8) & dn, -1, 0))
-    if name == 'dip2':  # at least 2 of 8 US500 dip signals agree (all long, above the 200-day average)
+    if name in ('dip2', 'dip3'):  # at least 2 (or 3) of 8 US500 dip signals agree (all long, above the 200-day average)
         parts = [signal(k, D, up, dn, dict(n=2, thr=80)) for k in ('wr', 'ibs', 'ibs10', 'low5', 'down3', 'turn_tue')]
         r2 = rsi(c, 2)
         parts.append(np.where((r2 < 10).values & up, 1, 0))
         r3 = ((r2 < r2.shift()) & (r2.shift() < r2.shift(2)) & (r2.shift(2) < 60) & (r2 < 10)).values
         parts.append(np.where(r3 & up, 1, 0))
-        return np.where(sum(np.clip(p, 0, 1) for p in parts) >= 2, 1, 0)
+        return np.where(sum(np.clip(p, 0, 1) for p in parts) >= (3 if name == 'dip3' else 2), 1, 0)
     if name == 'turn_tue':  # Monday closes down, above the 200-day average -> buy (basket can open any time Tuesday)
         return np.where((D.index.dayofweek == 0) & (c < c.shift()).values & up, 1, 0)
     if name == 'ibs10': return np.where((ibs < 0.1) & up, 1, np.where((ibs > 0.9) & dn, -1, 0))
@@ -123,8 +124,33 @@ def bot(name, b):
             'wins': int(sum(x['pnl'] > 0 for x in bs)), 'max_drop': round(float(r[1]), 2),
             'last_session': str(D.index[-1].date()), 'last_signal': {1: 'BUY basket at close', -1: 'SELL basket at close', 0: 'none'}[today],
             'atr14': round(float(tr[-1]), 1), 'data_to': str(m1.index[-1]), 'killed': float(r[0]) <= KILL}
+PLAN_10K = ['A', 'U', 'I', 'T', 'W']; PLAN_KILL = -700.0  # 10,000 AED plan: 5 bots on one account at min lots (cannot go smaller)
 if __name__ == '__main__':
-    out = {'start': START, 'kill_combined': KILL, 'bots': [bot(n, b) for n, b in BOTS.items()]}
-    tot = sum(x.get('total_incl_open', 0) for x in out['bots']); out['combined'] = round(tot, 2)
-    core = sum(x.get('total_incl_open', 0) for x in out['bots'] if x['bot'] in BOTS); out['core_combined'] = round(core, 2); out['core_killed'] = core <= KILL
-    json.dump(out, open(os.path.join(HERE, 'ledger.json'), 'w'), indent=1); print(json.dumps(out, indent=1)[:3000])
+    res = []
+    for n, b in BOTS.items():
+        try: x = bot(n, b)
+        except Exception as e: x = {'bot': n, 'error': str(e)}
+        x.update(code=b['code'], group=b['group'], lots=b['lots']); res.append(x)
+        d = os.path.join(HERE, b['group'], b['slug']); os.makedirs(d, exist_ok=True)
+        json.dump(dict(x, start=START, kill=KILL), open(os.path.join(d, 'ledger.json'), 'w'), indent=1)
+    plan = [x for x in res if x['code'] in PLAN_10K]; pt = round(sum(x.get('total_incl_open', 0) for x in plan), 2)
+    os.makedirs(os.path.join(HERE, 'plan_10k_aed'), exist_ok=True)
+    json.dump({'start': START, 'bots': PLAN_10K, 'total_incl_open': pt, 'kill': PLAN_KILL, 'killed': pt <= PLAN_KILL,
+               'per_bot': {x['code']: x.get('total_incl_open', 0) for x in plan}}, open(os.path.join(HERE, 'plan_10k_aed', 'ledger.json'), 'w'), indent=1)
+    out = {'start': START, 'kill_each': KILL, 'groups': {g: [x['code'] + ' ' + x['bot'] for x in res if x['group'] == g] for g in ('indices', 'forex', 'gold')},
+           'bots': res, 'plan_10k_aed_total': pt}
+    # board files: one per market group, one row per bot (read by the Paper Trading Board refresh)
+    PG = os.path.join(os.path.dirname(HERE), 'paper_groups'); os.makedirs(PG, exist_ok=True)
+    MK = {'I': 'US500', 'A': 'US500', 'B': 'US500', 'U': 'USTEC', 'L': 'US500', 'W': 'US500', 'D': 'US500', 'T': 'US500', 'Q': 'US500', 'G': 'XAUUSD (gold)'}
+    now = pd.Timestamp.utcnow().strftime('%Y-%m-%d %H:%M')
+    for g, title in (('indices', 'Indices'), ('gold', 'Gold')):  # one file per market that has bots (no forex bot passes yet)
+        rows = []
+        for x in res:
+            if x['group'] != g: continue
+            pnl = x.get('total_incl_open', 0.0)
+            rows.append({'name': x['code'] + ' ' + x['bot'], 'market': MK.get(x['code'], ''), 'size': ' + '.join(f'{v:g}' for v in x['lots']) + ' lot',
+                         'status': 'Stopped' if x.get('killed') else ('Shadow' if x['code'] == 'G' else 'Active'),
+                         'today': x.get('last_signal', 'no data'), 'open': 'Open basket' if x.get('open_basket') else 'Flat',
+                         'trades': len(x.get('baskets', [])), 'won': x.get('wins', 0), 'pnl_usd': pnl, 'drawdown_usd': x.get('max_drop', 0.0), 'kill_usd': KILL})
+        json.dump({'group': title, 'updated_utc': now, 'bots': rows}, open(os.path.join(PG, g + '.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(HERE, 'ledger.json'), 'w'), indent=1); print(json.dumps(out, indent=1)[:2000])
