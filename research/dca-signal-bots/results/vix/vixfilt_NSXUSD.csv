@@ -1,0 +1,13 @@
+market,bot,filt,pre,post,PASS
+NSXUSD,U %R5-90 calm,none,1195 dd177 n296,601 dd124 n103,
+NSXUSD,U %R5-90 calm,lvl20,788 dd199 n235 (all 1195/dd177; rand-skip 742±126),501 dd124 n93 (all 601/dd124; rand-skip 376±56),False
+NSXUSD,U %R5-90 calm,lvl25,1094 dd177 n289 (all 1195/dd177; rand-skip 950±147),544 dd124 n97 (all 601/dd124; rand-skip 538±47),False
+NSXUSD,U %R5-90 calm,hi20,431 dd165 n63 (all 1195/dd177; rand-skip 464±151),115 dd59 n13 (all 601/dd124; rand-skip 239±97),False
+NSXUSD,U %R5-90 calm,nospike,995 dd199 n235 (all 1195/dd177; rand-skip 926±145),431 dd126 n83 (all 601/dd124; rand-skip 491±70),False
+NSXUSD,U %R5-90 calm,spike,369 dd193 n75 (all 1195/dd177; rand-skip 249±164),165 dd67 n19 (all 601/dd124; rand-skip 104±78),False
+NSXUSD,U %R5-90 calm,contango,1096 dd177 n283 (all 1195/dd177; rand-skip 1026±114),544 dd124 n97 (all 601/dd124; rand-skip 566±56),False
+NSXUSD,U %R5-90 calm,backw,148 dd123 n15 (all 1195/dd177; rand-skip 136±134),57 dd59 n6 (all 601/dd124; rand-skip 54±32),False
+NSXUSD,U %R5-90 calm,vrsi_lo,690 dd215 n171 (all 1195/dd177; rand-skip 808±123),341 dd101 n61 (all 601/dd124; rand-skip 411±66),False
+NSXUSD,U %R5-90 calm,vrsi_hi,553 dd230 n139 (all 1195/dd177; rand-skip 431±204),326 dd124 n52 (all 601/dd124; rand-skip 173±113),False
+NSXUSD,U %R5-90 calm,pct_lo,1162 dd177 n263 (all 1195/dd177; rand-skip 690±120),437 dd126 n86 (all 601/dd124; rand-skip 335±63),False
+NSXUSD,U %R5-90 calm,pct_hi,263 dd193 n88 (all 1195/dd177; rand-skip 731±128),308 dd124 n42 (all 601/dd124; rand-skip 357±51),False

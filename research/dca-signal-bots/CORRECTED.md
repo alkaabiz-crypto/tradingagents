@@ -66,3 +66,13 @@ Pass only where they were found: US500 (A, I, W, D; B, L, Q borderline on one ba
 GER40, UK100, JP225, FRA40, gold, silver, EURUSD, GBPUSD, USDJPY, AUDUSD, BTC, ETH: 0 pass. Most are profitable but
 either the drop is too big (USTEC I/T/W, gold, silver, JP225) or they do not beat random days (FX, UK100).
 Closest miss: USDJPY D 2-signal dip (2014-23 +$413 drop $135, 2024+ +$151 drop $84) fails only the 2024+ random-day test.
+
+## VIX (Nov 30, code/vixprep.py, vixfilt.py, results/vix/)
+Audit: CBOE official VIX closes = Yahoo ^VIX (median diff 0.00 at lag 0, 0.66 at +-1 day). Only the previous day's VIX close is
+used for a decision (VIX settles 16:15 NY, after the 15:56 entry).
+- VIX filters (level <20/<25/>=20, spike vs 10-day avg, VIX/VIX3M contango/backwardation, VIX RSI2, VIX percentile) on all 16 paper
+  bots: 0 beat random skipping in both periods. The calm (ATR) filter already captures it.
+- VIX entry signals, quick-exit grid on US500, USTEC, GER40 (+ others): one pass, USTEC "VIX reversal" (VIX > 1.15x 10-day avg,
+  then down > 5% next day, USTEC above 200-day): 2012-23 +$502 drop $101 (87/87 won), 2024+ +$197 drop $51 (28/28 won), no
+  losing year. Walk-forward: trend-gated VIX-reversal picks stay profitable 2020-26 (+$342..+$566). On paper as bot V.
+- Trading the VIX CFD itself: no 1-minute VIX history, not testable to our standard.

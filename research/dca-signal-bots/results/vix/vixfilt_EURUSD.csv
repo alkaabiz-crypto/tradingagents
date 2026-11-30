@@ -1,0 +1,25 @@
+market,bot,filt,pre,post,PASS
+EURUSD,F1 rsi2,none,467 dd75 n196,124 dd48 n65,
+EURUSD,F1 rsi2,lvl20,311 dd93 n143 (all 467/dd75; rand-skip 316±61),97 dd48 n53 (all 124/dd48; rand-skip 85±35),False
+EURUSD,F1 rsi2,lvl25,432 dd81 n165 (all 467/dd75; rand-skip 382±49),126 dd48 n63 (all 124/dd48; rand-skip 105±21),False
+EURUSD,F1 rsi2,hi20,159 dd71 n54 (all 467/dd75; rand-skip 123±56),32 dd22 n13 (all 124/dd48; rand-skip 35±37),False
+EURUSD,F1 rsi2,nospike,319 dd93 n154 (all 467/dd75; rand-skip 354±61),105 dd34 n56 (all 124/dd48; rand-skip 97±27),False
+EURUSD,F1 rsi2,spike,75 dd77 n43 (all 467/dd75; rand-skip 98±57),46 dd14 n9 (all 124/dd48; rand-skip 25±32),False
+EURUSD,F1 rsi2,contango,372 dd75 n173 (all 467/dd75; rand-skip 409±42),111 dd48 n61 (all 124/dd48; rand-skip 116±23),False
+EURUSD,F1 rsi2,backw,95 dd71 n23 (all 467/dd75; rand-skip 45±42),13 dd22 n4 (all 124/dd48; rand-skip 16±10),False
+EURUSD,F1 rsi2,vrsi_lo,365 dd89 n132 (all 467/dd75; rand-skip 293±98),62 dd28 n43 (all 124/dd48; rand-skip 82±40),False
+EURUSD,F1 rsi2,vrsi_hi,88 dd139 n69 (all 467/dd75; rand-skip 177±76),37 dd53 n25 (all 124/dd48; rand-skip 33±39),False
+EURUSD,F1 rsi2,pct_lo,336 dd94 n141 (all 467/dd75; rand-skip 294±88),77 dd34 n41 (all 124/dd48; rand-skip 83±37),False
+EURUSD,F1 rsi2,pct_hi,239 dd71 n93 (all 467/dd75; rand-skip 237±55),55 dd46 n38 (all 124/dd48; rand-skip 51±29),False
+EURUSD,F2 wr10,none,946 dd214 n282,240 dd215 n94,
+EURUSD,F2 wr10,lvl20,622 dd296 n201 (all 946/dd214; rand-skip 631±77),38 dd260 n76 (all 240/dd215; rand-skip 184±41),False
+EURUSD,F2 wr10,lvl25,866 dd180 n253 (all 946/dd214; rand-skip 794±102),240 dd215 n94 (all 240/dd215; rand-skip 216±58),False
+EURUSD,F2 wr10,hi20,334 dd110 n82 (all 946/dd214; rand-skip 220±119),167 dd56 n20 (all 240/dd215; rand-skip 73±68),False
+EURUSD,F2 wr10,nospike,766 dd214 n240 (all 946/dd214; rand-skip 744±109),182 dd215 n86 (all 240/dd215; rand-skip 210±58),False
+EURUSD,F2 wr10,spike,234 dd120 n46 (all 946/dd214; rand-skip 84±58),47 dd50 n9 (all 240/dd215; rand-skip 44±51),False
+EURUSD,F2 wr10,contango,802 dd214 n266 (all 946/dd214; rand-skip 885±53),240 dd215 n94 (all 240/dd215; rand-skip 261±52),False
+EURUSD,F2 wr10,backw,159 dd28 n17 (all 946/dd214; rand-skip 32±74),0 dd0 n0 (all 240/dd215; rand-skip 22±42),False
+EURUSD,F2 wr10,vrsi_lo,892 dd109 n197 (all 946/dd214; rand-skip 523±103),219 dd101 n62 (all 240/dd215; rand-skip 174±45),False
+EURUSD,F2 wr10,vrsi_hi,-7 dd363 n91 (all 946/dd214; rand-skip 266±104),-21 dd179 n35 (all 240/dd215; rand-skip 78±59),False
+EURUSD,F2 wr10,pct_lo,628 dd162 n210 (all 946/dd214; rand-skip 569±96),61 dd227 n55 (all 240/dd215; rand-skip 173±54),False
+EURUSD,F2 wr10,pct_hi,386 dd214 n91 (all 946/dd214; rand-skip 282±56),163 dd87 n50 (all 240/dd215; rand-skip 95±72),False

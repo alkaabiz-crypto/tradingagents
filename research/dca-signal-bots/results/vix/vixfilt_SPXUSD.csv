@@ -1,0 +1,97 @@
+market,bot,filt,pre,post,PASS
+SPXUSD,A %R2-80 calm,none,2178 dd266 n241,1055 dd84 n68,
+SPXUSD,A %R2-80 calm,lvl20,1358 dd346 n201 (all 2178/dd266; rand-skip 1488±220),972 dd84 n64 (all 1055/dd84; rand-skip 732±95),False
+SPXUSD,A %R2-80 calm,lvl25,1864 dd319 n231 (all 2178/dd266; rand-skip 1740±155),1034 dd84 n67 (all 1055/dd84; rand-skip 907±51),False
+SPXUSD,A %R2-80 calm,hi20,926 dd245 n43 (all 2178/dd266; rand-skip 822±197),83 dd76 n4 (all 1055/dd84; rand-skip 332±56),False
+SPXUSD,A %R2-80 calm,nospike,1992 dd272 n216 (all 2178/dd266; rand-skip 1726±155),866 dd84 n58 (all 1055/dd84; rand-skip 907±51),False
+SPXUSD,A %R2-80 calm,spike,285 dd192 n31 (all 2178/dd266; rand-skip 483±126),194 dd60 n11 (all 1055/dd84; rand-skip 160±33),False
+SPXUSD,A %R2-80 calm,contango,2150 dd266 n239 (all 2178/dd266; rand-skip 1900±135),1034 dd84 n67 (all 1055/dd84; rand-skip 984±36),False
+SPXUSD,A %R2-80 calm,backw,51 dd7 n3 (all 2178/dd266; rand-skip 353±153),21 dd60 n1 (all 1055/dd84; rand-skip 80±20),False
+SPXUSD,A %R2-80 calm,vrsi_lo,1735 dd262 n179 (all 2178/dd266; rand-skip 1581±209),672 dd69 n43 (all 1055/dd84; rand-skip 778±97),False
+SPXUSD,A %R2-80 calm,vrsi_hi,564 dd321 n79 (all 2178/dd266; rand-skip 807±159),399 dd76 n30 (all 1055/dd84; rand-skip 295±57),False
+SPXUSD,A %R2-80 calm,pct_lo,2162 dd279 n223 (all 2178/dd266; rand-skip 1467±269),857 dd84 n57 (all 1055/dd84; rand-skip 702±85),False
+SPXUSD,A %R2-80 calm,pct_hi,748 dd287 n73 (all 2178/dd266; rand-skip 1333±200),573 dd76 n30 (all 1055/dd84; rand-skip 597±78),False
+SPXUSD,B %R2-80 calm 5-day,none,1242 dd169 n233,504 dd58 n67,
+SPXUSD,B %R2-80 calm 5-day,lvl20,722 dd224 n193 (all 1242/dd169; rand-skip 896±89),470 dd52 n64 (all 504/dd58; rand-skip 362±63),False
+SPXUSD,B %R2-80 calm 5-day,lvl25,1075 dd169 n222 (all 1242/dd169; rand-skip 1024±65),491 dd58 n66 (all 504/dd58; rand-skip 445±31),False
+SPXUSD,B %R2-80 calm 5-day,hi20,571 dd109 n43 (all 1242/dd169; rand-skip 494±71),54 dd58 n4 (all 504/dd58; rand-skip 166±44),False
+SPXUSD,B %R2-80 calm 5-day,nospike,1107 dd166 n211 (all 1242/dd169; rand-skip 1019±67),406 dd52 n57 (all 504/dd58; rand-skip 445±31),False
+SPXUSD,B %R2-80 calm 5-day,spike,196 dd113 n29 (all 1242/dd169; rand-skip 313±51),104 dd58 n11 (all 504/dd58; rand-skip 85±36),False
+SPXUSD,B %R2-80 calm 5-day,contango,1238 dd169 n232 (all 1242/dd169; rand-skip 1108±55),491 dd58 n66 (all 504/dd58; rand-skip 474±19),False
+SPXUSD,B %R2-80 calm 5-day,backw,23 dd10 n3 (all 1242/dd169; rand-skip 202±76),13 dd32 n1 (all 504/dd58; rand-skip 42±22),False
+SPXUSD,B %R2-80 calm 5-day,vrsi_lo,1137 dd143 n178 (all 1242/dd169; rand-skip 954±77),332 dd38 n43 (all 504/dd58; rand-skip 385±62),False
+SPXUSD,B %R2-80 calm 5-day,vrsi_hi,184 dd174 n75 (all 1242/dd169; rand-skip 496±70),222 dd58 n30 (all 504/dd58; rand-skip 147±44),False
+SPXUSD,B %R2-80 calm 5-day,pct_lo,1179 dd150 n216 (all 1242/dd169; rand-skip 893±69),425 dd52 n57 (all 504/dd58; rand-skip 346±54),False
+SPXUSD,B %R2-80 calm 5-day,pct_hi,353 dd173 n71 (all 1242/dd169; rand-skip 782±90),271 dd58 n29 (all 504/dd58; rand-skip 292±56),False
+SPXUSD,I IBS long,none,1691 dd258 n292,670 dd194 n91,
+SPXUSD,I IBS long,lvl20,1344 dd207 n252 (all 1691/dd258; rand-skip 1272±83),616 dd194 n87 (all 670/dd194; rand-skip 461±65),False
+SPXUSD,I IBS long,lvl25,1670 dd207 n280 (all 1691/dd258; rand-skip 1485±73),643 dd194 n89 (all 670/dd194; rand-skip 582±56),False
+SPXUSD,I IBS long,hi20,425 dd258 n46 (all 1691/dd258; rand-skip 566±130),76 dd35 n5 (all 670/dd194; rand-skip 180±35),False
+SPXUSD,I IBS long,nospike,1421 dd207 n260 (all 1691/dd258; rand-skip 1477±77),519 dd194 n77 (all 670/dd194; rand-skip 576±52),False
+SPXUSD,I IBS long,spike,347 dd258 n39 (all 1691/dd258; rand-skip 287±121),206 dd77 n17 (all 670/dd194; rand-skip 106±32),False
+SPXUSD,I IBS long,contango,1608 dd207 n279 (all 1691/dd258; rand-skip 1558±49),643 dd194 n89 (all 670/dd194; rand-skip 615±34),False
+SPXUSD,I IBS long,backw,91 dd258 n14 (all 1691/dd258; rand-skip 201±106),50 dd35 n3 (all 670/dd194; rand-skip 56±30),False
+SPXUSD,I IBS long,vrsi_lo,1277 dd207 n227 (all 1691/dd258; rand-skip 1288±84),445 dd194 n62 (all 670/dd194; rand-skip 473±72),False
+SPXUSD,I IBS long,vrsi_hi,572 dd258 n82 (all 1691/dd258; rand-skip 492±128),270 dd77 n35 (all 670/dd194; rand-skip 173±44),False
+SPXUSD,I IBS long,pct_lo,1489 dd167 n245 (all 1691/dd258; rand-skip 1233±93),503 dd84 n67 (all 670/dd194; rand-skip 447±64),False
+SPXUSD,I IBS long,pct_hi,746 dd258 n107 (all 1691/dd258; rand-skip 945±96),424 dd194 n46 (all 670/dd194; rand-skip 333±57),False
+SPXUSD,T IBS<0.1 all-day,none,1214 dd245 n333,942 dd97 n115,
+SPXUSD,T IBS<0.1 all-day,lvl20,715 dd279 n273 (all 1214/dd245; rand-skip 774±316),744 dd97 n103 (all 942/dd97; rand-skip 620±85),False
+SPXUSD,T IBS<0.1 all-day,lvl25,1215 dd243 n311 (all 1214/dd245; rand-skip 1006±156),830 dd97 n108 (all 942/dd97; rand-skip 779±57),False
+SPXUSD,T IBS<0.1 all-day,hi20,547 dd242 n68 (all 1214/dd245; rand-skip 444±373),206 dd40 n13 (all 942/dd97; rand-skip 291±74),False
+SPXUSD,T IBS<0.1 all-day,nospike,1028 dd238 n285 (all 1214/dd245; rand-skip 1022±170),615 dd121 n82 (all 942/dd97; rand-skip 804±60),False
+SPXUSD,T IBS<0.1 all-day,spike,303 dd258 n60 (all 1214/dd245; rand-skip 242±268),373 dd50 n37 (all 942/dd97; rand-skip 173±41),False
+SPXUSD,T IBS<0.1 all-day,contango,1046 dd278 n315 (all 1214/dd245; rand-skip 1145±130),830 dd97 n108 (all 942/dd97; rand-skip 883±47),False
+SPXUSD,T IBS<0.1 all-day,backw,219 dd124 n23 (all 1214/dd245; rand-skip 154±210),158 dd24 n11 (all 942/dd97; rand-skip 61±49),False
+SPXUSD,T IBS<0.1 all-day,vrsi_lo,1133 dd253 n255 (all 1214/dd245; rand-skip 853±276),671 dd103 n75 (all 942/dd97; rand-skip 685±70),False
+SPXUSD,T IBS<0.1 all-day,vrsi_hi,274 dd321 n96 (all 1214/dd245; rand-skip 412±325),304 dd145 n52 (all 942/dd97; rand-skip 251±62),False
+SPXUSD,T IBS<0.1 all-day,pct_lo,1155 dd238 n273 (all 1214/dd245; rand-skip 733±308),615 dd121 n80 (all 942/dd97; rand-skip 599±90),False
+SPXUSD,T IBS<0.1 all-day,pct_hi,418 dd267 n118 (all 1214/dd245; rand-skip 640±293),633 dd97 n74 (all 942/dd97; rand-skip 435±96),False
+SPXUSD,W Turnaround Tue,none,1305 dd210 n344,624 dd79 n81,
+SPXUSD,W Turnaround Tue,lvl20,1054 dd210 n304 (all 1305/dd210; rand-skip 1151±76),538 dd79 n73 (all 624/dd79; rand-skip 566±34),False
+SPXUSD,W Turnaround Tue,lvl25,1292 dd210 n337 (all 1305/dd210; rand-skip 1292±40),624 dd79 n81 (all 624/dd79; rand-skip 607±21),False
+SPXUSD,W Turnaround Tue,hi20,251 dd92 n40 (all 1305/dd210; rand-skip 90±100),86 dd14 n8 (all 624/dd79; rand-skip 65±45),False
+SPXUSD,W Turnaround Tue,nospike,1138 dd229 n296 (all 1305/dd210; rand-skip 1151±76),484 dd79 n66 (all 624/dd79; rand-skip 566±34),False
+SPXUSD,W Turnaround Tue,spike,167 dd129 n48 (all 1305/dd210; rand-skip 97±97),140 dd73 n15 (all 624/dd79; rand-skip 68±43),False
+SPXUSD,W Turnaround Tue,contango,1188 dd210 n323 (all 1305/dd210; rand-skip 1276±42),574 dd79 n78 (all 624/dd79; rand-skip 601±20),False
+SPXUSD,W Turnaround Tue,backw,117 dd129 n21 (all 1305/dd210; rand-skip 16±87),50 dd14 n3 (all 624/dd79; rand-skip 20±23),False
+SPXUSD,W Turnaround Tue,vrsi_lo,1015 dd242 n261 (all 1305/dd210; rand-skip 965±133),437 dd76 n61 (all 624/dd79; rand-skip 466±42),False
+SPXUSD,W Turnaround Tue,vrsi_hi,128 dd169 n93 (all 1305/dd210; rand-skip 169±114),187 dd73 n20 (all 624/dd79; rand-skip 130±61),False
+SPXUSD,W Turnaround Tue,pct_lo,1140 dd184 n288 (all 1305/dd210; rand-skip 1077±141),371 dd76 n56 (all 624/dd79; rand-skip 511±42),False
+SPXUSD,W Turnaround Tue,pct_hi,409 dd200 n123 (all 1305/dd210; rand-skip 402±96),381 dd73 n36 (all 624/dd79; rand-skip 182±66),False
+SPXUSD,D 2-signal dip,none,1340 dd168 n248,663 dd84 n81,
+SPXUSD,D 2-signal dip,lvl20,963 dd168 n221 (all 1340/dd168; rand-skip 1117±45),608 dd84 n77 (all 663/dd84; rand-skip 589±33),False
+SPXUSD,D 2-signal dip,lvl25,1234 dd168 n241 (all 1340/dd168; rand-skip 1277±25),650 dd84 n80 (all 663/dd84; rand-skip 644±12),False
+SPXUSD,D 2-signal dip,hi20,410 dd71 n29 (all 1340/dd168; rand-skip 222±156),55 dd45 n4 (all 663/dd84; rand-skip 100±21),False
+SPXUSD,D 2-signal dip,nospike,1098 dd194 n216 (all 1340/dd168; rand-skip 1049±56),559 dd84 n70 (all 663/dd84; rand-skip 545±48),False
+SPXUSD,D 2-signal dip,spike,324 dd217 n51 (all 1340/dd168; rand-skip 314±144),116 dd36 n12 (all 663/dd84; rand-skip 136±21),False
+SPXUSD,D 2-signal dip,contango,1315 dd168 n245 (all 1340/dd168; rand-skip 1273±27),650 dd84 n80 (all 663/dd84; rand-skip 644±12),False
+SPXUSD,D 2-signal dip,backw,63 dd32 n7 (all 1340/dd168; rand-skip 55±109),13 dd36 n1 (all 663/dd84; rand-skip 19±10),False
+SPXUSD,D 2-signal dip,vrsi_lo,878 dd145 n176 (all 1340/dd168; rand-skip 892±128),425 dd84 n53 (all 663/dd84; rand-skip 426±41),False
+SPXUSD,D 2-signal dip,vrsi_hi,591 dd206 n96 (all 1340/dd168; rand-skip 582±134),274 dd45 n35 (all 663/dd84; rand-skip 257±41),False
+SPXUSD,D 2-signal dip,pct_lo,1259 dd168 n232 (all 1340/dd168; rand-skip 997±70),541 dd57 n66 (all 663/dd84; rand-skip 516±47),False
+SPXUSD,D 2-signal dip,pct_hi,422 dd212 n75 (all 1340/dd168; rand-skip 672±130),349 dd84 n35 (all 663/dd84; rand-skip 323±18),False
+SPXUSD,Q 3-signal quick dip,none,468 dd104 n715,196 dd98 n246,
+SPXUSD,Q 3-signal quick dip,lvl20,314 dd104 n610 (all 468/dd104; rand-skip 401±36),182 dd98 n230 (all 196/dd98; rand-skip 168±18),False
+SPXUSD,Q 3-signal quick dip,lvl25,396 dd104 n680 (all 468/dd104; rand-skip 450±23),188 dd98 n240 (all 196/dd98; rand-skip 190±10),False
+SPXUSD,Q 3-signal quick dip,hi20,198 dd45 n136 (all 468/dd104; rand-skip 119±47),37 dd20 n32 (all 196/dd98; rand-skip 32±44),False
+SPXUSD,Q 3-signal quick dip,nospike,408 dd102 n595 (all 468/dd104; rand-skip 367±28),126 dd98 n190 (all 196/dd98; rand-skip 157±23),False
+SPXUSD,Q 3-signal quick dip,spike,127 dd107 n202 (all 468/dd104; rand-skip 183±35),18 dd91 n68 (all 196/dd98; rand-skip 64±47),False
+SPXUSD,Q 3-signal quick dip,contango,472 dd102 n701 (all 468/dd104; rand-skip 444±28),188 dd98 n240 (all 196/dd98; rand-skip 188±8),False
+SPXUSD,Q 3-signal quick dip,backw,32 dd36 n38 (all 468/dd104; rand-skip 51±38),14 dd14 n11 (all 196/dd98; rand-skip 19±11),False
+SPXUSD,Q 3-signal quick dip,vrsi_lo,370 dd102 n481 (all 468/dd104; rand-skip 307±58),167 dd41 n148 (all 196/dd98; rand-skip 101±43),False
+SPXUSD,Q 3-signal quick dip,vrsi_hi,222 dd121 n351 (all 468/dd104; rand-skip 282±38),91 dd98 n150 (all 196/dd98; rand-skip 88±49),False
+SPXUSD,Q 3-signal quick dip,pct_lo,440 dd102 n655 (all 468/dd104; rand-skip 356±31),156 dd98 n205 (all 196/dd98; rand-skip 159±37),False
+SPXUSD,Q 3-signal quick dip,pct_hi,180 dd110 n234 (all 468/dd104; rand-skip 293±62),92 dd98 n138 (all 196/dd98; rand-skip 96±44),False
+SPXUSD,L 5-day low,none,963 dd157 n215,343 dd114 n61,
+SPXUSD,L 5-day low,lvl20,500 dd157 n152 (all 963/dd157; rand-skip 717±58),304 dd114 n54 (all 343/dd114; rand-skip 221±11),False
+SPXUSD,L 5-day low,lvl25,690 dd157 n186 (all 963/dd157; rand-skip 860±48),321 dd114 n61 (all 343/dd114; rand-skip 290±16),False
+SPXUSD,L 5-day low,hi20,483 dd124 n67 (all 963/dd157; rand-skip 366±69),45 dd49 n8 (all 343/dd114; rand-skip 100±25),False
+SPXUSD,L 5-day low,nospike,683 dd157 n168 (all 963/dd157; rand-skip 796±64),216 dd49 n43 (all 343/dd114; rand-skip 264±18),False
+SPXUSD,L 5-day low,spike,321 dd137 n55 (all 963/dd157; rand-skip 280±79),127 dd114 n18 (all 343/dd114; rand-skip 63±26),False
+SPXUSD,L 5-day low,contango,828 dd157 n199 (all 963/dd157; rand-skip 911±15),317 dd114 n60 (all 343/dd114; rand-skip 318±13),False
+SPXUSD,L 5-day low,backw,111 dd123 n18 (all 963/dd157; rand-skip 95±36),44 dd25 n3 (all 343/dd114; rand-skip 24±16),False
+SPXUSD,L 5-day low,vrsi_lo,630 dd125 n126 (all 963/dd157; rand-skip 618±54),179 dd49 n33 (all 343/dd114; rand-skip 187±18),False
+SPXUSD,L 5-day low,vrsi_hi,404 dd166 n101 (all 963/dd157; rand-skip 428±95),164 dd114 n28 (all 343/dd114; rand-skip 117±31),False
+SPXUSD,L 5-day low,pct_lo,475 dd157 n145 (all 963/dd157; rand-skip 672±48),212 dd47 n41 (all 343/dd114; rand-skip 200±15),False
+SPXUSD,L 5-day low,pct_hi,693 dd152 n127 (all 963/dd157; rand-skip 619±56),228 dd114 n36 (all 343/dd114; rand-skip 187±18),False

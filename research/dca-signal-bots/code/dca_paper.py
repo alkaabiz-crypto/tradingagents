@@ -25,6 +25,7 @@ BOTS = {  # sess: 'cash' = 09:30-15:55 NY bar, signal at 15:56; 'fx1630' = 16:30
  'US500 3-signal quick dip DCA': dict(code='Q', group='indices', slug='Q_us500_3signal_quick_dip', fut='ES=F', cash='^GSPC', sess='cash', sig='dip3', filt='calm', dirm='long', win='day', step=0.15, stepm=1.5, ne=0, lots=[0.14], tp=0.15, stop=0.0, tptr=0.0, exit='sigoff', addm=1, spread=0.40, slip=0.10, cs=1.0),
  'US500 IBS<0.1 all-day DCA': dict(code='T', group='indices', slug='T_us500_ibs10_allday', fut='ES=F', cash='^GSPC', sess='cash', sig='ibs10', dirm='long', win='day', step=0.4, stepm=1.0, ne=1, lots=[0.14, 0.28], tp=0.5, stop=3.0, tptr=0.0, exit='5day', spread=0.40, slip=0.10, cs=1.0),
  # Nov 30 wider search: forex passers (small, ~$20-80/yr at 0.01 lot) and extra gold same-day versions
+ 'USTEC VIX reversal quick DCA': dict(code='V', group='indices', slug='V_ustec_vix_reversal', fut='NQ=F', cash='^NDX', sess='cash', sig='vix_rev', dirm='long', win='once', step=0.10, stepm=1.5, ne=2, lots=[0.05, 0.05, 0.05], tp=0.15, stop=3.0, tptr=0.0, exit='sigoff', addm=1, spread=1.12, slip=0.30, cs=1.0),
  'EURUSD RSI2 2-day DCA': dict(code='F1', group='forex', slug='F1_eurusd_rsi2_2day', **FX('EURUSD', 0.00012), sig='rsi2', dirm='both', win='once', step=0.15, stepm=1.5, ne=2, lots=[0.01, 0.02, 0.02], tp=0.3, stop=0.0, exit='2day', addm=1),
  'EURUSD %R10 next-open DCA': dict(code='F2', group='forex', slug='F2_eurusd_wr10_nextopen', **FX('EURUSD', 0.00012), sig='wr', n=10, thr=90, dirm='long', win='day', step=0.10, stepm=1.5, ne=3, lots=[0.01, 0.02, 0.04, 0.08], tp=0.3, stop=0.0, exit='nextopen', addm=0),
  'GBPUSD 5-day-low next-open DCA': dict(code='F3', group='forex', slug='F3_gbpusd_low5_nextopen', **FX('GBPUSD', 0.00015), sig='low5', dirm='both', win='once', step=0.15, stepm=1.0, ne=2, lots=[0.01, 0.02, 0.04], tp=0.2, stop=3.0, exit='nextopen', addm=1),
@@ -79,6 +80,12 @@ def signal(name, D, up, dn, b=None):
         wr = ((h.rolling(2).max() - c) / (h.rolling(2).max() - l.rolling(2).min()).replace(0, np.nan) * -100).values
         return np.where((wr < -90) & up, 1, np.where((wr > -10) & dn, -1, 0))
     if name == 'low5': return np.where((c <= l.rolling(5).min().shift()).values & up, 1, np.where((c >= h.rolling(5).max().shift()).values & dn, -1, 0))
+    if name == 'vix_rev':  # VIX spiked (>1.15x its 10-day average) then fell >5% the next day; uses only VIX closes BEFORE day d
+        v = yahoo('^VIX', '1d', '2y').c; v.index = pd.DatetimeIndex(v.index).tz_localize('UTC').tz_convert('America/New_York').tz_localize(None).normalize()
+        v = v[~v.index.duplicated(keep='last')]; rev = ((v / v.rolling(10).mean()).shift() > 1.15) & (v.pct_change() < -0.05)
+        pos = np.searchsorted(v.index.values, D.index.values, side='left') - 1
+        r = np.where(pos >= 0, rev.values[np.clip(pos, 0, None)], False)
+        return np.where(r & up, 1, 0)
     if name == 'rsi2':
         r = rsi(c, 2).values; return np.where((r < 10) & up, 1, np.where((r > 90) & dn, -1, 0))
     if name == 'rsi3':
@@ -153,7 +160,7 @@ if __name__ == '__main__':
            'bots': res, 'plan_10k_aed_total': pt}
     # board files: one per market group, one row per bot (read by the Paper Trading Board refresh)
     PG = os.path.join(os.path.dirname(HERE), 'paper_groups'); os.makedirs(PG, exist_ok=True)
-    MK = {'I': 'US500', 'A': 'US500', 'B': 'US500', 'U': 'USTEC', 'L': 'US500', 'W': 'US500', 'D': 'US500', 'T': 'US500', 'Q': 'US500', 'G': 'XAUUSD (gold)', 'G1': 'XAUUSD (gold)', 'G2': 'XAUUSD (gold)', 'G3': 'XAUUSD (gold)', 'F1': 'EURUSD', 'F2': 'EURUSD', 'F3': 'GBPUSD', 'F4': 'GBPUSD'}
+    MK = {'I': 'US500', 'A': 'US500', 'B': 'US500', 'U': 'USTEC', 'L': 'US500', 'W': 'US500', 'D': 'US500', 'T': 'US500', 'Q': 'US500', 'V': 'USTEC', 'G': 'XAUUSD (gold)', 'G1': 'XAUUSD (gold)', 'G2': 'XAUUSD (gold)', 'G3': 'XAUUSD (gold)', 'F1': 'EURUSD', 'F2': 'EURUSD', 'F3': 'GBPUSD', 'F4': 'GBPUSD'}
     now = pd.Timestamp.utcnow().strftime('%Y-%m-%d %H:%M')
     for g, title in (('indices', 'Indices'), ('forex', 'Forex'), ('gold', 'Gold')):  # one file per market group
         rows = []

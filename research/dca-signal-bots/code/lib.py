@@ -22,6 +22,7 @@ def init(p):
     P=p; M.clear(); M.update(dict(np.load(f'm_{p}.npz')))
     import os
     if os.path.exists(f'b2_{p}.npz'): M.update(dict(np.load(f'b2_{p}.npz')))
+    if os.path.exists(f'v_{p}.npz'): M.update(dict(np.load(f'v_{p}.npz')))  # VIX signals/filters (prior-day VIX close)
     M['valid']=M['di']>=0; M['dic']=np.clip(M['di'],0,None)
     M['dec0']=M['valid']&(M['since']==0)
     # price-level scaling: every basket is sized as if at today's price (so 2012 $ moves count like 2026 $ moves)

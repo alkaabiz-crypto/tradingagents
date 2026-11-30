@@ -1,0 +1,37 @@
+market,bot,filt,pre,post,PASS
+XAUUSD,G ibs eod,none,611 dd87 n248,468 dd206 n79,
+XAUUSD,G ibs eod,lvl20,316 dd87 n193 (all 611/dd87; rand-skip 425±56),300 dd222 n67 (all 468/dd206; rand-skip 351±87),False
+XAUUSD,G ibs eod,lvl25,437 dd87 n218 (all 611/dd87; rand-skip 506±63),350 dd206 n73 (all 468/dd206; rand-skip 423±36),False
+XAUUSD,G ibs eod,hi20,295 dd66 n55 (all 611/dd87; rand-skip 113±65),168 dd117 n12 (all 468/dd206; rand-skip 91±49),False
+XAUUSD,G ibs eod,nospike,463 dd87 n215 (all 611/dd87; rand-skip 499±58),359 dd206 n64 (all 468/dd206; rand-skip 426±49),False
+XAUUSD,G ibs eod,spike,147 dd51 n33 (all 611/dd87; rand-skip 82±58),109 dd117 n15 (all 468/dd206; rand-skip 68±36),False
+XAUUSD,G ibs eod,contango,516 dd87 n231 (all 611/dd87; rand-skip 533±49),357 dd206 n72 (all 468/dd206; rand-skip 434±28),False
+XAUUSD,G ibs eod,backw,95 dd30 n17 (all 611/dd87; rand-skip 38±23),111 dd117 n7 (all 468/dd206; rand-skip 49±39),False
+XAUUSD,G ibs eod,vrsi_lo,556 dd82 n187 (all 611/dd87; rand-skip 386±50),312 dd221 n50 (all 468/dd206; rand-skip 315±85),False
+XAUUSD,G ibs eod,vrsi_hi,55 dd45 n61 (all 611/dd87; rand-skip 153±73),156 dd117 n29 (all 468/dd206; rand-skip 100±54),False
+XAUUSD,G ibs eod,pct_lo,378 dd89 n187 (all 611/dd87; rand-skip 409±50),275 dd254 n56 (all 468/dd206; rand-skip 328±92),False
+XAUUSD,G ibs eod,pct_hi,308 dd66 n94 (all 611/dd87; rand-skip 227±74),225 dd216 n44 (all 468/dd206; rand-skip 137±33),False
+XAUUSD,G1,none,767 dd116 n248,909 dd248 n79,
+XAUUSD,G1,lvl20,365 dd116 n193 (all 767/dd116; rand-skip 538±74),635 dd248 n67 (all 909/dd248; rand-skip 687±153),False
+XAUUSD,G1,lvl25,510 dd116 n218 (all 767/dd116; rand-skip 657±65),736 dd248 n73 (all 909/dd248; rand-skip 819±85),False
+XAUUSD,G1,hi20,402 dd75 n55 (all 767/dd116; rand-skip 145±88),274 dd157 n12 (all 909/dd248; rand-skip 273±116),False
+XAUUSD,G1,nospike,570 dd99 n215 (all 767/dd116; rand-skip 645±65),560 dd248 n64 (all 909/dd248; rand-skip 816±99),False
+XAUUSD,G1,spike,198 dd83 n33 (all 767/dd116; rand-skip 105±73),349 dd179 n15 (all 909/dd248; rand-skip 205±130),False
+XAUUSD,G1,contango,663 dd109 n231 (all 767/dd116; rand-skip 686±54),716 dd248 n72 (all 909/dd248; rand-skip 837±78),False
+XAUUSD,G1,backw,104 dd30 n17 (all 767/dd116; rand-skip 40±41),193 dd157 n7 (all 909/dd248; rand-skip 143±125),False
+XAUUSD,G1,vrsi_lo,638 dd99 n187 (all 767/dd116; rand-skip 505±74),543 dd259 n50 (all 909/dd248; rand-skip 615±161),False
+XAUUSD,G1,vrsi_hi,130 dd92 n61 (all 767/dd116; rand-skip 184±94),366 dd179 n29 (all 909/dd248; rand-skip 278±105),False
+XAUUSD,G1,pct_lo,404 dd102 n187 (all 767/dd116; rand-skip 527±79),568 dd248 n56 (all 909/dd248; rand-skip 655±174),False
+XAUUSD,G1,pct_hi,437 dd84 n94 (all 767/dd116; rand-skip 282±114),628 dd248 n44 (all 909/dd248; rand-skip 341±119),False
+XAUUSD,G3,none,468 dd99 n250,430 dd206 n79,
+XAUUSD,G3,lvl20,238 dd95 n194 (all 468/dd99; rand-skip 325±39),345 dd206 n67 (all 430/dd206; rand-skip 343±58),False
+XAUUSD,G3,lvl25,302 dd99 n219 (all 468/dd99; rand-skip 383±53),394 dd206 n73 (all 430/dd206; rand-skip 401±31),False
+XAUUSD,G3,hi20,230 dd68 n56 (all 468/dd99; rand-skip 85±54),85 dd119 n12 (all 430/dd206; rand-skip 116±45),False
+XAUUSD,G3,nospike,358 dd95 n215 (all 468/dd99; rand-skip 379±46),360 dd206 n64 (all 430/dd206; rand-skip 396±42),False
+XAUUSD,G3,spike,110 dd50 n35 (all 468/dd99; rand-skip 65±45),71 dd148 n15 (all 430/dd206; rand-skip 72±36),False
+XAUUSD,G3,contango,368 dd99 n233 (all 468/dd99; rand-skip 399±45),384 dd206 n72 (all 430/dd206; rand-skip 403±29),False
+XAUUSD,G3,backw,100 dd30 n17 (all 468/dd99; rand-skip 27±28),47 dd119 n7 (all 430/dd206; rand-skip 45±38),False
+XAUUSD,G3,vrsi_lo,375 dd99 n187 (all 468/dd99; rand-skip 291±47),356 dd206 n50 (all 430/dd206; rand-skip 308±55),False
+XAUUSD,G3,vrsi_hi,93 dd48 n63 (all 468/dd99; rand-skip 113±64),74 dd148 n29 (all 430/dd206; rand-skip 123±50),False
+XAUUSD,G3,pct_lo,268 dd95 n187 (all 468/dd99; rand-skip 315±41),351 dd206 n56 (all 430/dd206; rand-skip 325±62),False
+XAUUSD,G3,pct_hi,303 dd68 n96 (all 468/dd99; rand-skip 162±52),237 dd206 n44 (all 430/dd206; rand-skip 169±41),False
