@@ -1,6 +1,6 @@
 # Build per-market minute arrays + daily signals from tradingagents skills (candle brain, analyst indicators, lab dip/trend rules).
 import numpy as np, pandas as pd, sys, zipfile, glob
-sys.path.insert(0, '/home/user/tradingagents')
+sys.path.insert(0, '/home/user/ta_sju')
 from tradingagents.analytics.candles import detect_patterns, candle_features
 
 def load_hd(p):
@@ -10,13 +10,16 @@ def load_hd(p):
             z = zipfile.ZipFile(f); n = [x for x in z.namelist() if x.endswith('.csv')][0]
             out.append(pd.read_csv(z.open(n), sep=';', header=None, usecols=[0, 1, 2, 3, 4]))
         except Exception as ex: print('skip', f, ex)
-    d = pd.concat(out); t = pd.to_datetime(d[0], format='%Y%m%d %H%M%S') + pd.Timedelta(hours=5)
+    d = pd.concat(out); t = pd.to_datetime(d[0], format='%Y%m%d %H%M%S')
+    # histdata stamps are New York local time WITH daylight saving (verified: July open spike at 14:30 'UTC' under +5h)
+    t = pd.DatetimeIndex(t).tz_localize('America/New_York', ambiguous='NaT', nonexistent='shift_forward').tz_convert('UTC').tz_localize(None)
+    keep = ~t.isna(); d = d[keep]; t = t[keep]
     X = pd.DataFrame({'o': d[1].values, 'h': d[2].values, 'l': d[3].values, 'c': d[4].values}, index=t).sort_index()
     return X[~X.index.duplicated()]
 
-def load_bn():
+def load_bn(p='BTC'):
     out = []
-    for f in sorted(glob.glob('bn/BTCUSDT-1m-*.zip')):
+    for f in sorted(glob.glob(f"bn/{'ETHUSDT' if p=='ETH' else 'BTCUSDT'}-1m-*.zip")):
         z = zipfile.ZipFile(f); n = z.namelist()[0]
         d = pd.read_csv(z.open(n), header=None, usecols=[0, 1, 2, 3, 4])
         if d.iloc[0, 0] == 'open_time' or isinstance(d.iloc[0, 0], str): d = d.iloc[1:].astype(float)
@@ -79,7 +82,27 @@ def signals(D):
     S['sma_trend'] = np.sign(s50 - s200).fillna(0).values
     e10 = c.ewm(span=10, adjust=False).mean()
     S['ema10_pull'] = np.where((c < e10) & (e10 > s50) & (s50 > s200), 1, np.where((c > e10) & (e10 < s50) & (s50 < s200), -1, 0))
+    S['ibs10'] = np.where((ibs < 0.1) & up, 1, np.where((ibs > 0.9) & dn, -1, 0))
+    S['ibs_any'] = np.where(ibs < 0.2, 1, np.where(ibs > 0.8, -1, 0))  # no trend filter
+    wr10 = (h.rolling(10).max() - c) / (h.rolling(10).max() - l.rolling(10).min()).replace(0, np.nan) * -100
+    S['wr10'] = np.where((wr10 < -90) & up, 1, np.where((wr10 > -10) & dn, -1, 0))
+    r3_ = rsi(c, 3)
+    S['rsi3'] = np.where((r3_ < 15) & up, 1, np.where((r3_ > 85) & dn, -1, 0))
+    dnd = (c < c.shift()); upd = (c > c.shift())
+    S['down3'] = np.where(dnd & dnd.shift(fill_value=False) & dnd.shift(2, fill_value=False) & up, 1, np.where(upd & upd.shift(fill_value=False) & upd.shift(2, fill_value=False) & dn, -1, 0))
+    S['low5'] = np.where((c <= l.rolling(5).min().shift()) & up, 1, np.where((c >= h.rolling(5).max().shift()) & dn, -1, 0))
+    S['gapdn'] = np.where((o < l.shift()) & (ibs < 0.5) & up, 1, np.where((o > h.shift()) & (ibs > 0.5) & dn, -1, 0))
+    S['ibs_rsi2'] = np.where((ibs < 0.25) & (r2 < 20) & up, 1, np.where((ibs > 0.75) & (r2 > 80) & dn, -1, 0))
     S['nr4'] = P.nr4.astype(float).values  # marker only; direction set intraday by the breakout
+    # calendar / session edges (decided at the close)
+    dow = D.index.dayofweek; upn = up.values; dnn = dn.values
+    S['overnight'] = np.where(upn, 1, np.where(dnn, -1, 0)) * 1.0
+    S['turn_tue'] = np.where((dow == 0) & (c < c.shift()).values & upn, 1, 0)
+    S['fri_dip'] = np.where((dow == 4) & (c < c.shift()).values & upn, 1, 0)
+    mon = pd.Series(D.index.to_period('M'), index=D.index)
+    rk = mon.groupby(mon).cumcount(ascending=False).values  # 0 = last trading day of month
+    S['tom'] = np.where((rk == 3) & upn, 1, 0)  # buy 4th-last day close, hold into new month
+    S['mid_short'] = np.where((pd.Series(D.index.day, index=D.index).between(14, 18)).values & (c > c.shift()).values & dnn, -1, 0)
     S = {k: np.nan_to_num(np.asarray(v, dtype=np.float64)) for k, v in S.items()}
     # signal-off exits (at a decision time): long exits when close > prior high, short when close < prior low
     exL = (c > h.shift()).values; exS = (c < l.shift()).values
@@ -87,21 +110,27 @@ def signals(D):
     return S, exL, exS, tr
 
 CFG = {  # decision time convention
+    'GRXEUR': ('Europe/Berlin', '09:00', '17:25'), 'UKXGBP': ('Europe/London', '08:00', '16:25'), 'JPXJPY': ('Asia/Tokyo', '09:00', '14:55'),
+    'XAGUSD': ('ny', None, '16:30'), 'WTIUSD': ('ny', None, '14:25'), 'GBPUSD': ('ny', None, '16:30'), 'USDJPY': ('ny', None, '16:30'), 'AUDUSD': ('ny', None, '16:30'), 'ETH': ('utc', None, '00:00'),
     'SPXUSD': ('ny', '09:30', '15:55'), 'NSXUSD': ('ny', '09:30', '15:55'),
     'XAUUSD': ('ny', None, '16:30'), 'EURUSD': ('ny', None, '16:30'), 'BCOUSD': ('ny', None, '14:25'),
     'BTC': ('utc', None, '00:00'),
+    'ETXEUR': ('Europe/Berlin', '09:00', '17:25'), 'FRXEUR': ('Europe/Paris', '09:00', '17:25'), 'AUXAUD': ('Australia/Sydney', '10:00', '15:55'), 'HKXHKD': ('Asia/Hong_Kong', '09:30', '15:55'),
 }
 
 def build(p):
-    X = load_bn() if p == 'BTC' else load_hd(p)
+    X = load_bn(p) if p in ('BTC', 'ETH') else load_hd(p)
     X = X['2012-01-01':]
+    if p == 'GRXEUR':  # histdata GER40 file holds another index from Jun 2020 to Dec 2023 (audit Nov 29): drop it
+        X = X[(X.index < '2020-06-01') | (X.index >= '2024-01-01')]
     tz, sess0, dec = CFG[p]
-    lt = X.index.tz_localize('UTC').tz_convert('America/New_York').tz_localize(None) if tz == 'ny' else X.index
+    TZ = {'ny': 'America/New_York'}.get(tz, tz)
+    lt = X.index.tz_localize('UTC').tz_convert(TZ).tz_localize(None) if tz != 'utc' else X.index
     hh, mm = map(int, dec.split(':')); decm = hh * 60 + mm
     mins = lt.hour * 60 + lt.minute
     # trading-day label: bars at/after the decision time belong to the next day
-    lab = lt.normalize() + pd.to_timedelta((mins > decm).astype(int) * 1, unit='D') if tz == 'ny' else lt.normalize()
-    if p == 'BTC':
+    lab = lt.normalize() + pd.to_timedelta((mins > decm).astype(int) * 1, unit='D') if tz != 'utc' else lt.normalize()
+    if p in ('BTC', 'ETH'):
         lab = lt.normalize()
     lab = pd.DatetimeIndex(lab)
     Y = X.copy(); Y['d'] = lab
@@ -109,8 +138,8 @@ def build(p):
         s0h, s0m = map(int, sess0.split(':'))
         Y = Y[(mins >= s0h * 60 + s0m) & (mins <= decm)]
     D = Y.groupby('d').agg(Open=('o', 'first'), High=('h', 'max'), Low=('l', 'min'), Close=('c', 'last'), n=('c', 'size'))
-    D = D[D.n >= (200 if p == 'BTC' else 60)].drop(columns='n')
-    D = D[D.index.dayofweek < 5] if p != 'BTC' else D
+    D = D[D.n >= (200 if p in ('BTC', 'ETH') else 60)].drop(columns='n')
+    D = D[D.index.dayofweek < 5] if p not in ('BTC', 'ETH') else D
     # decision instant of each day = last bar of that day (UTC)
     lastbar = Y.groupby('d').apply(lambda g: g.index[-1]).reindex(D.index)
     dec_t = pd.DatetimeIndex(lastbar.values) + pd.Timedelta(minutes=1)

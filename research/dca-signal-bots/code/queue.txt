@@ -1,0 +1,112 @@
+python wrval.py GRXEUR 10
+python wropt.py WTIUSD 2000
+python wrval.py WTIUSD 10
+python wropt.py BCOUSD 2000
+python wrval.py BCOUSD 10
+python wropt.py XAGUSD 2000
+python wrval.py XAGUSD 10
+python validate.py XAUUSD 4 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+TAG=_calm python sigopt.py BTC 2500 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py BTC 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigopt.py ETH 2500 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py ETH 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigopt.py XAUUSD 2500 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py XAUUSD 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigopt.py UKXGBP 2500 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py UKXGBP 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigopt.py JPXJPY 2500 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py JPXJPY 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+python prep_open.py SPXUSD
+TAG=_gap python sigopt.py NSXUSDO 2000 gap10,gap25,gap50,gap25t,gap50t
+TAG=_gap python sigval.py NSXUSDO 10 gap10,gap25,gap50,gap25t,gap50t
+TAG=_gap python sigopt.py SPXUSDO 2000 gap10,gap25,gap50,gap25t,gap50t
+TAG=_gap python sigval.py SPXUSDO 10 gap10,gap25,gap50,gap25t,gap50t
+TAG=_cal python sigopt.py SPXUSD 2000 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py SPXUSD 10 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py NSXUSD 2000 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py NSXUSD 10 overnight,turn_tue,fri_dip,tom,mid_short
+python search.py UKXGBP 500 all _s
+python validate.py UKXGBP 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py GRXEUR 500 all _s
+python validate.py GRXEUR 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py JPXJPY 500 all _s
+python validate.py JPXJPY 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py XAGUSD 500 all _s
+python validate.py XAGUSD 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py BCOUSD 500 all _s
+python validate.py BCOUSD 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py EURUSD 500 all _s
+python validate.py EURUSD 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py BTC 600 all _s
+python validate.py BTC 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+python search.py ETH 600 all _s
+python validate.py ETH 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short,gap10,gap25,gap50,gap25t,gap50t,ibs,ibs10,rsi2,rsi3,low5,down3 _s _s
+TAG=_cal python sigopt.py XAUUSD 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py XAUUSD 8 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py UKXGBP 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py UKXGBP 8 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py GRXEUR 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py GRXEUR 8 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py JPXJPY 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py JPXJPY 8 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py BTC 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py BTC 8 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigopt.py ETH 1500 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py ETH 8 overnight,turn_tue,fri_dip,tom,mid_short
+python prep_tf.py 4h SPXUSD
+TAG=_tf python sigopt.py SPXUSD_4h 1500 ibs,ibs10,rsi2,rsi3,low5,down3
+TAG=_tf python sigval.py SPXUSD_4h 8 ibs,ibs10,rsi2,rsi3,low5,down3
+python prep_tf.py 4h NSXUSD
+TAG=_tf python sigopt.py NSXUSD_4h 1500 ibs,ibs10,rsi2,rsi3,low5,down3
+TAG=_tf python sigval.py NSXUSD_4h 8 ibs,ibs10,rsi2,rsi3,low5,down3
+python prep_tf.py 1h SPXUSD
+TAG=_tf python sigopt.py SPXUSD_1h 1500 ibs,ibs10,rsi2,rsi3,low5,down3
+TAG=_tf python sigval.py SPXUSD_1h 8 ibs,ibs10,rsi2,rsi3,low5,down3
+python prep_tf.py 1h NSXUSD
+TAG=_tf python sigopt.py NSXUSD_1h 1500 ibs,ibs10,rsi2,rsi3,low5,down3
+TAG=_tf python sigval.py NSXUSD_1h 8 ibs,ibs10,rsi2,rsi3,low5,down3
+until grep -q DONE dl5.log; do sleep 20; done
+python prep.py ETXEUR | cut -c1-80
+python audit.py ETXEUR 2>&1 | grep -v Warn | tee -a res/audit_new.log
+python prep.py FRXEUR | cut -c1-80
+python audit.py FRXEUR 2>&1 | grep -v Warn | tee -a res/audit_new.log
+python prep.py AUXAUD | cut -c1-80
+python audit.py AUXAUD 2>&1 | grep -v Warn | tee -a res/audit_new.log
+python prep.py HKXHKD | cut -c1-80
+python audit.py HKXHKD 2>&1 | grep -v Warn | tee -a res/audit_new.log
+python wropt.py ETXEUR 2000
+python wrval.py ETXEUR 10
+TAG=_calm python sigopt.py ETXEUR 2000 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py ETXEUR 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_cal python sigopt.py ETXEUR 1200 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py ETXEUR 8 overnight,turn_tue,fri_dip,tom,mid_short
+python wropt.py FRXEUR 2000
+python wrval.py FRXEUR 10
+TAG=_calm python sigopt.py FRXEUR 2000 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py FRXEUR 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_cal python sigopt.py FRXEUR 1200 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py FRXEUR 8 overnight,turn_tue,fri_dip,tom,mid_short
+python wropt.py AUXAUD 2000
+python wrval.py AUXAUD 10
+TAG=_calm python sigopt.py AUXAUD 2000 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py AUXAUD 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_cal python sigopt.py AUXAUD 1200 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py AUXAUD 8 overnight,turn_tue,fri_dip,tom,mid_short
+python wropt.py HKXHKD 2000
+python wrval.py HKXHKD 10
+TAG=_calm python sigopt.py HKXHKD 2000 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_calm python sigval.py HKXHKD 10 ibs,ibs10,low10,rsi2,rsi3,down3,low5,connorsR3,ibs_rsi2,candle_rev_trend
+TAG=_cal python sigopt.py HKXHKD 1200 overnight,turn_tue,fri_dip,tom,mid_short
+TAG=_cal python sigval.py HKXHKD 8 overnight,turn_tue,fri_dip,tom,mid_short
+python search.py ETXEUR 500 all _s
+python validate.py ETXEUR 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short _s _s
+python search.py FRXEUR 500 all _s
+python validate.py FRXEUR 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short _s _s
+python search.py AUXAUD 500 all _s
+python validate.py AUXAUD 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short _s _s
+python search.py HKXHKD 500 all _s
+python validate.py HKXHKD 3 ibs,low10,wr2,rsi2,connorsR3,candle_rev,candle_rev_trend,candle_brain,rsi14,boll,macd_trend,sma_trend,ema10_pull,nr4,ibs10,ibs_any,wr10,rsi3,down3,low5,gapdn,ibs_rsi2,overnight,turn_tue,fri_dip,tom,mid_short _s _s
+TAG=_dip python sigopt.py SPXUSD 2500 dip_any,dip2,dip3
+TAG=_dip python sigval.py SPXUSD 12 dip_any,dip2,dip3
+TAG=_dip python sigopt.py NSXUSD 2500 dip_any,dip2,dip3
+TAG=_dip python sigval.py NSXUSD 12 dip_any,dip2,dip3

@@ -40,5 +40,5 @@ def one(cfg,a,b,ext,base=None,cap=3000.0,spmult=1.0,nrec=0):
     s,allow,eL,eS,mh=lib.arrays(cfg,ds)
     sp,sl,cs,L0=lib.COST[lib.P]; rec=np.zeros((max(nrec,1),4)); M=lib.M
     nb=X['nblock'] if news in ('pause','exit') else X['none']; nx=X['nexit'] if news=='exit' else X['none']
-    r=run2(M['o'],M['h'],M['l'],M['c'],s,allow,M['trend'],eL,eS,M['atr'],lib.idx(a),lib.idx(b),step,stepm,lib.lots(nextra,am),nextra,tp,stop,mh,cs,sp*spmult,sl,cap,rec,addm,stepabs,trail,tptr,nb,nx)
+    r=run2(M['o'],M['h'],M['l'],M['c'],s,allow,M['trend'],eL,eS,M['atr'],lib.idx(a),lib.idx(b),step,stepm,lib.lots(nextra,am),nextra,tp,stop,mh,cs,sp*spmult,sl,cap,rec,M['scl'],addm,stepabs,trail,tptr,nb,nx)
     return (r,rec[:r[6]]) if nrec else r

@@ -7,8 +7,8 @@ from numba import njit
 
 @njit(cache=True)
 def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lots, nextra, tpa, stopa, maxhold,
-        cs, spread, slip, cap, rec, addmode, stepabs, trla, tptra, nblock, nexit):
-    eq = cap; peak = cap; maxdd = 0.0; k = 0; d = 0
+        cs, spread, slip, cap, rec, scl, addmode, stepabs, trla, tptra, nblock, nexit):
+    csb = cs; eq = cap; peak = cap; maxdd = 0.0; k = 0; d = 0
     px = np.zeros(12); lt = np.zeros(12); bbest = 0.0; trl = 0.0; tpt = 0.0; tpon = False; tpbest = 0.0
     nxt = 0.0; stp = 0.0; tp = 0.0; slp = 0.0; t0 = 0
     nb = 0; nw = 0; blown = 0; nrec = 0
@@ -23,7 +23,7 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
         else:
             uo = -(o[i] + spread); uh = -(l[i] + spread); ul = -(h[i] + spread); uc = -(c[i] + spread)
         if k == 0:
-            nb += 1; k = 1; px[0] = uo + spread + slip; lt[0] = lots[0]
+            csb = cs * scl[i]; nb += 1; k = 1; px[0] = uo + spread + slip; lt[0] = lots[0]
             nxt = px[0] - stp; bbest = uo; tpon = False
         else:
             # forced exits at bar open
@@ -31,7 +31,7 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
                 tl = 0.0; ws = 0.0
                 for j in range(k):
                     tl += lt[j]; ws += lt[j] * px[j]
-                p = tl * cs * ((uo - slip) - ws / tl); eq += p
+                p = tl * csb * ((uo - slip) - ws / tl); eq += p
                 if p > 0: nw += 1
                 if nrec < rec.shape[0]:
                     rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
@@ -53,7 +53,7 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
             addl = nxt - spread if (k <= nextra and (addmode == 0 or addok[i] * d > 0) and stp > 0 and not nblock[i]) else -1e18
             if stopl >= addl and ul <= stopl:
                 f = min(stopl, uo)
-                p = tl * cs * ((f - slip) - avg); eq += p
+                p = tl * csb * ((f - slip) - avg); eq += p
                 if p > 0: nw += 1
                 if nrec < rec.shape[0]:
                     rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
@@ -75,7 +75,7 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
         for j in range(k):
             tl += lt[j]; ws += lt[j] * px[j]
         avg = ws / tl
-        wf = tl * cs * ((ul - slip) - avg)
+        wf = tl * csb * ((ul - slip) - avg)
         maxdd = max(maxdd, peak - (eq + wf))
         if eq + wf <= 0:
             eq = 0.0; blown = 1; break
@@ -89,7 +89,7 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
             continue
         if (not added) and uh >= avg + tp:
             f = max(avg + tp, uo)
-            p = tl * cs * ((f - slip) - avg); eq += p
+            p = tl * csb * ((f - slip) - avg); eq += p
             nw += 1
             if nrec < rec.shape[0]:
                 rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
@@ -101,5 +101,5 @@ def run2(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, l
         if d > 0: uc = c[e - 1]
         else: uc = -(c[e - 1] + spread)
         for j in range(k):
-            fl += lt[j] * cs * ((uc - slip) - px[j])
+            fl += lt[j] * csb * ((uc - slip) - px[j])
     return eq + fl - cap, maxdd, nb, nw, blown, isopen, nrec

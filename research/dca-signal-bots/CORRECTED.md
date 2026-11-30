@@ -1,0 +1,44 @@
+# Signal-led DCA bots: corrected results (Nov 29-30 2026)
+
+Everything in README.md from before Nov 29 21:00 UTC is WRONG. Two bugs were fixed:
+1. histdata 1-min timestamps are New York local time WITH daylight saving. Loading them as fixed EST put every
+   Mar-Nov bar 1 hour late. Fixed in code/prep.py (`tz_localize('America/New_York')` then UTC).
+2. Baskets were sized at each year's price level (S&P 1,400 in 2012), so old drops looked 2-5x too small.
+   code/lib.py now scales every basket to today's price (`scl = c_last / c`).
+
+Every market passed code/audit.py before use: 9:30 NY open spike in Jan and Jul, winter-vs-summer intraday profile at
+lag 0, gold 17:00 NY break, daily closes vs Yahoo official closes (winter and summer, no +-1 day shift).
+STOXX50, AUS200 and HK50 histdata files FAIL the audit and are not used. GER40 Jun 2020 to Dec 2023 is a different index
+and is cut out.
+
+Checks for every passer: pick on 2012-23 only, confirm 2024+, beat coin-flip direction and random-day baselines
+(8 seeds, mean + 2 sd, both periods), spread x1.5 and x2, 1-week windows with random start hours (no week drops > $300),
+40 random 1-year starts, at least half of one-step neighbours pass, worst drop <= $300 at today's prices, Exness Standard
+swap-free costs and min lots.
+
+## Key finding: the "calm" filter
+Skip new baskets when ATR14/close is in its top 30% of the past 252 days. Results hold for cutoffs from 50% to 80%.
+This turns the failing %R(2) DCA into a passer (old %R2: 2012-23 drop $603).
+
+## Passers on paper from Nov 30 (code/dca_paper.py, ledger in tradingagents-lab/dca_paper/)
+| Bot | 2012-23 $ / drop | 2024+ $ / drop | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| A US500 %R2-80 calm DCA (0.14/0.21/0.32 every .15 ATR, TP .5, stop 3 ATR) | 2178 / 266 | 1055 / 84 | 320 | 418 | 305 |
+| B US500 %R2-80 calm 5-day (0.14+0.28 at .6 ATR, 5-day cap) | 1242 / 169 | 504 / 58 | 152 | 214 | 132 |
+| U USTEC %R5-90 calm (0.05+0.10 at .6 ATR, TP .3, stop 1.5) | 1195 / 177 | 601 / 124 | 237 | 172 | 189 |
+| I US500 IBS long DCA | 1691 / 258 | 670 / 194 | 194 | 274 | 181 |
+| T US500 IBS<0.1 all-day DCA | 1198 / 245 | 942 / 97 | 168 | 415 | 282 |
+| W US500 Turnaround Tuesday DCA (every year green) | 1305 / 210 | 624 / 79 | 251 | 201 | 121 |
+| D US500 2-signal dip DCA (>=2 of 8 dip signals, calm; no losing year) | 1543 / 206 | 663 / 84 | 186 | 285 | 186 |
+| L US500 5-day-low DCA | 963 / 157 | 343 / 114 | 124 | 129 | 90 |
+| Gold IBS long DCA (weak) | 611 / 87 | 468 / 205 | 27 | 286 | 155 |
+
+Portfolios (code/port2.py, 15-min marked equity, today's prices, 2012-26):
+- $300 limit: T + D drop $292, no losing year (2024 +327, 2025 +702, 2026 +472); U + T drop $251 (405/589/471).
+- ~10,000 AED: A + U + I + T + W drop $596, no losing year (2024 +1172, 2025 +1519, 2026 +1103).
+
+## Fails (corrected data)
+Candle/oil/macro skip-filters (25 rules + walk-forward ML) do not beat random skipping. Brain v2 (gradient boosting on
+candle + oil + macro features, retrained yearly) predicts the 2-day move no better than "always up" and fails as an entry.
+%R calm and calm re-tunes fail on gold, UK100, JP225, GER40, FRA40, USOIL, UKOIL, silver, BTC, ETH. Gap fades, 1h/4h bars,
+EURUSD and other FX fail or are too small. BTC 10-day-low DCA and UK100 Friday-dip pass but earn too little.

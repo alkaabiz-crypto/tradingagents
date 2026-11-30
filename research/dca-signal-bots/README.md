@@ -1,5 +1,7 @@
 # Signal-led DCA bots (tradingagents skills only), tested 2026-11-29
 
+> **WARNING (Nov 29 2026 21:00 UTC): results below are from before the DST and price-level fixes and are wrong. See CORRECTED.md.**
+
 Question (Hazza): keep trying plain DCA baskets (first order, extra orders as price moves against, one basket take-profit),
 but let the tradingagents skills decide when and which way to start a basket and when to stop adding.
 Nothing from day-trader-skill is used.

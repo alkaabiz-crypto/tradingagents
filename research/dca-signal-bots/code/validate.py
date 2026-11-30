@@ -1,6 +1,6 @@
 import numpy as np,pandas as pd,sys,lib
 from multiprocessing import Pool
-PRE0={'BTC':'2019-08-01'}
+PRE0={'BTC':'2019-08-01','ETH':'2019-08-01','BTC_1h':'2019-08-01','BTC_4h':'2019-08-01','ETH_1h':'2019-08-01','ETH_4h':'2019-08-01'}
 def cfgt(r):
     c=tuple(r[k] for k in 'sig dirm win step stepm nextra am tp stop exit addm'.split())
     return (c[0],c[1],c[2],float(c[3]),float(c[4]),int(c[5]),float(c[6]),float(c[7]),float(c[8]),c[9],int(c[10]))
@@ -15,7 +15,7 @@ def neigh(cfg):
             if 0<=i+di<len(v): c=list(cfg); c[j+1]=v[i+di]; out.append(tuple(c))
     return out
 def val(cfg):
-    a=PRE0.get(lib.P,'2012-01-01'); per=[(a,'2024-01-01'),('2024-01-01','2026-12-01')]
+    a=PRE0.get(lib.P,'2012-01-01'); pe={'GRXEUR':'2020-06-01'}.get(lib.P,'2024-01-01'); per=[(a,pe),('2024-01-01','2026-12-01')]
     res={'cfg':cfg}
     for nm,(x,y) in zip(['pre','post'],per):
         r=lib.one(cfg,x,y); res[nm]=r
@@ -24,7 +24,7 @@ def val(cfg):
         res[nm+'_coin']=(co.mean(),co.std()); res[nm+'_rand']=(ra.mean(),ra.std())
         res[nm+'_sp15']=lib.one(cfg,x,y,spmult=1.5)[0]
         res[nm+'_beat']=bool(r[0]>co.mean()+2*co.std() and r[0]>ra.mean()+2*ra.std())
-    rng=np.random.default_rng(3); W=pd.date_range(a,'2026-11-02',freq='W-MON'); wk=[]
+    rng=np.random.default_rng(3); W=[w for w in pd.date_range(a,'2026-11-02',freq='W-MON') if not (pd.Timestamp(pe)<=w<pd.Timestamp('2024-01-01'))]; wk=[]
     for w in W:
         st=w+pd.Timedelta(hours=int(rng.integers(0,72)))
         r=lib.one(cfg,str(st)[:16],str(st+pd.Timedelta(days=7))[:16],cap=3000)
@@ -36,14 +36,14 @@ def val(cfg):
     return res
 if __name__=='__main__':
     p=sys.argv[1]; K=int(sys.argv[2]) if len(sys.argv)>2 else 3
-    D=pd.read_csv(f'res/search_{p}.csv')
+    D=pd.read_csv(f'res/search_{p}'+(sys.argv[5] if len(sys.argv)>5 else '')+'.csv')
     if len(sys.argv)>3: D=D[D.sig.isin(sys.argv[3].split(','))]
     tag=sys.argv[4] if len(sys.argv)>4 else ''
     m=(D.pre_pnl>0)&(D.pre_dd<=300)&(D.pre_blown==0)&(D.pre_n>=30)&(D.pre_w>=0.6*D.pre_n)
     C=D[m].assign(sc=lambda x:x.pre_pnl/x.pre_dd.clip(lower=50)).sort_values('sc',ascending=False).groupby('sig').head(K)
     cfgs=[cfgt(r) for _,r in C.iterrows()]
     with Pool(4,initializer=lib.init,initargs=(p,)) as pool: R=pool.map(val,cfgs,chunksize=1)
-    yrs={'pre':(2024-2012) if p!='BTC' else 4.4,'post':2.87}
+    
     rows=[]
     for r in R:
         c=r['cfg']; f=lambda k:r[k]
