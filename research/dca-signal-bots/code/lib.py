@@ -56,7 +56,7 @@ def arrays(cfg,dsig=None):
     if exit=='sigoff': eL=M['dec0']&M['exL_d'][M['dic']]; eS=M['dec0']&M['exS_d'][M['dic']]
     elif exit=='nextdec': eL=M['dec0']; eS=M['dec0']
     else: eL=np.zeros(len(s),np.bool_); eS=eL
-    mh=7200 if exit=='5day' else (390 if exit=='eod' else 0)
+    mh=7200 if exit=='5day' else (390 if exit=='eod' else (1000 if exit=='nextopen' else (2000 if exit=='2day' else 0)))
     return s,np.asarray(allow,np.bool_)&np.ones(len(s),np.bool_),eL,eS,mh
 def one(cfg,a,b,dsig=None,cap=3000.0,spmult=1.0,nrec=0):
     sig,dirm,win,step,stepm,nextra,am,tp,stop,exit,addm=cfg

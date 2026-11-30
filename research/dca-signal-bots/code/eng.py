@@ -7,8 +7,8 @@ from numba import njit
 
 @njit(cache=True)
 def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lots, nextra, tpa, stopa, maxhold,
-        cs, spread, slip, cap, rec, addmode):
-    eq = cap; peak = cap; maxdd = 0.0; k = 0; d = 0
+        cs, spread, slip, cap, rec, scl, addmode):
+    csb = cs; eq = cap; peak = cap; maxdd = 0.0; k = 0; d = 0
     px = np.zeros(10); lt = np.zeros(10)
     nxt = 0.0; stp = 0.0; tp = 0.0; slp = 0.0; t0 = 0
     nb = 0; nw = 0; blown = 0; nrec = 0
@@ -23,7 +23,7 @@ def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lo
         else:
             uo = -(o[i] + spread); uh = -(l[i] + spread); ul = -(h[i] + spread); uc = -(c[i] + spread)
         if k == 0:
-            nb += 1; k = 1; px[0] = uo + spread + slip; lt[0] = lots[0]
+            csb = cs * scl[i]; nb += 1; k = 1; px[0] = uo + spread + slip; lt[0] = lots[0]
             nxt = px[0] - stp
         else:
             # forced exits at bar open
@@ -31,7 +31,7 @@ def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lo
                 tl = 0.0; ws = 0.0
                 for j in range(k):
                     tl += lt[j]; ws += lt[j] * px[j]
-                p = tl * cs * ((uo - slip) - ws / tl); eq += p
+                p = tl * csb * ((uo - slip) - ws / tl); eq += p
                 if p > 0: nw += 1
                 if nrec < rec.shape[0]:
                     rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
@@ -51,7 +51,7 @@ def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lo
             addl = nxt - spread if (k <= nextra and (addmode == 0 or addok[i] * d > 0) and stp > 0) else -1e18
             if stopl >= addl and ul <= stopl:
                 f = min(stopl, uo)
-                p = tl * cs * ((f - slip) - avg); eq += p
+                p = tl * csb * ((f - slip) - avg); eq += p
                 if nrec < rec.shape[0]:
                     rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
                 k = 0; closed = True
@@ -72,14 +72,14 @@ def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lo
         for j in range(k):
             tl += lt[j]; ws += lt[j] * px[j]
         avg = ws / tl
-        wf = tl * cs * ((ul - slip) - avg)
+        wf = tl * csb * ((ul - slip) - avg)
         maxdd = max(maxdd, peak - (eq + wf))
         if eq + wf <= 0:
             eq = 0.0; blown = 1; break
         # take profit (only if the bar's low did not already touch an add level this bar: handled since adds came first)
         if (not added) and uh >= avg + tp:
             f = max(avg + tp, uo)
-            p = tl * cs * ((f - slip) - avg); eq += p
+            p = tl * csb * ((f - slip) - avg); eq += p
             nw += 1
             if nrec < rec.shape[0]:
                 rec[nrec, 0] = t0; rec[nrec, 1] = i; rec[nrec, 2] = p; rec[nrec, 3] = k; nrec += 1
@@ -91,5 +91,5 @@ def run(o, h, l, c, sig, allow, addok, exitL, exitS, atr, s, e, stepa, stepm, lo
         if d > 0: uc = c[e - 1]
         else: uc = -(c[e - 1] + spread)
         for j in range(k):
-            fl += lt[j] * cs * ((uc - slip) - px[j])
+            fl += lt[j] * csb * ((uc - slip) - px[j])
     return eq + fl - cap, maxdd, nb, nw, blown, isopen, nrec
