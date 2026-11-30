@@ -6,6 +6,7 @@
 Each run keeps the other half from the previous file. Rules are the lab's frozen rules (Plan A first, then candidates).
 Backtests are not guarantees: every signal can lose; "AED at risk" is the stop distance, or a 2-ATR guide where the rule has no stop."""
 import json, os, sys, time, urllib.request, numpy as np, pandas as pd
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))) if _os.path.basename(_os.path.dirname(_os.path.abspath(__file__))) != 'tradingagents-lab' else _os.path.dirname(_os.path.abspath(__file__))); import cryptofeed  # AUDIT FIX Nov 29 2026: crypto bars from Binance (see cryptofeed.py)
 from zoneinfo import ZoneInfo
 AED = 3.6725; OUT = "/mnt/project-files/tradingagents-lab/signals/today.json"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "crypto"
@@ -14,7 +15,7 @@ def uae(ts): return pd.Timestamp(ts).tz_convert(UAE).strftime("%a %d %b %H:%M UA
 def get(s, iv="1d", days=400):
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?interval={iv}&period1={int(time.time()) - days * 86400}&period2={int(time.time())}"
     for k in range(4):
-        try: r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60))["chart"]["result"][0]; break
+        try: r = cryptofeed.chart(u)["chart"]["result"][0]; break
         except Exception: time.sleep(5 * (k + 1))
     q = r["indicators"]["quote"][0]
     return pd.DataFrame({k: q[k] for k in ("open", "high", "low", "close")}, index=pd.to_datetime(r["timestamp"], unit="s", utc=True)).dropna()
@@ -44,11 +45,8 @@ if MODE == "crypto":
     def setup(d, kind):
         h, l = d.high, d.low; r = h - l; ins = (h < h.shift()) & (l > l.shift()); n4 = r <= r.rolling(4).min(); n7 = r <= r.rolling(7).min()
         return bool({"NR4": n4, "NR7": n7, "inside bar": ins, "ID/NR4": ins & n4}[kind].iloc[-1])
-    if setup(eth, "ID/NR4"): straddle("ETH ID/NR4", "ETHUSD", eth.high.iloc[-1], eth.low.iloc[-1], 0.2, "ETH", "Candidate", "inside day that is also NR4")
-    for coin, kind in (("ADA", "NR4"), ("XRP", "NR7"), ("XLM", "NR7"), ("DOGE", "inside bar"), ("XRP", "Williams")):
-        d, o = cdaily(f"{coin}-USD"); q = round(500 / d.close.iloc[-1], 0); l_ = d.iloc[-1]
-        if kind == "Williams": straddle(f"{coin} Williams", f"{coin}USD", o + 0.5 * (l_.high - l_.low), o - 0.5 * (l_.high - l_.low), q, coin, "Candidate", "$500 notional; Exness lot and spread not verified")
-        elif setup(d, kind): straddle(f"{coin} {kind}", f"{coin}USD", l_.high, l_.low, q, coin, "Candidate", "$500 notional; Exness lot and spread not verified")
+    # Nov 30 2026: ETH ID/NR4 and the alt-coin breakouts (ADA/XRP/XLM/DOGE) were removed from the candidate board:
+    # the Nov 29 audit found they fail on real Binance prices (Yahoo bars inflated them). They stay as shadow rows in brains_paper.py only.
     keep = [s for s in prev.get("signals", []) if s.get("session") == "US close"]
     for s in sig: s["session"] = "crypto day"
     sig = sig + keep
@@ -81,6 +79,16 @@ else:
         if not sig: sig.append(dict(group="info", session="US close", strategy="US index rules", action="no index signal today"))
     keep = [s for s in prev.get("signals", []) if s.get("session") == "crypto day"]
     sig = keep + sig
+try:  # gold AI weekly (paper candidate), set on Thursdays by gold_ai_paper/gold_ai_paper.py
+    _g = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gold_ai_paper", "ledger.json")))["summary"]
+    _c = _g.get("current") or {}
+    sig = [s for s in sig if s.get("session") != "gold weekly"]
+    sig.append(dict(group="Candidate", session="gold weekly", strategy="Gold AI + 50-day trend", market="XAUUSD",
+                    action=(_c.get("side", "FLAT") if _c else "no signal yet"), lot="0.01 lot",
+                    exit_rule="hold one week: enter at the Friday gold open (~03:00 UAE), exit at the next Friday open",
+                    note=list(_g.get("orders", {}).values())[0] if _g.get("orders") else "", status=list(_g.get("status", {}).values())[0] if _g.get("status") else ""))
+except Exception:
+    pass
 sig.sort(key=lambda s: (s.get("group") != "Plan A", s.get("session", "")))
 doc = dict(account="10,000 AED (~$2,720), Exness Standard swap-free, minimum lots", updated=uae(NOW), run=MODE,
            warning="Backtested rules, not guaranteed. Any signal can lose. Plan A first; candidates are paper-tested only.",
