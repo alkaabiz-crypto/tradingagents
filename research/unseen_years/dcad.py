@@ -37,7 +37,7 @@ def signal(name,D,up,dn,b,vix):
         pos=np.searchsorted(v.index.values,D.index.values,side='left')-1
         r=np.where(pos>=0,rev.values[np.clip(pos,0,None)],False); return np.where(r&up,1,0)
     raise ValueError(name)
-def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural'):
+def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural',guard=None):
     D=D.rename(columns={'open':'Open','high':'High','low':'Low','close':'Close'})
     o,h,l,c=D.Open,D.High,D.Low,D.Close
     s200=c.rolling(200).mean(); up=(c>s200).values; dn=(c<s200).values
@@ -46,6 +46,16 @@ def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural'):
         a14=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()
         cp=(a14/c).rolling(252,min_periods=60).rank(pct=True); sig=np.where((cp<0.7).values,sig,0)
     if b['dirm']=='long': sig=np.where(sig>0,sig,0)
+    if b.get('placebo') is not None:   # random days, same count, only on up-trend days (keeps the 200-day filter)
+        rng=np.random.default_rng(b['placebo']); k=int((sig>0).sum()); pool=np.where(up)[0]
+        sig=np.zeros(len(sig)); sig[rng.choice(pool,min(k,len(pool)),replace=False)]=1
+    g=guard or {}
+    vp=vix.reindex(D.index,method='ffill').shift(1).values   # VIX close known before the day's decision
+    vpd=vix.reindex(D.index,method='ffill').values           # VIX close of the decision day (decision at 15:56 NY ~ VIX near close)
+    blockday=np.zeros(len(D),bool)
+    if g.get('vixcap'): sig=np.where(np.nan_to_num(vp)>=g['vixcap'],0,sig)
+    if g.get('slope'): sl=s200-s200.shift(20); sig=np.where((sl<0).values,0,sig)
+    if g.get('noadd_vix'): blockday=np.nan_to_num(vp)>=g['noadd_vix']
     tr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean().fillna(0).values
     exL=(c>h.shift()).values; trend=np.where(up,1.0,np.where(dn,-1.0,0.0))
     n=len(D); O=o.values; H=h.values; L=l.values; C=c.values
@@ -69,6 +79,7 @@ def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural'):
     addok=np.zeros(4*n); addok[isdec]=trend
     for j in range(3): addok[j::4]=np.r_[0,trend[:-1]]
     z=np.zeros(4*n,np.bool_)
+    nbk=np.repeat(blockday,4)
     eL=z.copy()
     if b['exit']=='sigoff': eL[isdec]=exL
     mh={'5day':20}.get(b['exit'],0)
@@ -78,6 +89,6 @@ def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural'):
     Lt=np.zeros(12); Lt[:len(b['lots'])]=np.array(b['lots'])*lotmult
     spread=b['spread']*b.get('spmult',1.0)/scl; slip=b['slip']*b.get('spmult',1.0)/scl   # Exness cost scaled to each day's price level
     rec=np.zeros((20000,4))
-    r=run2v(po,ph,pl,pc,s.astype(float),allow,addok,eL,z,atr,a,e,b['step'],b['stepm'],Lt,b['ne'],b['tp'],b['stop'],mh,cs,spread,slip,100000.0,rec,scl,b.get('addm',1),0.0,0.0,0.0,z,z)
+    r=run2v(po,ph,pl,pc,s.astype(float),allow,addok,eL,z,atr,a,e,b['step'],b['stepm'],Lt,b['ne'],b['tp'],b['stop'],mh,cs,spread,slip,100000.0,rec,scl,b.get('addm',1),0.0,0.0,0.0,nbk,z)
     R=pd.DataFrame(rec[:r[6]],columns=['i0','i1','pnl','k']); R['date']=D.index.values[(R.i1.astype(int)//4)]
     return r,R
