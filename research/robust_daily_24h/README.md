@@ -156,3 +156,15 @@ Same %R10 rule in the minute engine at ~$1,000 per trade:
   | x2 | +$34/yr | +$83 | +$147 |
   | x3 | +$12 | +$64 | +$135 |
   - The small target makes it cost-sensitive. Check live Exness spreads at each index's close before real use.
+
+## Dec 1 night: neighbour check of 3-down (wmin_trend.py; 8 indices, minute CFD; eras 2012-19 / 2020-23 / 2024+)
+- Varied the number of down days (2/3/4), the trend filter (none/50/100/200-day) and the target (0.3/0.8 ATR).
+- 3-down + 200-day, as used on paper, sits on the best profit-per-drop frontier:
+  - TP 0.8: +$165 / +$123 / +$404 per year, drops $288 / $198 / $167.
+  - TP 0.3: +$68 / +$96 / +$164, drops $312 / $84 / $130.
+- With no trend filter it earns more but drops grow to $490-520 (TP 0.8).
+- 2-down loses in 2020-23 (TP 0.8) or has drops up to $1,270 with no filter.
+- 4-down is mostly positive but small.
+- 50- and 100-day filters are no better than the 200-day.
+- Verdict: the neighbourhood is mostly positive, so the pass is not a single lucky setting. Keep the paper versions unchanged.
+- Paper check: robust_dip_paper ran in the 22:22 UTC paper job on Dec 1. All three ledgers start Dec 2 with no errors.
