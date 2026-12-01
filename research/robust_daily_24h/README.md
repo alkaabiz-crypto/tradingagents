@@ -129,3 +129,24 @@ Same %R10 rule in the minute engine at ~$1,000 per trade:
   - Daily replay 1990-2011 (unseen): positive on 7/8 (US500 +$29, USTEC +$64, GER +$25, UK +$18, JP +$7, FR +$33, HK +$8, AUS -$0), drops <= $217.
   - US500 alone is weak in 2012-23 (+$1/yr minute). The strength is the spread across 8 markets.
 - Paper: robust_dip_paper.py writes ledger_down3.json and board rows "RD 3-down ..." (SHADOW).
+
+## Dec 1: full grid on minute CFD data, 8 indices, designed on 2012-2019 only (wmin_full.py, wmin_full_table.csv)
+- 7,808 versions.
+- Design gate: positive on 7+/8 indices, each drop <= $300, average win >= 80%, 400+ trades. 332 pass.
+- Out of sample: 83% of them are positive in 2020-23 and 99% in 2024+. Base rate over all versions is 74% and 95%.
+  - Dip-buying above the 200-day average is broadly positive in indices; the design adds a modest lift.
+- Rank correlation of 2012-19 profit with 2020-23 profit is 0.38, and with 2024+ 0.46.
+- 3-down (TP 0.8) ranks #10 of 332 on design.
+
+## Adds and quick targets on 3-down (wmin_add.py; 8 indices, minute CFD)
+| Version | 2012-19 | 2020-23 | 2024+ |
+|---|---|---|---|
+| TP 0.8, no adds | +$165/yr, 85%, dd $288 | +$123, 83%, dd $198 | +$404, 88%, dd $167 |
+| **TP 0.3, no adds ("quick")** | +$68, 93%, dd $312 | +$96, 94%, dd $84 | +$164, 94%, dd $130 |
+| TP 0.5 + 1 add at 1 ATR | +$118, 93%, dd $566 | | |
+| 2 adds | dd $1,514 (fails) | | |
+
+- Quick version, 1990-2011 (daily, unseen): +$60/yr, win 92%, dd $350 across 8 indices.
+- Random days with the same exits also win ~90% (small target, wide stop), but earn less. Real beats random 10/10 (2012-19), 9/10 (2020-23), 8/10 (2024+).
+- Paper: ledger_down3_quick.json, rows "RD 3-down quick ...".
+- Adds again raise the drop sharply. Not used.

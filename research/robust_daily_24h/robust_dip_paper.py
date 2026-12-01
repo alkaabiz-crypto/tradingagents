@@ -22,7 +22,8 @@ def bot(name,sym,costp,rule='wr10'):
     atr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()
     up=c>c.rolling(200).mean(); hh=h.rolling(10).max(); ll=l.rolling(10).min(); wr=(hh-c)/(hh-ll).replace(0,np.nan)*-100
     sig=(wr<-80)&up
-    if rule=='down3': dn=(c<c.shift()); sig=dn&dn.shift(1,fill_value=False)&dn.shift(2,fill_value=False)&up   # 3 down closes in a row, above 200-day
+    tpm=0.3 if rule=='down3q' else TP
+    if rule in ('down3','down3q'): dn=(c<c.shift()); sig=dn&dn.shift(1,fill_value=False)&dn.shift(2,fill_value=False)&up   # 3 down closes in a row, above 200-day
     trades=[]; pos=None
     for i in range(len(D)):
         d=D.index[i]
@@ -30,7 +31,7 @@ def bot(name,sym,costp,rule='wr10'):
         if pos:
             ent,a,qty,d0=pos; cost=costp*c.iloc[i]
             if l.iloc[i]<=ent-SL*a: px=ent-SL*a; why='stop'
-            elif h.iloc[i]>=ent+TP*a: px=ent+TP*a; why='target'
+            elif h.iloc[i]>=ent+tpm*a: px=ent+tpm*a; why='target'
             elif rule=='wr10' and c.iloc[i]>h.iloc[i-1]: px=c.iloc[i]; why='close above prior high'
             else: px=None
             if px is not None:
@@ -55,6 +56,15 @@ if __name__=='__main__':
         try: x=bot(n,s_,cp,rule='down3')
         except Exception as e: x=dict(bot=n,symbol=s_,error=str(e))
         x['rule']='down3'; res3.append(x)
+    # Dec 1 quick version (Hazza style): same 3-down signal, TP +0.3 ATR, stop -3 ATR. Minute CFD 8 indices: 2012-19 +$68/yr win 93% dd $312;
+    # 2020-23 +$96 win 94% dd $84; 2024+ +$164 win 94% dd $130; 1990-2011 daily +$60/yr win 92% dd $350. Beats random 27/30 era-seeds.
+    resq=[]
+    for n in ('US500','USTEC','DE30 (GER40)','UK100','JP225','FR40','AUS200','HK50'):
+        s_,cp=MK[n]
+        try: x=bot(n,s_,cp,rule='down3q')
+        except Exception as e: x=dict(bot=n,symbol=s_,error=str(e))
+        x['rule']='down3q'; resq.append(x)
+    json.dump(dict(start=START,plan_total=round(sum(x.get('total_incl_open',0) for x in resq),2),plan_kill=PLAN_KILL,bots=resq),open(os.path.join(HERE,'ledger_down3_quick.json'),'w'),indent=1)
     json.dump(dict(start=START,plan_total=round(sum(x.get('total_incl_open',0) for x in res3),2),plan_kill=PLAN_KILL,bots=res3),open(os.path.join(HERE,'ledger_down3.json'),'w'),indent=1)
     tot=round(sum(x.get('total_incl_open',0) for x in res),2)
     json.dump(dict(start=START,rule=__doc__,plan_total=tot,plan_kill=PLAN_KILL,killed=bool(tot<=PLAN_KILL),bots=res),open(os.path.join(HERE,'ledger.json'),'w'),indent=1)
@@ -65,5 +75,8 @@ if __name__=='__main__':
     rows+=[{'name':'RD 3-down '+x['bot'],'market':x['bot'],'size':'~$1,000 notional','status':'Stopped' if x.get('killed') else 'Shadow (minute-tested, 8 indices)',
            'today':x.get('last_signal','no data'),'open':'Open' if x.get('open_basket') else 'Flat','trades':len(x.get('trades',[])),'won':x.get('wins',0),
            'pnl_usd':x.get('total_incl_open',0.0),'drawdown_usd':0.0,'kill_usd':KILL} for x in res3]
+    rows+=[{'name':'RD 3-down quick '+x['bot'],'market':x['bot'],'size':'~$1,000 notional','status':'Stopped' if x.get('killed') else 'Shadow (minute-tested, 8 indices, ~93% wins)',
+           'today':x.get('last_signal','no data'),'open':'Open' if x.get('open_basket') else 'Flat','trades':len(x.get('trades',[])),'won':x.get('wins',0),
+           'pnl_usd':x.get('total_incl_open',0.0),'drawdown_usd':0.0,'kill_usd':KILL} for x in resq]
     json.dump({'group':'Robust %R10 dip (10 indices)','updated_utc':now,'bots':rows},open(os.path.join(PG,'robust_dip.json'),'w'),indent=1)
     print(json.dumps(dict(plan_total=tot,bots=[(x['bot'],x.get('last_signal'),x.get('error')) for x in res])))
