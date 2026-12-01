@@ -105,3 +105,27 @@ Same %R10 rule in the minute engine at ~$1,000 per trade:
 **Other families**
 - Month-end (turn of month): positive on most indices before 2024 but fading since. All indices trade the same days (plan drop $820-1,320). Not added.
 - Shorting rallies below the 200-day average: loses.
+
+## Dec 1: all 921 US500 passers re-tested on minute CFD data, 8 indices (wmin_grid.py)
+| Index | Real versions positive 2012-23 / 2024+ | Random-day versions |
+|---|---|---|
+| US500 | 95% / 100% | 63% / 84% |
+| USTEC | 98% / 92% | 77% / 64% |
+| JP225 | 74% / 78% | 55% / 71% |
+| FR40 | 79% / 51% | 66% / 42% |
+| HK50 | 65% / 82% | 31% / 64% |
+| GER40 | 58% / 75% | 55% / 83% |
+| UK100 | 38% / 89% | 46% / 82% |
+| AUS200 | 64% / 37% | 57% / 44% |
+
+- 46 real versions pass (profit >0 both eras, drop <= $300) on 7+ of 8 indices. No random version passes on more than 6.
+- **Second pass, "3-down" (best 2012-23 total among those 46)**:
+  - Rule: 3 down closes in a row, index above its 200-day average. Buy 1 order at the close. Target +0.8 ATR14, stop -3 ATR14, no other exit.
+  - Minute CFD, 8 indices at ~$1,000 each:
+    - 2012-23: +$151/yr, win 84%, drop $288.
+    - 2024+: +$404/yr, win 88%, drop $167.
+  - Losing years: 2018 -$168, 2020 -$56, 2022 -$56.
+  - Random entry days (10 seeds): -$28 to +$85/yr, against real $151.
+  - Daily replay 1990-2011 (unseen): positive on 7/8 (US500 +$29, USTEC +$64, GER +$25, UK +$18, JP +$7, FR +$33, HK +$8, AUS -$0), drops <= $217.
+  - US500 alone is weak in 2012-23 (+$1/yr minute). The strength is the spread across 8 markets.
+- Paper: robust_dip_paper.py writes ledger_down3.json and board rows "RD 3-down ..." (SHADOW).

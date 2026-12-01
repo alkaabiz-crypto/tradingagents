@@ -16,12 +16,14 @@ def yahoo(sym):
     r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60))["chart"]["result"][0]
     q=r["indicators"]["quote"][0]; idx=pd.to_datetime(np.array(r["timestamp"])+r['meta'].get('gmtoffset',0),unit='s').normalize()
     D=pd.DataFrame({k:q[k] for k in ("high","low","close")},index=idx).dropna(); return D[~D.index.duplicated(keep='last')]
-def bot(name,sym,costp):
+def bot(name,sym,costp,rule='wr10'):
     D=yahoo(sym); h,l,c=D.high,D.low,D.close
     if (pd.Timestamp.now('UTC').tz_localize(None).normalize()==D.index[-1]) and pd.Timestamp.now('UTC').hour<22 and sym in ('^GSPC','^NDX','^DJI'): D=D.iloc[:-1]; h,l,c=D.high,D.low,D.close  # unfinished US day
     atr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()
     up=c>c.rolling(200).mean(); hh=h.rolling(10).max(); ll=l.rolling(10).min(); wr=(hh-c)/(hh-ll).replace(0,np.nan)*-100
-    sig=(wr<-80)&up; trades=[]; pos=None
+    sig=(wr<-80)&up
+    if rule=='down3': dn=(c<c.shift()); sig=dn&dn.shift(1,fill_value=False)&dn.shift(2,fill_value=False)&up   # 3 down closes in a row, above 200-day
+    trades=[]; pos=None
     for i in range(len(D)):
         d=D.index[i]
         if d<pd.Timestamp(START): continue
@@ -29,7 +31,7 @@ def bot(name,sym,costp):
             ent,a,qty,d0=pos; cost=costp*c.iloc[i]
             if l.iloc[i]<=ent-SL*a: px=ent-SL*a; why='stop'
             elif h.iloc[i]>=ent+TP*a: px=ent+TP*a; why='target'
-            elif c.iloc[i]>h.iloc[i-1]: px=c.iloc[i]; why='close above prior high'
+            elif rule=='wr10' and c.iloc[i]>h.iloc[i-1]: px=c.iloc[i]; why='close above prior high'
             else: px=None
             if px is not None:
                 trades.append(dict(opened=str(d0.date()),closed=str(d.date()),why=why,pnl=round(qty*(px-ent)-qty*cost,2))); pos=None; continue
@@ -45,11 +47,23 @@ if __name__=='__main__':
     for n,(s,cp) in MK.items():
         try: res.append(bot(n,s,cp))
         except Exception as e: res.append(dict(bot=n,symbol=s,error=str(e)))
+    # Dec 1 rule 2 (minute-data pass on 8 indices): 3 down closes above the 200-day -> buy 1 order at close; TP +0.8 ATR, stop -3 ATR, nothing else.
+    # Minute CFD test 2012-23 +$151/yr drop $288 win 84%; 2024+ +$404/yr drop $167 win 88%; beats 10/10 random-day runs.
+    res3=[]
+    for n in ('US500','USTEC','DE30 (GER40)','UK100','JP225','FR40','AUS200','HK50'):
+        s_,cp=MK[n]
+        try: x=bot(n,s_,cp,rule='down3')
+        except Exception as e: x=dict(bot=n,symbol=s_,error=str(e))
+        x['rule']='down3'; res3.append(x)
+    json.dump(dict(start=START,plan_total=round(sum(x.get('total_incl_open',0) for x in res3),2),plan_kill=PLAN_KILL,bots=res3),open(os.path.join(HERE,'ledger_down3.json'),'w'),indent=1)
     tot=round(sum(x.get('total_incl_open',0) for x in res),2)
     json.dump(dict(start=START,rule=__doc__,plan_total=tot,plan_kill=PLAN_KILL,killed=bool(tot<=PLAN_KILL),bots=res),open(os.path.join(HERE,'ledger.json'),'w'),indent=1)
     PG=os.path.join(os.path.dirname(HERE),'paper_groups'); os.makedirs(PG,exist_ok=True); now=pd.Timestamp.now('UTC').strftime('%Y-%m-%d %H:%M')
     rows=[{'name':'RD %R10 dip '+x['bot'],'market':x['bot'],'size':'~$1,000 notional','status':'Stopped' if x.get('killed') else ('Shadow' if x['bot'] in ('US500','USTEC','US30') else 'Shadow (weak in minute test)'),
            'today':x.get('last_signal','no data'),'open':'Open' if x.get('open_basket') else 'Flat','trades':len(x.get('trades',[])),'won':x.get('wins',0),
            'pnl_usd':x.get('total_incl_open',0.0),'drawdown_usd':0.0,'kill_usd':KILL} for x in res]
+    rows+=[{'name':'RD 3-down '+x['bot'],'market':x['bot'],'size':'~$1,000 notional','status':'Stopped' if x.get('killed') else 'Shadow (minute-tested, 8 indices)',
+           'today':x.get('last_signal','no data'),'open':'Open' if x.get('open_basket') else 'Flat','trades':len(x.get('trades',[])),'won':x.get('wins',0),
+           'pnl_usd':x.get('total_incl_open',0.0),'drawdown_usd':0.0,'kill_usd':KILL} for x in res3]
     json.dump({'group':'Robust %R10 dip (10 indices)','updated_utc':now,'bots':rows},open(os.path.join(PG,'robust_dip.json'),'w'),indent=1)
     print(json.dumps(dict(plan_total=tot,bots=[(x['bot'],x.get('last_signal'),x.get('error')) for x in res])))
