@@ -56,6 +56,13 @@ def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural',guard=N
     if g.get('vixcap'): sig=np.where(np.nan_to_num(vp)>=g['vixcap'],0,sig)
     if g.get('slope'): sl=s200-s200.shift(20); sig=np.where((sl<0).values,0,sig)
     if g.get('noadd_vix'): blockday=np.nan_to_num(vp)>=g['noadd_vix']
+    # Dec 1 crash early-warning: g['warn'] = bool Series (already lagged: True on day d only if known before day d's decision)
+    W=np.zeros(len(D),bool)
+    if g.get('warn') is not None: W|=g['warn'].reindex(D.index,method='ffill').fillna(False).values.astype(bool)
+    if g.get('dc'): W|=np.r_[False,(c.rolling(50).mean()<s200).values[:-1]]                    # death cross, known yesterday
+    if g.get('dd'): W|=np.r_[False,(c/c.rolling(252,min_periods=20).max()-1<-g['dd']).values[:-1]]  # drawdown from 1-yr high
+    if W.any():
+        sig=np.where(W,0,sig); blockday=blockday|W
     tr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean().fillna(0).values
     exL=(c>h.shift()).values; trend=np.where(up,1.0,np.where(dn,-1.0,0.0))
     n=len(D); O=o.values; H=h.values; L=l.values; C=c.values
@@ -89,6 +96,8 @@ def replay(D,b,vix,lotmult=1.0,start=None,end=None,cs=1.0,path='natural',guard=N
     Lt=np.zeros(12); Lt[:len(b['lots'])]=np.array(b['lots'])*lotmult
     spread=b['spread']*b.get('spmult',1.0)/scl; slip=b['slip']*b.get('spmult',1.0)/scl   # Exness cost scaled to each day's price level
     rec=np.zeros((20000,4))
-    r=run2v(po,ph,pl,pc,s.astype(float),allow,addok,eL,z,atr,a,e,b['step'],b['stepm'],Lt,b['ne'],b['tp'],b['stop'],mh,cs,spread,slip,100000.0,rec,scl,b.get('addm',1),0.0,0.0,0.0,nbk,z)
+    nx=z.copy()
+    if g.get('exit') and W.any(): nx[0::4]=W   # close any open basket at the open of a warning day
+    r=run2v(po,ph,pl,pc,s.astype(float),allow,addok,eL,z,atr,a,e,b['step'],b['stepm'],Lt,b['ne'],b['tp'],b['stop'],mh,cs,spread,slip,100000.0,rec,scl,b.get('addm',1),0.0,0.0,0.0,nbk,nx)
     R=pd.DataFrame(rec[:r[6]],columns=['i0','i1','pnl','k']); R['date']=D.index.values[(R.i1.astype(int)//4)]
     return r,R
