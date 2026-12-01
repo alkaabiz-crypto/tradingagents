@@ -150,3 +150,9 @@ Same %R10 rule in the minute engine at ~$1,000 per trade:
 - Random days with the same exits also win ~90% (small target, wide stop), but earn less. Real beats random 10/10 (2012-19), 9/10 (2020-23), 8/10 (2024+).
 - Paper: ledger_down3_quick.json, rows "RD 3-down quick ...".
 - Adds again raise the drop sharply. Not used.
+- Cost check for 3-down quick (8 indices, minute engine):
+  | Costs | 2012-19 | 2020-23 | 2024+ |
+  |---|---|---|---|
+  | x2 | +$34/yr | +$83 | +$147 |
+  | x3 | +$12 | +$64 | +$135 |
+  - The small target makes it cost-sensitive. Check live Exness spreads at each index's close before real use.
