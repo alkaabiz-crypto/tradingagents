@@ -62,3 +62,46 @@ US500 (daily replay):
 - Profits are small per index.
 - Exness min lots and contract sizes for the non-US indices are NOT verified. Check them in MT5 before any real use; notional per trade must stay ~$1,000.
 - Paper: robust_dip_paper.py (tradingagents-lab/robust_dip_paper), SHADOW, from Dec 2 2026.
+
+## Dec 1 later: checks that CHANGE the verdict
+**Minute-data check on 6 more indices**
+- Data: histdata 1-min CFD data for GER40, UK100, JP225, FR40, AUS200, HK50, 2012-2026, DST-fixed loader.
+- Anchors: the local open spike sits at the expected minute (UK 13-15/15, FR 12-14/15, HK 11-14/15, JP 10-11/15, GER 7-9/12).
+  - AUS200 has no spike, because the ASX open is staggered and the CFD trades overnight.
+- Daily closes from the minute data match the Yahoo cash closes at lag 0 (corr 0.80 GER with its gap, 0.96-0.99 others).
+
+Same %R10 rule in the minute engine at ~$1,000 per trade:
+
+| Index | 2012-23 | 2024+ |
+|---|---|---|
+| US500 | +$24/yr (win 80%) | +$90/yr (90%) |
+| USTEC | +$42/yr | +$46/yr |
+| FR40 | +$43/yr | +$38/yr |
+| GER40 | $0/yr | -$6/yr |
+| UK100 | -$5/yr | +$31/yr |
+| JP225 | -$3/yr | +$66/yr |
+| AUS200 | +$4/yr | -$14/yr |
+| HK50 | +$10/yr | -$2/yr |
+| 8 together | +$116/yr, drop $431 | +$248/yr, drop $382 |
+
+- Deciding after the European closing auction does not change this (GER +$5, UK -$4, FR +$37).
+- Conclusion: the daily cash-index replay overstates the non-US indices. Only the US indices (and maybe FR40) pass when traded on CFD prices.
+- Paper: non-US bots stay as "Shadow (weak in minute test)" for tracking only.
+
+**Cross-market design check**
+- Re-running the whole 8,784-version search designed on DAX instead of US500: 656 versions pass the design gates on both.
+- The 2012-23 profit ranks correlate 0.53 across all versions.
+- %R10 dip ranks in the top 1.2% on DAX too.
+- DAX's own winners (Thursday-down buys) do NOT work on US500.
+
+**Filters on the 10-index set (designed on 2012-23)**
+- Global breadth (7+ or 5+ of 10 above 200-day), "not all up", VIX < 25, VIX >= 15: none improves profit per drop. Not used.
+
+**Other markets with the frozen rule**
+- 70 US stocks: 90% positive in 1990-2011, but only 66% in 2012-23 and 57% in 2024+, against random 59%. No edge now.
+- Gold, 7 FX pairs (minute engine): ~0.
+- 27 crypto coins (Binance daily): 56% / 48% positive, real beats random 52%. No edge.
+
+**Other families**
+- Month-end (turn of month): positive on most indices before 2024 but fading since. All indices trade the same days (plan drop $820-1,320). Not added.
+- Shorting rallies below the 200-day average: loses.
