@@ -2,24 +2,25 @@
 # bracket stop/target in ATR, hold up to N sessions; gaps through a level fill at the next session open.
 import numpy as np, pandas as pd, numba as nb, sys, core, search
 @nb.njit(cache=True)
-def simm(H,L,C,O,d0,dirn,stop,tgt,maxd,cost):
+def simm(H,L,C,O,d0,dirn,stop,tgt,maxd,cost,scl):
     nd=H.shape[0]; nt=H.shape[1]; n=len(d0); pnl=np.zeros(n); hold=np.zeros(n)
     for i in range(n):
         px=C[d0[i],nt-1]; s=px-dirn[i]*stop[i]; t=px+dirn[i]*tgt[i]; done=False
         for d in range(d0[i]+1,min(nd,d0[i]+1+maxd)):
-            o=O[d,0]
+            f=scl[d0[i]]/scl[d]   # bring day d prices into the entry day's scale
+            o=O[d,0]*f
             if dirn[i]*(o-s)<=0: pnl[i]=dirn[i]*(o-px); done=True; hold[i]=d-d0[i]; break
             if dirn[i]*(o-t)>=0: pnl[i]=dirn[i]*(o-px); done=True; hold[i]=d-d0[i]; break
             for j in range(nt):
                 if dirn[i]>0:
-                    if L[d,j]<=s: pnl[i]=s-px; done=True; break
-                    if H[d,j]>=t: pnl[i]=t-px; done=True; break
+                    if L[d,j]*f<=s: pnl[i]=s-px; done=True; break
+                    if H[d,j]*f>=t: pnl[i]=t-px; done=True; break
                 else:
-                    if H[d,j]>=s: pnl[i]=px-s; done=True; break
-                    if L[d,j]<=t: pnl[i]=px-t; done=True; break
+                    if H[d,j]*f>=s: pnl[i]=px-s; done=True; break
+                    if L[d,j]*f<=t: pnl[i]=px-t; done=True; break
             if done: hold[i]=d-d0[i]; break
         if not done:
-            dl=min(nd-1,d0[i]+maxd); pnl[i]=dirn[i]*(C[dl,nt-1]-px); hold[i]=dl-d0[i]
+            dl=min(nd-1,d0[i]+maxd); pnl[i]=dirn[i]*(C[dl,nt-1]*scl[d0[i]]/scl[dl]-px); hold[i]=dl-d0[i]
         pnl[i]-=cost
     return pnl,hold
 def tfilters(B):
@@ -49,7 +50,7 @@ def run(p,minn=40):
     for dr in (1,-1):
         for s,r,h in GR:
             d0=ok; sv=atr_t[d0]*s; tv=sv*r
-            pnl,hold=simm(B['H'],B['L'],B['C'],B['O'],d0.astype(np.int64),np.full(len(d0),dr,np.int64),sv,tv,h,cst)
+            pnl,hold=simm(B['H'],B['L'],B['C'],B['O'],d0.astype(np.int64),np.full(len(d0),dr,np.int64),sv,tv,h,cst,B['scl'])
             w=(pnl>0).astype(float); Fd=F[d0].astype(float); y=yr[d0]; keep={}
             for per,m in (('pre',y<2024),('post',y>=2024),('a',y<2020),('b',y>=2020)):
                 Fm=Fd*m[:,None]; keep[per]=(Fm.T@Fd,Fm.T@(Fd*w[:,None]),Fm.T@(Fd*pnl[:,None]))

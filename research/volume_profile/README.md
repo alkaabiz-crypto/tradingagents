@@ -30,11 +30,24 @@ them to >90% wins with news, IBS, VIX or anything else. 12-hour run.
 No trade reached 90% at R >= 1. Mathematically a 90% win rate at 1.5R would need an edge far beyond anything found in any
 liquid market here; with random entries the win rate at 1.5R is ~40%.
 
-## Leads (none is a full passer)
-1. US500 failed value-high short (multiday.py / valm.py): day's POC above prior VAH but close below prior VAL -> short at close,
-   stop/target 0.5 ATR (~33 pts), max 5 days. 58 trades 2012-26, 83% wins, base 56%, placebo p<0.003, neighbours 0.4-0.75 ATR all
-   67-78%, drop -$25 at 0.14 lot (+$310 total). Mirror long fails; USTEC 67%; gold/oil no. Binomial p 1.5e-5 but ~400k tests ->
-   not significant after correction. SHADOW paper: tradingagents-lab/vfail_paper/.
+## Correction (Dec 1, later): multi-day bug
+The first multi-day runs (multiday.py, valm.py, ictd.py) compared prices across days that were each scaled to today's level
+separately, so every day's close looked identical. Fixed (core returns scl; simm/simx rescale each later day into the entry
+day's scale). The "US500 failed value-high short" (83%) was an artifact: corrected it wins 36% and loses. Its shadow bot was removed.
+After the fix: multi-day brackets best ~73% in all 4 periods on 58-69 trades (e.g. US500 LONG the day after a failed value-high
+day, i.e. a plain next-day bounce); ~68% on 150+ trades. ICT daily best ~60%.
+
+## New families (coordinator follow-up)
+- Cross-market leads (leadlag.py), 5-min data, US500/USTEC/gold/oil/FX/BTC, next 5-30 min: correlations <= 0.015, hit rate after
+  the biggest 1% of moves 47-52%. Nothing tradable after costs.
+- Bigger-target exits on the proven dip signals (dipbr.py / dipval.py), US500 + USTEC: ~60-64% wins at R 1-1.5 with 1.5-2 ATR
+  stops; e.g. US500 IBS<0.1, stop 2 ATR, 1R, 3 days: 64% wins, 337 trades, placebo random days 57% (p=0.007), +$1,654 at 0.14 lot,
+  drop -$209. Same signals as the I/T DCA bots already on paper, so nothing new added.
+- 40 large US stocks (stocks_br.py), discover on 20 / validate on 20 unseen + pre/post 2024: dip entries with brackets 54-57% at 1R.
+- Seasonality (month-end, weekday, pre-FOMC) and VIX regimes were part of the filter sets above: best ~68-73%.
+
+## Leads
+None passes. The old lead 1 is withdrawn (bug, see above).
 2. USTEC 15m ICT order-block long after overnight-low sweep: 68% (placebo 60%), +$188 in 15 years at 0.05 lot, 4 losing years,
    R 0.76. Not on paper.
 3. US500 FOMC 5-min fade: 65% on 110, not significant. Not on paper.

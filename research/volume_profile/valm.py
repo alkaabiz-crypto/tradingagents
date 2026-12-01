@@ -11,7 +11,7 @@ def trades(p,dr,s,r,h,f1,f2,days=None):
     ok=np.isfinite(D.atr.values)&(np.arange(len(D))<len(D)-1)
     d0=np.flatnonzero(ok&F[f1]&F[f2]) if days is None else days
     sv=atr_t[d0]*s
-    pnl,hold=multiday.simm(B['H'],B['L'],B['C'],B['O'],d0.astype(np.int64),np.full(len(d0),dr,np.int64),sv,sv*r,h,cst)
+    pnl,hold=multiday.simm(B['H'],B['L'],B['C'],B['O'],d0.astype(np.int64),np.full(len(d0),dr,np.int64),sv,sv*r,h,cst,B['scl'])
     return pd.DataFrame({'date':D.index[d0],'pnl':pnl,'hold':hold,'stop':sv})
 def full(p,dr,s,r,h,f1,f2,lot=None):
     g=trades(p,dr,s,r,h,f1,f2); c=core.COST[p]; lot=lot or c[3]; g['usd']=g.pnl*c[2]*lot

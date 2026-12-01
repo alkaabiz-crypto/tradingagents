@@ -69,7 +69,7 @@ def build(p):
     D['pre_fomc']=pd.Series(D.index,index=D.index).apply(lambda t: any(0<(f-t).days<=2 for f in fom[(fom>t-pd.Timedelta(days=5))&(fom<t+pd.Timedelta(days=5))]))
     D['post_fomc']=pd.Series(D.index,index=D.index).apply(lambda t: any(0<(t-f).days<=1 for f in fom[(fom>t-pd.Timedelta(days=5))&(fom<t+pd.Timedelta(days=5))]))
     D['me']=(D.index.to_period('M')!=pd.DatetimeIndex(np.r_[D.index[1:],D.index[-1:]+pd.Timedelta(days=1)]).to_period('M'))
-    return dict(p=p,days=D.index,H=H,L=L,C=C,O=O,D=D,a=a,nt=H.shape[1])
+    return dict(p=p,days=D.index,H=H,L=L,C=C,O=O,D=D,a=a,nt=H.shape[1],scl=scl.astype(np.float64))
 
 @nb.njit(cache=True)
 def sim(H,L,C,dayi,k,dirn,px,stop,tgt,kend,cost,ib):
