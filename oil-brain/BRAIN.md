@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 172** (+60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 178** (+60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -599,3 +599,13 @@ Mostly positive, as the papers say, but small: SPY day-before +10 bp (t 1.5), US
 GLD again the best (+30 bp over the day before + after, t 2.27; day before alone +16 bp, t 2.14), far below the bar.
 Gold showed up in both calendar studies (turn of month, pre-holiday); a "gold calendar" idea could be tested ONCE,
 pre-registered, on fresh data only (e.g. 2027 forward), not by re-mining these windows. Rules tried: 172.
+
+## 2026-12-01 — Oil roll window (smallwins/roll_window.py, 6 systems): 0 PASS
+Academic idea (Mou 2010 "front-running the Goldman roll"; Bessembinder et al. 2016): index funds roll front-month crude on
+business days 5-9, so the front contract should lag later months then. Tested USO alone (short pre-roll / roll, long after)
+and the spread long USL / short USO, by trading day of the month. Luck bar t >= 3.14 for 6.
+- USO alone: nothing. Short in the roll days made money 2014-19 (+74 bp) but lost 2020+ (-106 bp): flips sign.
+- Spread long USL / short USO during days +5..+9: the expected sign in ALL three periods (IS +9, OOS +31, HOLDOUT +24 bp
+  after 10 bp cost), t 1.43, win 52%. The roll pressure is real but small and noisy; far below the bar, and USL is not
+  on Exness (would need UKOIL/USOIL or futures calendar spreads). Not a sleeve.
+- Rules tried: 178.
