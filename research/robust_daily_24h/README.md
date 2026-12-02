@@ -168,3 +168,16 @@ Same %R10 rule in the minute engine at ~$1,000 per trade:
 - 50- and 100-day filters are no better than the 200-day.
 - Verdict: the neighbourhood is mostly positive, so the pass is not a single lucky setting. Keep the paper versions unchanged.
 - Paper check: robust_dip_paper ran in the 22:22 UTC paper job on Dec 1. All three ledgers start Dec 2 with no errors.
+
+## Run 2, Dec 2-3 (second 24 hours)
+
+All tests use the minute CFD engine (histdata 1-min, DST-checked as above) for 2012-2026 and
+daily bars for 1990-2011. Gates unchanged.
+
+| Family | Result |
+|---|---|
+| Intraday dip grid, 8 indices, 576 versions (intra.py) | FAIL: 0 versions positive in 2012-19 |
+| Union 3down OR rsi4 OR wr10, TP 0.3 ATR (wmin_union.py) | Minute 2012-26 good ($115-291/yr, 93% win, beats random) but 1990-2011 daily drop $761: FAIL |
+| Overnight close-to-open holds (overnight.py) | FAIL: 53-62% win |
+| FX + gold full minute grid (wmin_fx.py) | FAIL: 286 design passers, out-of-sample share positive 63%/86% vs base rate 62%/79% (no skill) |
+| Concurrency cap on 3-down quick / union (wcap.py) | No improvement: cap trades profit for drop; union still drops $517+ in 1990-2011; 3-down cap 2 halves 2012-19 profit |
