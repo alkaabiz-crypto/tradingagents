@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 178** (+60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 187** (+9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -609,3 +609,12 @@ and the spread long USL / short USO, by trading day of the month. Luck bar t >= 
   after 10 bp cost), t 1.43, win 52%. The roll pressure is real but small and noisy; far below the bar, and USL is not
   on Exness (would need UKOIL/USOIL or futures calendar spreads). Not a sleeve.
 - Rules tried: 178.
+
+## 2026-12-02 — Fear-index spike rebound (smallwins/fear_spike.py, 9 systems): 0 PASS
+Academic idea (Whaley 2000; Copeland & Copeland 1999; Giot 2005): when the fear gauge jumps >= 15% in a day, buy the
+market at the close and hold 1/3/5 days. Pairs: OVX -> USO, VIX -> SPY, VIX -> QQQ. Luck bar t >= 3.26 for 9.
+- Oil: OVX spikes are followed by MORE falling (3-day hold -162 bp post-2014, worst trade -30%). Buying oil fear fails,
+  again (matches the standing note: "buy the dip" in oil fails in every test here).
+- Stocks: VIX spike -> QQQ next day +26 bp (OOS +10, HOLDOUT +39, win 55%), t 1.53, ~11 trades a year: the bounce
+  exists but is weak; holding longer than a day loses (often the start of a bigger fall). Far below the bar. No sleeve.
+- Rules tried: 187.
