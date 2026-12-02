@@ -1,0 +1,193 @@
+# Robust daily quick-win search (Dec 1-2 2026, 24-hour run)
+
+## Data and checks
+- Yahoo daily cash indices: ^GSPC ^NDX ^DJI ^RUT ^GDAXI (from 1985), and ^FTSE ^N225 ^FCHI ^AXJO ^HSI ^STOXX50E (fetch_more.py),
+  stamped with exchange-local dates.
+- 2nd source: daily returns vs country ETFs (EWU/EWJ/EWQ/EWA/EWH/FEZ, SPY/QQQ/DIA/IWM) correlate best at lag 0, so there is no date shift.
+- Only High/Low/Close are used, because cash opens are stale before ~2000. Start dates are set where real H/L exist (AXJO 2005, HSI 2004).
+- Minute check: US500/USTEC histdata 1-min (DST-fixed loader, incl. the 2019+ US/EU mismatch-week fix).
+  - The 9:30 NY open spike sits at the expected UTC minute (wdst-style check in the session log):
+    - SPX: winter 13/15, summer 14/15, March mismatch 14/15, Nov mismatch 15/15.
+    - NDX: 15/15, 14/15, 15/15, 15/15.
+
+## Method
+- 63 long-only dip signals (IBS, RSI2-4, %R2-10, N down closes, N-day lows, Bollinger, below 5-day average, weekday down,
+  big down day, 2-day drop, 2-day IBS, ConnorsRSI-like), each only above the 200-day average.
+- Grid: x calm filter x TP 0.15-0.8 ATR x stop none/1.5/3 ATR x exit (close above prior high / 5 days / none) x entry (close / next day).
+- One order, US500 0.14 lot, Exness cost 0.40+0.10 pt, today's price level.
+- Daily bars replayed through the same basket engine with 3 intraday path orders.
+- 8,784 versions; 976 with no stop and no exit were dropped because their drawdown can't be measured.
+- Design: US500 2012-2023 only. Profit >0 in every path, closed drop <= $300, win >= 80%, >= 100 trades.
+  - 1,270 passed.
+- Frozen tests:
+  - US500 1990-2011: profit >0 and drop <= $300.
+  - US500 2024-26: profit >0.
+  - 921 passed both.
+- Random-day placebo of those 921 (same count, same uptrend filter, same exits):
+  - Only 14.7% pass the US500 chain.
+  - Real beats random in 1990-2011 94.6% of the time and in 2024+ 92.4%.
+- 10 other indices (same $ notional, cost scaled):
+  - 13.4% of real passers are profitable with drop <= $300 on >= 8 of 10 indices, against 0.4% of random-day versions.
+  - None pass all 10. Russell fails nearly everything in 1990-2011.
+
+## Pick (chosen by US500 2012-23 rank among those passing everything, not by portfolio result)
+**%R10 dip**
+- Entry: index above its 200-day average and the close in the bottom 20% of the 10-day high-low range. Buy 1 order at the close.
+- Exits: target +0.8 ATR14, stop -3 ATR14, or sell at the close of the first day that closes above the prior day's high.
+
+US500 (daily replay):
+| Period | Profit | Win | Drop |
+|---|---|---|---|
+| 1990-2011 | +$32/yr | 81% | $81 |
+| 2012-23 | +$35/yr | 83% | $94 |
+| 2024-26 | +$72/yr | 88% | $70 |
+
+- Minute engine, US500 2012-23: +$26/yr, win 80%, drop $88. 2024+: +$95/yr, win 90%.
+- Minute engine, USTEC (0.05 lot) 2012-23: +$58/yr. 2024+: +$65/yr.
+
+10 Exness-tradable indices at ~$1,000 notional each (US500, USTEC, US30, GER40, UK100, JP225, FR40, AUS200, HK50, STOXX50), assumed Exness spreads:
+| Period | Profit | Win | Worst drop |
+|---|---|---|---|
+| 1990-2011 | +$153/yr | 76% | $535 |
+| 2012-23 | +$246/yr | 78% | $443 |
+| 2024-26 | +$351/yr | 75% | $501 |
+
+- 12 losing years of 37. 2008 -$105, 2022 -$77.
+- With costs doubled: $140 / $218 / $307 per year, drop $584.
+- Random entry days (20 seeds) earn a median $67 / $80 / $147 per year; real beats random 100%.
+- Smaller targets raise the win rate (TP 0.3: 86%, TP 0.3 with no prior-high exit: 91%) but drops grow to $700-850 in 1990-2011.
+
+## Caveats
+- Win rate ~75-80%, not 90%.
+- Profits are small per index.
+- Exness min lots and contract sizes for the non-US indices are NOT verified. Check them in MT5 before any real use; notional per trade must stay ~$1,000.
+- Paper: robust_dip_paper.py (tradingagents-lab/robust_dip_paper), SHADOW, from Dec 2 2026.
+
+## Dec 1 later: checks that CHANGE the verdict
+**Minute-data check on 6 more indices**
+- Data: histdata 1-min CFD data for GER40, UK100, JP225, FR40, AUS200, HK50, 2012-2026, DST-fixed loader.
+- Anchors: the local open spike sits at the expected minute (UK 13-15/15, FR 12-14/15, HK 11-14/15, JP 10-11/15, GER 7-9/12).
+  - AUS200 has no spike, because the ASX open is staggered and the CFD trades overnight.
+- Daily closes from the minute data match the Yahoo cash closes at lag 0 (corr 0.80 GER with its gap, 0.96-0.99 others).
+
+Same %R10 rule in the minute engine at ~$1,000 per trade:
+
+| Index | 2012-23 | 2024+ |
+|---|---|---|
+| US500 | +$24/yr (win 80%) | +$90/yr (90%) |
+| USTEC | +$42/yr | +$46/yr |
+| FR40 | +$43/yr | +$38/yr |
+| GER40 | $0/yr | -$6/yr |
+| UK100 | -$5/yr | +$31/yr |
+| JP225 | -$3/yr | +$66/yr |
+| AUS200 | +$4/yr | -$14/yr |
+| HK50 | +$10/yr | -$2/yr |
+| 8 together | +$116/yr, drop $431 | +$248/yr, drop $382 |
+
+- Deciding after the European closing auction does not change this (GER +$5, UK -$4, FR +$37).
+- Conclusion: the daily cash-index replay overstates the non-US indices. Only the US indices (and maybe FR40) pass when traded on CFD prices.
+- Paper: non-US bots stay as "Shadow (weak in minute test)" for tracking only.
+
+**Cross-market design check**
+- Re-running the whole 8,784-version search designed on DAX instead of US500: 656 versions pass the design gates on both.
+- The 2012-23 profit ranks correlate 0.53 across all versions.
+- %R10 dip ranks in the top 1.2% on DAX too.
+- DAX's own winners (Thursday-down buys) do NOT work on US500.
+
+**Filters on the 10-index set (designed on 2012-23)**
+- Global breadth (7+ or 5+ of 10 above 200-day), "not all up", VIX < 25, VIX >= 15: none improves profit per drop. Not used.
+
+**Other markets with the frozen rule**
+- 70 US stocks: 90% positive in 1990-2011, but only 66% in 2012-23 and 57% in 2024+, against random 59%. No edge now.
+- Gold, 7 FX pairs (minute engine): ~0.
+- 27 crypto coins (Binance daily): 56% / 48% positive, real beats random 52%. No edge.
+
+**Other families**
+- Month-end (turn of month): positive on most indices before 2024 but fading since. All indices trade the same days (plan drop $820-1,320). Not added.
+- Shorting rallies below the 200-day average: loses.
+
+## Dec 1: all 921 US500 passers re-tested on minute CFD data, 8 indices (wmin_grid.py)
+| Index | Real versions positive 2012-23 / 2024+ | Random-day versions |
+|---|---|---|
+| US500 | 95% / 100% | 63% / 84% |
+| USTEC | 98% / 92% | 77% / 64% |
+| JP225 | 74% / 78% | 55% / 71% |
+| FR40 | 79% / 51% | 66% / 42% |
+| HK50 | 65% / 82% | 31% / 64% |
+| GER40 | 58% / 75% | 55% / 83% |
+| UK100 | 38% / 89% | 46% / 82% |
+| AUS200 | 64% / 37% | 57% / 44% |
+
+- 46 real versions pass (profit >0 both eras, drop <= $300) on 7+ of 8 indices. No random version passes on more than 6.
+- **Second pass, "3-down" (best 2012-23 total among those 46)**:
+  - Rule: 3 down closes in a row, index above its 200-day average. Buy 1 order at the close. Target +0.8 ATR14, stop -3 ATR14, no other exit.
+  - Minute CFD, 8 indices at ~$1,000 each:
+    - 2012-23: +$151/yr, win 84%, drop $288.
+    - 2024+: +$404/yr, win 88%, drop $167.
+  - Losing years: 2018 -$168, 2020 -$56, 2022 -$56.
+  - Random entry days (10 seeds): -$28 to +$85/yr, against real $151.
+  - Daily replay 1990-2011 (unseen): positive on 7/8 (US500 +$29, USTEC +$64, GER +$25, UK +$18, JP +$7, FR +$33, HK +$8, AUS -$0), drops <= $217.
+  - US500 alone is weak in 2012-23 (+$1/yr minute). The strength is the spread across 8 markets.
+- Paper: robust_dip_paper.py writes ledger_down3.json and board rows "RD 3-down ..." (SHADOW).
+
+## Dec 1: full grid on minute CFD data, 8 indices, designed on 2012-2019 only (wmin_full.py, wmin_full_table.csv)
+- 7,808 versions.
+- Design gate: positive on 7+/8 indices, each drop <= $300, average win >= 80%, 400+ trades. 332 pass.
+- Out of sample: 83% of them are positive in 2020-23 and 99% in 2024+. Base rate over all versions is 74% and 95%.
+  - Dip-buying above the 200-day average is broadly positive in indices; the design adds a modest lift.
+- Rank correlation of 2012-19 profit with 2020-23 profit is 0.38, and with 2024+ 0.46.
+- 3-down (TP 0.8) ranks #10 of 332 on design.
+
+## Adds and quick targets on 3-down (wmin_add.py; 8 indices, minute CFD)
+| Version | 2012-19 | 2020-23 | 2024+ |
+|---|---|---|---|
+| TP 0.8, no adds | +$165/yr, 85%, dd $288 | +$123, 83%, dd $198 | +$404, 88%, dd $167 |
+| **TP 0.3, no adds ("quick")** | +$68, 93%, dd $312 | +$96, 94%, dd $84 | +$164, 94%, dd $130 |
+| TP 0.5 + 1 add at 1 ATR | +$118, 93%, dd $566 | | |
+| 2 adds | dd $1,514 (fails) | | |
+
+- Quick version, 1990-2011 (daily, unseen): +$60/yr, win 92%, dd $350 across 8 indices.
+- Random days with the same exits also win ~90% (small target, wide stop), but earn less. Real beats random 10/10 (2012-19), 9/10 (2020-23), 8/10 (2024+).
+- Paper: ledger_down3_quick.json, rows "RD 3-down quick ...".
+- Adds again raise the drop sharply. Not used.
+- Cost check for 3-down quick (8 indices, minute engine):
+  | Costs | 2012-19 | 2020-23 | 2024+ |
+  |---|---|---|---|
+  | x2 | +$34/yr | +$83 | +$147 |
+  | x3 | +$12 | +$64 | +$135 |
+  - The small target makes it cost-sensitive. Check live Exness spreads at each index's close before real use.
+
+## Dec 1 night: neighbour check of 3-down (wmin_trend.py; 8 indices, minute CFD; eras 2012-19 / 2020-23 / 2024+)
+- Varied the number of down days (2/3/4), the trend filter (none/50/100/200-day) and the target (0.3/0.8 ATR).
+- 3-down + 200-day, as used on paper, sits on the best profit-per-drop frontier:
+  - TP 0.8: +$165 / +$123 / +$404 per year, drops $288 / $198 / $167.
+  - TP 0.3: +$68 / +$96 / +$164, drops $312 / $84 / $130.
+- With no trend filter it earns more but drops grow to $490-520 (TP 0.8).
+- 2-down loses in 2020-23 (TP 0.8) or has drops up to $1,270 with no filter.
+- 4-down is mostly positive but small.
+- 50- and 100-day filters are no better than the 200-day.
+- Verdict: the neighbourhood is mostly positive, so the pass is not a single lucky setting. Keep the paper versions unchanged.
+- Paper check: robust_dip_paper ran in the 22:22 UTC paper job on Dec 1. All three ledgers start Dec 2 with no errors.
+
+## Run 2, Dec 2-3 (second 24 hours)
+
+All tests use the minute CFD engine (histdata 1-min, DST-checked as above) for 2012-2026 and
+daily bars for 1990-2011. Gates unchanged.
+
+| Family | Result |
+|---|---|
+| Intraday dip grid, 8 indices, 576 versions (intra.py) | FAIL: 0 versions positive in 2012-19 |
+| Union 3down OR rsi4 OR wr10, TP 0.3 ATR (wmin_union.py) | Minute 2012-26 good ($115-291/yr, 93% win, beats random) but 1990-2011 daily drop $761: FAIL |
+| Overnight close-to-open holds (overnight.py) | FAIL: 53-62% win |
+| FX + gold full minute grid (wmin_fx.py) | FAIL: 286 design passers, out-of-sample share positive 63%/86% vs base rate 62%/79% (no skill) |
+| Concurrency cap on 3-down quick / union (wcap.py) | No improvement: cap trades profit for drop; union still drops $517+ in 1990-2011; 3-down cap 2 halves 2012-19 profit |
+| Weekly-bar dips, 11 signals x 3 TPs (wweek.py, wweek_old.py) | FAIL: best (weekly %R4>90, weekly 8-week low) small and beat random 2012-26, but 1990-2011 frozen check equals random (-$7 to +$19/yr, random +$3 to +$16) |
+| Frozen check of 3-down rules on 34 unseen US-listed ETFs (sector, country, size; wetf.py; 0.03% cost) | SUPPORTS existing shadow rules (not a new pass): 3-down quick TP 0.3 positive on 29/34 in 1999-2011, 22/34 in 2012-23, 29/34 in 2024+, median win 89-92%, beats random days on 29/34. TP 0.8: 29/22/27 of 34, beats random 27/34. ETFs are not on Exness. |
+| Max-hold time exit (2/3/5/10 days) on 3-down quick (wtime.py) | FAIL: lowers win rate and raises 1990-2011 drop ($350 -> $388-575); 10-day same as none |
+| Pre-holiday long US500/USTEC (wholi.py) | FAIL: 1990-2011 negative and no better than random days |
+| Frozen 3-down quick on 70 US stocks (wstk3.py, 0.05% cost) | SUPPORTS the 3-down effect (not a new bot): TP 0.3 beats random days on 48/67, 45/70, 40/70 stocks (1990-2011, 2012-23, 2024+), ~2x random profit since 2012, win ~91%. But only ~$18/yr per stock, today's big survivors (bias), same-day trades across stocks are one bet, Shariah screening needed. TP 0.8 does not beat random in 2012-23. |
+| Equal-risk sizing across the 8 indices for 3-down quick (wrisk.py) | No real change (+$76/$100/$175 per yr vs +$68/$96/$164, drops same). Keep equal $ size. |
+| Cross-market divergence dip on 6 non-US indices: local down day(s) after a US up day (wlead.py, wlead2.py) | FAIL: 2-down + US up beats random but is no better than plain 2-down (which the 8,784 grid already covered); the US condition adds nothing |
+| Entry-delay check for 3-down quick (wdelay.py) | Holds with a 5-15 min late entry (+$52-85 / $80-95 / $103-153 per yr); fades with 30-60 min delay. Orders must go in near the cash close. |
+| Calendar dips: options-expiry week, non-expiry weeks, Monday down after a down Friday (wcal.py, wcal2.py) | FAIL as a new rule. Opex/non-opex lose in 2012-19 or 2020-23. Monday 2-down looked good (TP 0.3: \$67/36/53/71 per yr, dd <= \$193, beats random) but a third of its days are 3-down days; without them it makes only \$3-28/yr (random level), and per-index results are mixed. Adds nothing beyond 3-down quick already on shadow paper. |
+| Next-open entry for 3-down quick | Not run separately: the delay check already shows the edge fades with 30-60 min late entry, so a next-open entry would not hold it. |
