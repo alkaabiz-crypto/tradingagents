@@ -181,3 +181,10 @@ daily bars for 1990-2011. Gates unchanged.
 | Overnight close-to-open holds (overnight.py) | FAIL: 53-62% win |
 | FX + gold full minute grid (wmin_fx.py) | FAIL: 286 design passers, out-of-sample share positive 63%/86% vs base rate 62%/79% (no skill) |
 | Concurrency cap on 3-down quick / union (wcap.py) | No improvement: cap trades profit for drop; union still drops $517+ in 1990-2011; 3-down cap 2 halves 2012-19 profit |
+| Weekly-bar dips, 11 signals x 3 TPs (wweek.py, wweek_old.py) | FAIL: best (weekly %R4>90, weekly 8-week low) small and beat random 2012-26, but 1990-2011 frozen check equals random (-$7 to +$19/yr, random +$3 to +$16) |
+| Frozen check of 3-down rules on 34 unseen US-listed ETFs (sector, country, size; wetf.py; 0.03% cost) | SUPPORTS existing shadow rules (not a new pass): 3-down quick TP 0.3 positive on 29/34 in 1999-2011, 22/34 in 2012-23, 29/34 in 2024+, median win 89-92%, beats random days on 29/34. TP 0.8: 29/22/27 of 34, beats random 27/34. ETFs are not on Exness. |
+| Max-hold time exit (2/3/5/10 days) on 3-down quick (wtime.py) | FAIL: lowers win rate and raises 1990-2011 drop ($350 -> $388-575); 10-day same as none |
+| Pre-holiday long US500/USTEC (wholi.py) | FAIL: 1990-2011 negative and no better than random days |
+| Frozen 3-down quick on 70 US stocks (wstk3.py, 0.05% cost) | SUPPORTS the 3-down effect (not a new bot): TP 0.3 beats random days on 48/67, 45/70, 40/70 stocks (1990-2011, 2012-23, 2024+), ~2x random profit since 2012, win ~91%. But only ~$18/yr per stock, today's big survivors (bias), same-day trades across stocks are one bet, Shariah screening needed. TP 0.8 does not beat random in 2012-23. |
+| Equal-risk sizing across the 8 indices for 3-down quick (wrisk.py) | No real change (+$76/$100/$175 per yr vs +$68/$96/$164, drops same). Keep equal $ size. |
+| Cross-market divergence dip on 6 non-US indices: local down day(s) after a US up day (wlead.py, wlead2.py) | FAIL: 2-down + US up beats random but is no better than plain 2-down (which the 8,784 grid already covered); the US condition adds nothing |
