@@ -192,3 +192,14 @@ daily bars for 1990-2011. Gates unchanged.
 | Calendar dips: options-expiry week, non-expiry weeks, Monday down after a down Friday (wcal.py, wcal2.py) | FAIL as a new rule. Opex/non-opex lose in 2012-19 or 2020-23. Monday 2-down looked good (TP 0.3: \$67/36/53/71 per yr, dd <= \$193, beats random) but a third of its days are 3-down days; without them it makes only \$3-28/yr (random level), and per-index results are mixed. Adds nothing beyond 3-down quick already on shadow paper. |
 | Next-open entry for 3-down quick | Not run separately: the delay check already shows the edge fades with 30-60 min late entry, so a next-open entry would not hold it. |
 | Gap-down open reversal on 8 indices: buy 5/15 min after local open when price is 0.5/1 ATR below prior close, TP 0.2/0.3 ATR, stop 2/3 ATR, out at the close (wgap.py; the earlier intraday grid only looked 30-180 min before the close) | FAIL: 16/16 versions lose in 2012-19, win 60-79%, no better than random up-trend days |
+
+## Run 3 (from Dec 3 22:45 UTC, nonstop rounds)
+
+Round 1, improve 3-down quick (r3a.py grid: signal 3-down / 3-down + IBS<0.5 / <0.3, calm filter, TP 0.2-0.4, stop 2/3, per market;
+design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
+- Best on design: same rule with TP 0.4 ATR (stop 3). Test eras also better (r3b.py):
+  TP 0.3: 1990-2011 +$60/yr dd $350 | 2012-19 +$68 dd $312 | 2020-23 +$96 dd $84 | 2024+ +$164 dd $130, win 92-94%
+  TP 0.4: 1990-2011 +$90/yr dd $382 | 2012-19 +$85 dd $273 | 2020-23 +$114 dd $113 | 2024+ +$215 dd $175, win 90-93%
+- IBS and calm filters, stop 2 ATR: worse. Picking markets by design results (drop AUS/HK/USTEC) made the test eras WORSE -> keep all 8.
+- Honest caveat: in 2024+ random up-trend entries with the same exits make about as much (median +$151-237/yr); the rule's edge over random is in 1990-2023.
+- TP 0.4 variant added as SHADOW paper (ledger_down3_quick04.json).

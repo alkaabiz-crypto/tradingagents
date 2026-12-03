@@ -15,8 +15,9 @@ def drun(tp,ex):
         b=dict(sig='pre',sigarr=s,dirm='long',win='once',step=1.0,stepm=1.0,ne=0,lots=[lot],tp=tp,stop=3.0,exit=ex,addm=1,spread=cost*0.75,slip=cost*0.25)
         r,R=W.dcad.replay(X,b,W.vix,start=P.ST.get(m,'1990-01-02'),end='2012-01-01',path='high_first'); out.append(R)
     return pd.concat(out).sort_values('date')
-for tp in (0.3,0.5):
-  for days,ex in ((0,'none'),(2,'2day'),(3,'3day'),(5,'5day'),(10,'10day')):
-    a=W.stats(drun(tp,ex),'1990-01-01','2012-01-01')
-    M=pd.concat([mrun(p,tp,days*1440) for p in G.MK]).sort_values('date'); s=intra.st(M[['date','pnl']])
-    print(f'TP{tp} max hold {days}d: 1990-2011 n{a[0]} w{a[1]} {a[2]:+.0f}/yr dd{a[3]:.0f} |',' | '.join(f'n{x[0]} w{x[1]} {x[2]:+.0f}/yr dd{x[3]:.0f}' for x in s),flush=True)
+if __name__=="__main__":
+ for tp in (0.3,0.5):
+   for days,ex in ((0,'none'),(2,'2day'),(3,'3day'),(5,'5day'),(10,'10day')):
+     a=W.stats(drun(tp,ex),'1990-01-01','2012-01-01')
+     M=pd.concat([mrun(p,tp,days*1440) for p in G.MK]).sort_values('date'); s=intra.st(M[['date','pnl']])
+     print(f'TP{tp} max hold {days}d: 1990-2011 n{a[0]} w{a[1]} {a[2]:+.0f}/yr dd{a[3]:.0f} |',' | '.join(f'n{x[0]} w{x[1]} {x[2]:+.0f}/yr dd{x[3]:.0f}' for x in s),flush=True)
