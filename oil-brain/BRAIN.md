@@ -618,3 +618,14 @@ market at the close and hold 1/3/5 days. Pairs: OVX -> USO, VIX -> SPY, VIX -> Q
 - Stocks: VIX spike -> QQQ next day +26 bp (OOS +10, HOLDOUT +39, win 55%), t 1.53, ~11 trades a year: the bounce
   exists but is weak; holding longer than a day loses (often the start of a bigger fall). Far below the bar. No sleeve.
 - Rules tried: 187.
+
+## 2026-12-03 — Opening-gap fade (smallwins/gap_fade.py, 14 systems): 0 PASS
+Academic idea (Berkman et al. 2012; Branch & Ma 2012; Lou, Polk & Skouras 2019) and LORE "gaps get filled": when the
+open gaps >= 0.3 ATR away from the last close, trade against the gap at the open and exit at the close (same day, no swap).
+7 markets (USO, XLE, GLD, SLV, SPY, QQQ, IWM) x 2 sides, Exness spread. Luck bar t >= 3.38 for 14.
+- "Gaps get filled" is FALSE here: 12 of 14 lose after costs post-2014, many trades (40-80 a year each).
+- Fading the gap LOSES most in oil and metals: USO down-gap -12 bp (t -2.0), SLV -11 bp (t -2.5), GLD -6 bp (t -2.5);
+  SPY up-gap -6 bp (t -2.1). Gaps tend to CONTINUE through the day, not reverse (fits the trend nature of oil/metals, E3).
+- Only QQQ down-gap (buy the gap-down) is slightly positive (+1 bp), nothing.
+- Gap CONTINUATION is the mirror idea; it must NOT be re-mined from this run. It may be tested once, pre-registered,
+  on fresh 2027 data only. Rules tried: 201.
