@@ -21,16 +21,17 @@ def trades(X,spec,tp,placebo=None):
     px=X.close.iloc[-1]; lot=1000/px; cost=0.0003*px
     b=dict(sig='pre',sigarr=s,dirm='long',win='once',step=1.0,stepm=1.0,ne=0,lots=[lot],tp=tp,stop=3.0,exit='none',addm=1,spread=cost*0.75,slip=cost*0.25)
     r,R=W.dcad.replay(X,b,W.vix,start='1999-01-01',end='2027-01-01',path='high_first'); return R
-for spec,tp in ((('downN',3),0.3),(('downN',3),0.8)):
-    rows=[]
-    for s,X in E.items():
-        R=trades(X,spec,tp); R['date']=pd.DatetimeIndex(R.date)
-        rr=[trades(X,spec,tp,placebo=50+k).pnl.sum() for k in range(10)]
-        for a,b in (('1999','2012'),('2012','2024'),('2024','2027')):
-            q=R[(R.date>=a)&(R.date<b)]; rows.append((s,a,len(q),(q.pnl>0).mean(),q.pnl.sum()))
-        rows.append((s,'beat_random',0,0,float(R.pnl.sum()>np.median(rr))))
-    T=pd.DataFrame(rows,columns=['etf','era','n','win','pnl'])
-    print(spec,'TP',tp)
-    for era in ('1999','2012','2024'):
-        q=T[T.era==era]; q=q[q.n>0]; print(f'  era {era}+: positive {int((q.pnl>0).sum())}/{len(q)}, median win {q.win.median():.2f}, total ${q.pnl.sum():.0f}')
-    print('  beats random-day median (whole period):',int(T[T.era=="beat_random"].pnl.sum()),'/',len(E),flush=True)
+if __name__=="__main__":
+    for spec,tp in ((('downN',3),0.3),(('downN',3),0.8)):
+        rows=[]
+        for s,X in E.items():
+            R=trades(X,spec,tp); R['date']=pd.DatetimeIndex(R.date)
+            rr=[trades(X,spec,tp,placebo=50+k).pnl.sum() for k in range(10)]
+            for a,b in (('1999','2012'),('2012','2024'),('2024','2027')):
+                q=R[(R.date>=a)&(R.date<b)]; rows.append((s,a,len(q),(q.pnl>0).mean(),q.pnl.sum()))
+            rows.append((s,'beat_random',0,0,float(R.pnl.sum()>np.median(rr))))
+        T=pd.DataFrame(rows,columns=['etf','era','n','win','pnl'])
+        print(spec,'TP',tp)
+        for era in ('1999','2012','2024'):
+            q=T[T.era==era]; q=q[q.n>0]; print(f'  era {era}+: positive {int((q.pnl>0).sum())}/{len(q)}, median win {q.win.median():.2f}, total ${q.pnl.sum():.0f}')
+        print('  beats random-day median (whole period):',int(T[T.era=="beat_random"].pnl.sum()),'/',len(E),flush=True)

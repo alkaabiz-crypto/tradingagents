@@ -203,3 +203,6 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - IBS and calm filters, stop 2 ATR: worse. Picking markets by design results (drop AUS/HK/USTEC) made the test eras WORSE -> keep all 8.
 - Honest caveat: in 2024+ random up-trend entries with the same exits make about as much (median +$151-237/yr); the rule's edge over random is in 1990-2023.
 - TP 0.4 variant added as SHADOW paper (ledger_down3_quick04.json).
+- Round 2 (r3c.py): enter 30/60/120 min before the close when 2 down closes + price below yesterday's close: FAIL. No better than the close entry (TP 0.4 T-30: $69/$69/$212 per yr 2012-19/2020-23/2024+, 2012-19 drop $402).
+- Round 3 (r3d.py): 3-down quick frozen on 15 commodity ETFs (gold, silver, oil, gas, copper, grains, metals, miners): FAIL. 2012-23 positive 7/15, 2024+ 4-6/15, totals negative; only GLD/CPER/UNG positive (not consistent with random).
+- Round 4 (r3e.py): global breadth dip for US500/USTEC (3-4 of 6 non-US indices with 2 down closes, optionally US down too): FAIL, about random and below plain 3-down on US500+USTEC (TP 0.4: 1991-2011 +$65/yr dd $132, 2012-19 +$11, 2020-23 +$48, 2024+ +$94).
