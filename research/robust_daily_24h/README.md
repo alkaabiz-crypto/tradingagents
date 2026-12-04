@@ -376,3 +376,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Official closes: 4 of 6 engine signals matched, plus 4 extra.
   - Decision-time prices: 6 of 6 matched, plus 1 extra (UK100 Sep 24, also extra in the candidate).
 - mixA (uses `bot()`) gets the same fix. Live robust_dip and mixA ledgers re-ran fine at 23:02 UTC (still flat). pension_paper.py is unchanged.
+
+### Round 31 (Dec 5 ~00:00 UTC): chance of hitting the -$300 paper kill
+- `r3ak.py`: monthly block bootstrap (10,000 paths) of the real min-lot candidate's closed-trade P&L. Months are drawn from all of 1991-2026, or from one period only.
+- All years: kill hit within 6 months 0.8%, within 12 months 1.4%. Up after 12 months 84% of the time, median +$139, worst 5% below -$107.
+- 2012-26 months only: 0.0% / 0.1%; up 88%, median +$149, worst 5% below -$59.
+- 1991-2011 months only: 1.4% / 2.7%; up 81%, median +$132, worst 5% below -$151.
+- Caveat: this uses closed trades only. Open losses can push the live total lower for a while, so the real kill risk is somewhat higher.
+- Plain words: in about 1 year in 6 the candidate ends the year down; hitting -$300 within a year is rare (about 1-3%). The advice is unchanged: paper first.
