@@ -1,6 +1,6 @@
 # TA_MixA_EA (tradingagents MIX A, 7 bots, one EA) - Dec 4 2026
 SHADOW / DEMO ONLY. Rules = robust_dip_paper.py bot() + mixA_paper.py (research/portfolio_dec4/README.md).
-Slots (magic 82000+slot): 0 US500 %R10 dip, 1 US500 3-down quick (TP 0.3), 2 USTEC 3-down, 3 UK100 3-down, 4 JP225 3-down, 5 FR40 3-down (TP 0.8, stop 3 ATR), 6 US500 Turn of Month (exit RSI2>65, no stop).
+Slots (magic 83000+slot; 82000 is TA_WVF_EA): 0 US500 %R10 dip, 1 US500 3-down quick (TP 0.3), 2 USTEC 3-down, 3 UK100 3-down, 4 JP225 3-down, 5 FR40 3-down (TP 0.8, stop 3 ATR), 6 US500 Turn of Month (exit RSI2>65, no stop).
 Size: broker minimum lot on every slot (US500 0.14, USTEC 0.05, UK100 0.05, JP225 3.0, FR40 0.05). Kill: P&L since start <= -$400 (closed + open) -> close all, stop.
 Daily bars = local cash sessions from M30 (same clock as TA_Down3Q_EA). Decisions in the 15 min after each cash close: close-rule exits first, then entries. TP/stop at broker 24h.
 Overlaps TA_Down3Q_EA (81xxx) on US500/USTEC/UK100/JP225/FR40 signals: on the same demo both will open orders (separate magics, more margin).

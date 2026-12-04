@@ -46,8 +46,8 @@
 //|             <= -InpKillUSD (default $400, as mixA_paper.py)       |
 //|             -> close all, no new orders. InpKillFromPeak = true  |
 //|             measures from the closed-trade peak instead.         |
-//| Magic numbers 82000 + slot (82000..82006). Does not touch the    |
-//| TA_Down3Q_EA (81xxx), Set C, DTS or Plan A orders.               |
+//| Magic numbers 83000 + slot (83000..83006). Does not touch the    |
+//| TA_Down3Q_EA (81xxx), TA_WVF_EA (82000), Set C, DTS, Plan A.               |
 //| Backtest (bots' own code 1990-2026, daily, real min lots):       |
 //|   $225 / $183 / $331 per yr (1990-2011 / 2012-23 / 2024+),       |
 //|   worst drop $277 (1990-2011) / $316 (unseen 2012-26), 86% wins. |
@@ -84,7 +84,7 @@ input double   InpKillUSD   = 400;
 input bool     InpKillFromPeak = false;
 input datetime InpStartDate = D'2026.12.04 00:00';
 input int      InpServerGMTOffset = 0;
-input long     InpMagicBase = 82000;
+input long     InpMagicBase = 83000;
 
 #define NI 5
 #define NS 7
