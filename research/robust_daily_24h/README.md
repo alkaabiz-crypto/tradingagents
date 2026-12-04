@@ -213,3 +213,4 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Round 6 (r3g.py), 3-down TP 0.4:
   - Month-of-year: Jul and Oct lose in 1990-2011; skipping them makes 2012-26 WORSE (+$60/$101/$189 vs +$85/$114/$215). FAIL.
   - VIX above VIX3M (backwardation, prior close): only 67 of 1,074 trades, avg $0.56/trade vs $1.66 in contango. Skipping them: +$68/$135/$195 per yr, drops $225/$78/$128 (vs $273/$113/$175). Lower drops but less profit in 2 of 3 eras, VIX3M only from 2006 (no frozen old-year test). Not adopted.
+- Round 7 (r3h.py): 3-part exit (thirds at TP 0.3 / TP 0.8 / first close above prior high) vs 2-part 0.3/0.8: similar profit (+$140/$123/$109/$261 vs +$121/$117/$110/$284 per yr), win falls 88-91% -> 83-85%, 2012-19 drop $325 vs $292. Not better; keep 2-part. (Single add at -1 ATR was already tested and failed in run 1.)
