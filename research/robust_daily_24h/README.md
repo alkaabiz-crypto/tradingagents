@@ -395,3 +395,13 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Open losses add little because positions are short and the stop is fixed.
 - Monthly block bootstrap on the marked equity: -$300 kill within 6 months 0.4-0.8%, within 12 months 1.4-2.1%. Up after 12 months 79-81% of the time, median about +$127, worst 5% below -$114 to -$151.
 - Same picture as round 31 (closed trades). Advice unchanged.
+
+### Round 33 (Dec 5 ~00:25 UTC): candidate vs Mix A head to head. Mix A is the better tradingagents pick
+- `r3am.py`: both run on the same daily Yahoo paper logic (robust_dip_paper `bot()` with full 1990-2026 history; candidate via the r3ah sim), with and without gap fills, at real min lots.
+- Per yr for 1990-2011 / 2012-19 / 2020-23 / 2024+, with gap fills:
+  - Mix A: +$234 / +$232 / +$136 / +$375, worst drops $244 / $200 / $276 / $222, win 82-88%, 54-77 trades/yr.
+  - Candidate: +$115 / +$94 / +$64 / +$231, worst drops $293 / $323 / $188 / $267, win 86-90%, 73-109 trades/yr.
+  - 50/50 blend: +$175 / +$163 / +$100 / +$303, worst drops $226-258.
+- Without gap fills the order is the same (Mix A +$129 to +$335 vs candidate +$25 to +$159).
+- Mix A makes about twice the profit with a smaller worst drop in 3 of 4 eras. It was picked on 1990-2011 but holds on unseen 2012-26. The candidate's stronger minute-data numbers do not carry over to daily official-price bars as well.
+- Pick: Mix A (7 bots at min lots: %R10 US500, 3-down quick US500, 3-down USTEC/UK100/JP225/FR40, Turn of Month US500) is the tradingagents real-money pick after paper. The candidate stays on shadow paper for comparison.
