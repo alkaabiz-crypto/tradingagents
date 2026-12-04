@@ -2,9 +2,13 @@
  "BTC_BREAKOUT": {
   "cash": 2000,
   "open": null,
-  "pending": null,
+  "pending": {
+   "side": -1,
+   "risk_per_unit": 6627.890625,
+   "signal_day": "2026-12-03"
+  },
   "trades": [],
-  "last_day": "2026-12-02",
+  "last_day": "2026-12-03",
   "equity": 2000
  },
  "GLD_PULLBACK": {
@@ -12,7 +16,7 @@
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-03",
+  "last_day": "2026-12-04",
   "equity": 2000
  },
  "USO_TURTLE": {
@@ -20,7 +24,7 @@
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-03",
+  "last_day": "2026-12-04",
   "equity": 2000
  },
  "BTC_BREAKOUT_LONG": {
@@ -28,7 +32,7 @@
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-02",
+  "last_day": "2026-12-03",
   "equity": 2000
  }
 }
