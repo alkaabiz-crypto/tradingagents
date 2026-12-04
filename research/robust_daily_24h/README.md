@@ -255,3 +255,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - `r3t.py`: tradingagents oil brain (`analytics/oil.py`: carry, OVX rank, 3-2-1 crack, Brent-WTI spread, XLE vs WTI, WTI trend), features lagged 1 day, on USO 3-down split TP 0.3/0.8, $1k, 2007-26.
 - Plain USO 3-down: -$12 / +$23 / -$84 per yr (2007-15 / 2016-23 / 2024+), drop $400 in 2024+.
 - Only "Brent-WTI spread wide" stays positive in all three eras, but only +$16 / +$12 / +$2 per yr on 8-43 trades. Random subsets match it 1 in 40, and it was the best of 9 tags tried, so it is likely luck. Too small to matter. Not put on paper.
+
+### Round 16 (Dec 4 ~21:30 UTC): trend and US-cue filters, FAIL
+- `r3u.py`, real min-lot candidate.
+- Only taking 3-down signals above the 50-day average cuts the 1990-2011 drop ($336 -> $143), but profit falls in every era (2012-19 $101 -> $20/yr, 2024+ $236 -> $118).
+- Asia/Europe entries filtered by the previous US session (down day, up day, or < -1%): every version earns less than the base in all eras. Not adopted.
+- US30 was already weak in round 5, so it was not re-run.
