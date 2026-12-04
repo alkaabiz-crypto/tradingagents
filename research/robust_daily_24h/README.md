@@ -244,3 +244,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   6-month P&L negative 32% of the time in 1991-2011 and 22% in 2012-26; worse than -$80 in 4-8% of windows, worse than -$170 in 1-2%; worst 6 months -$263 / -$244.
   12-month windows negative 20-24% of the time, worst -$299. Losing calendar years: 1991, 1994, 1998, 2002, 2004, 2008, 2010, 2015, 2018, 2022 (10 of 36; worst -$118 in 2010).
   So the -$83 paper replay (Jun-Dec 2026) and the MT5 tester's -$172 (Jul-Dec 2026) are a bad but not unusual stretch (about the worst 2% of 6-month windows for -$172).
+
+### Round 14 (Dec 4 ~21:30 UTC), all FAIL, candidate unchanged
+- 14a `r3q.py`: per-index yearly P&L at real min lots. No index is weak in every era; 2026 weakness is spread out (FR40 -$13 only loser). Rule "pause an index when its own trailing 6/12/24-month P&L < 0" cuts profit in every era (e.g. 2024+ $236 -> $196/yr) and does not lower the worst drop consistently (1990-2011 drop $336 -> $392). Not adopted.
+- 14b `r3r.py`: tradingagents candle brain (`tradingagents/analytics/candles.py`, 21 patterns + 8 context tags) on the signal day. No pattern helps in all four eras. "Skip low-volatility days" beats random skips in 1990-2011 and 2024+ but loses to random in 2012-19 (+$50 vs ~+$74/yr). Skipping three black crows / inside bars / wide-range days: mixed. Not adopted.
+- 14c `r3s.py`: US500 buy Friday close after a down week, exit Monday close or TP 0.3 ATR (daily ^GSPC 1990-2026, 0.14 lot, 0.6 pt cost): about $0/yr before 2024, only 2024+ positive. Fail.
+- Data: daily Yahoo official closes (no intraday timezone issue); minute engine is the DST-fixed histdata set used in rounds 1-13 (anchor checks passed then, unchanged files).
