@@ -250,3 +250,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - 14b `r3r.py`: tradingagents candle brain (`tradingagents/analytics/candles.py`, 21 patterns + 8 context tags) on the signal day. No pattern helps in all four eras. "Skip low-volatility days" beats random skips in 1990-2011 and 2024+ but loses to random in 2012-19 (+$50 vs ~+$74/yr). Skipping three black crows / inside bars / wide-range days: mixed. Not adopted.
 - 14c `r3s.py`: US500 buy Friday close after a down week, exit Monday close or TP 0.3 ATR (daily ^GSPC 1990-2026, 0.14 lot, 0.6 pt cost): about $0/yr before 2024, only 2024+ positive. Fail.
 - Data: daily Yahoo official closes (no intraday timezone issue); minute engine is the DST-fixed histdata set used in rounds 1-13 (anchor checks passed then, unchanged files).
+
+### Round 15 (Dec 4 ~22:00 UTC): oil brain on USO 3-down quick, FAIL
+- `r3t.py`: tradingagents oil brain (`analytics/oil.py`: carry, OVX rank, 3-2-1 crack, Brent-WTI spread, XLE vs WTI, WTI trend), features lagged 1 day, on USO 3-down split TP 0.3/0.8, $1k, 2007-26.
+- Plain USO 3-down: -$12 / +$23 / -$84 per yr (2007-15 / 2016-23 / 2024+), drop $400 in 2024+.
+- Only "Brent-WTI spread wide" stays positive in all three eras, but only +$16 / +$12 / +$2 per yr on 8-43 trades. Random subsets match it 1 in 40, and it was the best of 9 tags tried, so it is likely luck. Too small to matter. Not put on paper.
