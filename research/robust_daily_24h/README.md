@@ -216,3 +216,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Round 7 (r3h.py): 3-part exit (thirds at TP 0.3 / TP 0.8 / first close above prior high) vs 2-part 0.3/0.8: similar profit (+$140/$123/$109/$261 vs +$121/$117/$110/$284 per yr), win falls 88-91% -> 83-85%, 2012-19 drop $325 vs $292. Not better; keep 2-part. (Single add at -1 ATR was already tested and failed in run 1.)
 - Round 8 (r3i.py): trades entered on a 4th/5th down day are not consistently better (4-down avg -$1.22/trade in 2012-19). Doubling the lot on 4+ down days raises the 2012-19 drop to $394 (vs $273) and 2020-23 to $197 (vs $113) for little extra profit. FAIL.
 - Round 9 (r3j.py): pause an index 5-40 days after a losing 3-down trade: mixed and small (5-10 days: 1990-2011 +$94-98 dd $316 vs +$88 dd $372; 2012-19 +$78-79 dd $282 vs +$85 dd $273; 2024+ dd $109 vs $175). Not adopted. Paper: added a 'split (half 0.3 + half 0.8)' view per index to the robust_dip dashboard group.
+- Round 10 (r3k.py), 3-down TP 0.4: when several indices fire on the same day, buy only the 2 with the biggest 3-day drop in ATR units.
+  All signals: 1990-2011 +$88/yr dd $372 | 2012-19 +$85 dd $273 | 2020-23 +$114 dd $113 | 2024+ +$215 dd $175
+  Weakest 2:   1990-2011 +$99/yr dd $248 | 2012-19 +$77 dd $188 | 2020-23 +$103 dd $84  | 2024+ +$191 dd $179
+  Mildest 2 (control): +$84 dd $271 | +$76 dd $225 | +$108 dd $78 | +$181 dd $182. Weakest beats mildest on drop in old years.
+  Useful risk rule for a small account (max 2 new orders a day, weakest first): cuts old-year drops by a third for ~10% less profit. Not a new edge.
