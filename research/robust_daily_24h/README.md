@@ -328,3 +328,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - All up-trend nights: +$186 to +$382 per yr, but win rate only 37-46% and drops $407-732. It breaks the drop gate and is the opposite of Hazza's many-small-wins style.
 - Down days only: +$61 / +$138 / +$116 / +$52 per yr, the same as random nights of the same count. Fail.
 - The existing USTEC overnight paper bot is unchanged.
+
+### Round 27 (Dec 4 ~22:50 UTC): weekday check, no change
+- `r3af.py`: candidate average P&L per trade by signal weekday, for 1990-2011 / 2012-19 / 2020-23 / 2024+.
+- No weekday is worse in every era.
+  - Friday: -0.87 / +0.46 / +2.10 / +1.70.
+  - Wednesday: +0.66 / +2.20 / +0.26 / +0.86.
+  - All days: +1.57 / +1.05 / +1.97 / +1.94.
+- With no consistent weak day, a weekday skip or a Friday-close exit has nothing to fix, so neither was run. Not adopted.
