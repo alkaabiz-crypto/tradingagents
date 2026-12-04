@@ -287,3 +287,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Average P&L per TOM trade vs other days: 1990-2011 +1.52 vs +1.59, 2012-19 -0.29 vs +1.70, 2020-23 +1.94 vs +1.98, 2024+ +2.50 vs +1.68. TOM is only better in 2024+.
 - 1.5x size in TOM is no better than 1.5x on random days.
 - Pre-holiday was already tested in run 2 (`wholi.py`, fail). Not adopted.
+
+### Round 21 (Dec 4 ~22:05 UTC): mirror short (3 up closes below the 200-day), FAIL
+- `r3z.py`: same sizes and exits as the candidate, short side only.
+- Short only: +$17 / -$35 / +$60 / -$247 per yr, drops $865 / $389 / $346 / $790. Barely better than random shorts.
+- Adding it to the long candidate raises every drop (1990-2011 $336 -> $606, 2024+ $133 -> $536) and turns 2024+ negative.
+- Shorts are also not halal by the majority view. Not adopted.
