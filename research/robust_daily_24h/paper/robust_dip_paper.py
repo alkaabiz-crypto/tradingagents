@@ -17,9 +17,20 @@ def yahoo(sym):
     q=r["indicators"]["quote"][0]; idx=pd.to_datetime(np.array(r["timestamp"])+r['meta'].get('gmtoffset',0),unit='s').normalize()
     D=pd.DataFrame({k:q[k] for k in ("open","high","low","close")},index=idx).dropna(); return D[~D.index.duplicated(keep='last')]   # round 29: open kept for gap fills
 GAPFILL=os.environ.get('RD_GAPFILL','1')=='1'
+DECPX=os.environ.get('RD_DECPX','1')=='1'
+import sys as _s; _s.path.insert(0,HERE)
+from dec5m import dec_prices, DEC
 def bot(name,sym,costp,rule='wr10',notional=None):
     D=yahoo(sym); h,l,c=D.high,D.low,D.close
     if (pd.Timestamp.now('UTC').tz_localize(None).normalize()==D.index[-1]) and pd.Timestamp.now('UTC').hour<22 and sym in ('^GSPC','^NDX','^DJI'): D=D.iloc[:-1]; h,l,c=D.high,D.low,D.close  # unfinished US day
+    if DECPX and sym in DEC:   # round 30 parity: decide/enter on the index price at the backtest/EA decision time (Yahoo 5-min, last ~60 days); older days keep the official close
+        try:
+            dp,endt,_=dec_prices(sym); now=pd.Timestamp.now('UTC')
+            if len(endt) and endt.iloc[-1]>now: dp=dp.iloc[:-1]
+            D=D.copy(); com=D.index.intersection(dp.index); D.loc[com,'close']=dp.loc[com]
+            if len(dp): D=D[D.index<=dp.index[-1]]
+            h,l,c=D.high,D.low,D.close
+        except Exception as e: print('decision-time prices missing',sym,e)
     atr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()
     up=c>c.rolling(200).mean(); hh=h.rolling(10).max(); ll=l.rolling(10).min(); wr=(hh-c)/(hh-ll).replace(0,np.nan)*-100
     sig=(wr<-80)&up

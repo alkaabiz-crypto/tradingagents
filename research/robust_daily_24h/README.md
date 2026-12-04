@@ -369,3 +369,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - pension_paper.py was left as is: its own backtest used exact levels with the stop first, and its US500 Yahoo opens are mostly the prior close anyway.
 - Live ledgers re-run fine at 22:55 UTC (all start Dec 2-4, still flat).
 - Mishap: one patch attempt briefly left `yahoo()` returning nothing. It was caught in the replay and fixed within minutes; no ledger was written in between (files last written at 22:22).
+
+### Round 30 (Dec 4 ~23:55 UTC): other shadow dip bots on decision-time prices
+- `robust_dip_paper.py` (backup `.bak_r30`): `bot()` now replaces the official close with the index price at the backtest/EA decision time (`dec5m.py`, Yahoo 5-min, last ~60 days) for signals and entries. Turn it off with `RD_DECPX=0`. US30 and STOXX50 were added to `dec5m.DEC` (15:55 NY, 17:25 Berlin). Exits stay on daily bars, with the round 29 gap fills.
+- `r3aj.py`: 3-down (TP 0.8) signal days vs the minute engine, Sep 15 - Oct 30 2026.
+  - Official closes: 4 of 6 engine signals matched, plus 4 extra.
+  - Decision-time prices: 6 of 6 matched, plus 1 extra (UK100 Sep 24, also extra in the candidate).
+- mixA (uses `bot()`) gets the same fix. Live robust_dip and mixA ledgers re-ran fine at 23:02 UTC (still flat). pension_paper.py is unchanged.
