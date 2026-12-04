@@ -221,3 +221,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   Weakest 2:   1990-2011 +$99/yr dd $248 | 2012-19 +$77 dd $188 | 2020-23 +$103 dd $84  | 2024+ +$191 dd $179
   Mildest 2 (control): +$84 dd $271 | +$76 dd $225 | +$108 dd $78 | +$181 dd $182. Weakest beats mildest on drop in old years.
   Useful risk rule for a small account (max 2 new orders a day, weakest first): cuts old-year drops by a third for ~10% less profit. Not a new edge.
+- CORRECTION to round 10: ranking all 8 indices by the same-day drop uses the US close, which comes AFTER the Asia/Europe orders -> look-ahead. Round 11 uses only causal rules.
+- Round 11 (r3l.py, r3m.py): split exit (half TP 0.3 + half TP 0.8, stop 3) on 3-down, 8 indices, with a CAUSAL cap of 2 new signals per day taken in close-time order (AUS, JP, HK, UK, GER, FR, US500, USTEC):
+  1990-2011 +$102/yr dd $300 | 2012-19 +$88 dd $264 | 2020-23 +$101 dd $123 | 2024+ +$254 dd $135, win 88-92%.
+  Random-day versions with the same cap and exits: 1990-2011 +$12 to +$56 dd $405-646 | 2012-19 +$11 to +$94 dd $456-537 | 2020-23 -$24 to -$102 | 2024+ +$16 to +$248.
+  Uncapped split: +$118 dd $352 | +$117 dd $292 | +$110 dd $124 | +$284 dd $148. Fixed drop thresholds (>=2-3 ATR) instead of a cap: too few trades, weak.
+  PASS as a real-money CANDIDATE (sizing of the existing 3-down rule, all gates incl. drop < $400). Shadow paper: candidate_paper.py (ledger_candidate.json, dashboard group robust_candidate), start Dec 4.
+  Honest note: replaying the candidate on Yahoo daily bars Jun 1 - Dec 3 2026 gives -$83 (82 half-trades, 16 stops; JP225 -$54, GER40 -$27, USTEC +$31).
