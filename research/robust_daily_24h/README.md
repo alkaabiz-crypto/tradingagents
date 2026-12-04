@@ -206,3 +206,7 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Round 2 (r3c.py): enter 30/60/120 min before the close when 2 down closes + price below yesterday's close: FAIL. No better than the close entry (TP 0.4 T-30: $69/$69/$212 per yr 2012-19/2020-23/2024+, 2012-19 drop $402).
 - Round 3 (r3d.py): 3-down quick frozen on 15 commodity ETFs (gold, silver, oil, gas, copper, grains, metals, miners): FAIL. 2012-23 positive 7/15, 2024+ 4-6/15, totals negative; only GLD/CPER/UNG positive (not consistent with random).
 - Round 4 (r3e.py): global breadth dip for US500/USTEC (3-4 of 6 non-US indices with 2 down closes, optionally US down too): FAIL, about random and below plain 3-down on US500+USTEC (TP 0.4: 1991-2011 +$65/yr dd $132, 2012-19 +$11, 2020-23 +$48, 2024+ +$94).
+- Round 5 (r3f.py):
+  - Split exit (half size TP 0.3 + half size TP 0.8, i.e. the two existing 3-down shadow rules at half size each): best profit per drop so far. 1990-2011 +$121/yr dd $355 | 2012-19 +$117 dd $292 | 2020-23 +$110 dd $124 | 2024+ +$284 dd $148, win 88-91%. Not a new rule (both halves already on shadow paper), a sizing choice for real money.
+  - Cost stress (all spreads x1.5 / x2): TP 0.4 still +$65/$113/$202 per yr at x1.5 and +$46/$101/$188 at x2 (2012-19/2020-23/2024+). TP 0.3: +$57/$94/$151 at x1.5, +$34/$83/$147 at x2. Survives.
+  - US30, Russell 2000, STOXX50 daily 1990-2026 frozen: weak (US30 +$5-12/yr 2012-23 ~ random; Russell and STOXX50 negative 1990-2011). Not added.
