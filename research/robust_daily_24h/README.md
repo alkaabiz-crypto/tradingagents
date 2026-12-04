@@ -307,3 +307,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - 1.5 ATR: +$36 / +$11 / -$16 / +$21.
   - 2.0 ATR: +$21 / +$13 / -$2 / +$54.
 - All are negative in 2020-23 and only slightly better than random. Far weaker than plain 3-down. Not adopted.
+
+### Round 24 (Dec 4 ~22:30 UTC): add 10 US mega-cap stock CFDs, FAIL
+- `r3ac.py`: 3-down quick split on AAPL MSFT NVDA AMZN GOOGL META TSLA JPM XOM WMT (list fixed in advance), $500 per signal, max 2 new stock signals a day, 0.05% cost.
+- Stocks alone: +$68 / +$172 / +$334 / +$148 per yr (1999-2011 / 2012-19 / 2020-23 / 2024+). Random up-trend entries on the same stocks make about the same ($62-120, $145-223, $222-295, $81-231). The profit is the stocks' rise (and survivorship: these are today's winners), not the dip signal.
+- Candidate plus stocks: the 2012-19 drop rises to $490, over the $400 gate.
+- Stock CFDs are also not halal (CFD). Not adopted.
