@@ -1,0 +1,36 @@
+EA clock (NY, London, Frankfurt/Paris, Tokyo, Hong Kong, Sydney) vs tz database, every hour 2024-2030: 0 differences
+PASS US500 (SPXUSD) cash-open spike at 09:30 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['08:30', '09:30', '15:50', '10:00']; summer: top local minutes ['08:30', '15:50', '09:30', '15:59']; mismatch: top local minutes ['15:50', '09:30', '15:59', '10:00']
+PASS US500: CFD cash-close up/down days agree with official ^GSPC on 97.1% of 712 days (level gap median 0.02%: CFD vs cash index)
+   US500 TP0.3: paper 24 trades (win 100%), EA 27 (win 100%), same entry day 23, same entry+exit day 11 | paper only ['2026-06-26'] EA only ['2025-01-02', '2025-07-31', '2026-03-13', '2026-06-25']
+   US500 TP0.8: paper 20 trades (win 90%), EA 21 (win 95%), same entry day 19, same entry+exit day 15 | paper only ['2025-08-01'] EA only ['2025-07-31', '2026-02-05']
+PASS USTEC (NSXUSD) cash-open spike at 09:30 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['09:30', '08:30', '09:31', '10:00']; summer: top local minutes ['09:30', '09:31', '08:30', '10:00']; mismatch: top local minutes ['09:30', '15:50', '10:00', '07:18']
+PASS USTEC: CFD cash-close up/down days agree with official ^NDX on 99.0% of 711 days (level gap median 0.02%: CFD vs cash index)
+   USTEC TP0.3: paper 23 trades (win 91%), EA 25 (win 92%), same entry day 21, same entry+exit day 13 | paper only ['2024-12-31', '2026-07-28'] EA only ['2024-12-30', '2025-01-02', '2026-01-02', '2026-07-27']
+   USTEC TP0.8: paper 20 trades (win 90%), EA 21 (win 90%), same entry day 19, same entry+exit day 13 | paper only ['2024-12-31'] EA only ['2024-12-30', '2026-07-27']
+PASS GER40 (GRXEUR) cash-open spike at 09:00 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['09:00', '01:15', '09:02', '09:01']; summer: top local minutes ['09:00', '02:15', '00:05', '09:01']; mismatch: top local minutes ['00:00', '12:12', '09:00', '01:15']
+PASS GER40: CFD cash-close up/down days agree with official ^GDAXI on 95.9% of 729 days (level gap median 0.05%: CFD vs cash index)
+   GER40 TP0.3: paper 28 trades (win 96%), EA 29 (win 97%), same entry day 27, same entry+exit day 17 | paper only ['2026-06-11'] EA only ['2024-12-31', '2026-06-10']
+   GER40 TP0.8: paper 22 trades (win 82%), EA 23 (win 83%), same entry day 22, same entry+exit day 18 | paper only [] EA only ['2025-03-28']
+PASS UK100 (UKXGBP) cash-open spike at 08:00 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['08:00', '01:00', '08:01', '07:00']; summer: top local minutes ['08:00', '01:00', '07:59', '08:01']; mismatch: top local minutes ['08:00', '23:00', '01:00', '08:02']
+PASS UK100: CFD cash-close up/down days agree with official ^FTSE on 94.2% of 725 days (level gap median 0.05%: CFD vs cash index)
+   UK100 TP0.3: paper 20 trades (win 95%), EA 20 (win 90%), same entry day 20, same entry+exit day 11
+   UK100 TP0.8: paper 19 trades (win 89%), EA 19 (win 84%), same entry day 19, same entry+exit day 15
+PASS JP225 (JPXJPY) cash-open spike at 09:00 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['09:00', '09:01', '08:45', '09:06']; summer: top local minutes ['09:00', '07:06', '09:01', '07:05']; mismatch: top local minutes ['09:00', '07:07', '07:06', '08:45']
+PASS JP225: CFD cash-close up/down days agree with official ^N225 on 95.2% of 691 days (level gap median 0.07%: CFD vs cash index)
+   JP225 TP0.3: paper 26 trades (win 96%), EA 28 (win 96%), same entry day 26, same entry+exit day 11 | paper only [] EA only ['2025-07-30', '2026-05-19']
+   JP225 TP0.8: paper 24 trades (win 96%), EA 26 (win 96%), same entry day 24, same entry+exit day 15 | paper only [] EA only ['2025-07-14', '2026-05-19']
+PASS FR40 (FRXEUR) cash-open spike at 09:00 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['08:00', '09:00', '08:59', '09:01']; summer: top local minutes ['08:00', '09:00', '08:59', '09:01']; mismatch: top local minutes ['08:00', '09:00', '08:59', '12:41']
+PASS FR40: CFD cash-close up/down days agree with official ^FCHI on 94.7% of 729 days (level gap median 0.06%: CFD vs cash index)
+   FR40 TP0.3: paper 20 trades (win 90%), EA 20 (win 90%), same entry day 20, same entry+exit day 10
+   FR40 TP0.8: paper 18 trades (win 83%), EA 18 (win 83%), same entry day 18, same entry+exit day 14
+PASS AUS200 (AUXAUD) cash-open spike at 10:00 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['09:50', '17:10', '10:00', '22:30']; summer: top local minutes ['09:50', '17:10', '10:00', '10:02']; mismatch: top local minutes ['09:50', '17:10', '10:00', '11:30']
+PASS AUS200: CFD cash-close up/down days agree with official ^AXJO on 93.5% of 727 days (level gap median 0.06%: CFD vs cash index)
+   AUS200 TP0.3: paper 23 trades (win 87%), EA 25 (win 88%), same entry day 23, same entry+exit day 6 | paper only [] EA only ['2026-02-02', '2026-06-23']
+   AUS200 TP0.8: paper 21 trades (win 76%), EA 21 (win 81%), same entry day 21, same entry+exit day 16
+PASS HK50 (HKXHKD) cash-open spike at 09:30 local in winter/summer/US-UK mismatch weeks | winter: top local minutes ['09:15', '09:30', '17:15', '09:31']; summer: top local minutes ['09:15', '09:30', '09:31', '17:15']; mismatch: top local minutes ['09:15', '09:30', '17:15', '09:32']
+PASS HK50: CFD cash-close up/down days agree with official ^HSI on 96.0% of 697 days (level gap median 0.08%: CFD vs cash index)
+   HK50 TP0.3: paper 20 trades (win 100%), EA 23 (win 100%), same entry day 20, same entry+exit day 11 | paper only [] EA only ['2024-11-25', '2025-11-21', '2026-01-20']
+   HK50 TP0.8: paper 19 trades (win 95%), EA 19 (win 95%), same entry day 18, same entry+exit day 11 | paper only ['2025-10-14'] EA only ['2025-10-13']
+
+TOTAL: paper 347 trades, EA port 365, same entry day 340, same entry and exit day 207
+DATA CHECKS ALL PASSED
