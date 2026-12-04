@@ -356,3 +356,16 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Signal-day match over the overlap window (Sep 15 - Oct 30 2026, the only period with both 5-minute and minute data): 5 of 6. The one miss is US500 taken Sep 30 by the paper vs Oct 1 by the engine, a near-flat day. Before the fix the match was 47 of 82 (57%) over 12 months.
 - Replay Sep 15 - Dec 4 2026: -$171. This matches the MT5 tester's -$172 for Jul-Dec, so paper, EA and backtest now line up.
 - The live ledger (start Dec 4) is still at $0, and the dashboard runner runs it fine.
+
+### Round 29 (Dec 4 ~23:45 UTC): gap fills for the other shadow dip bots
+- `robust_dip_paper.py` (backup `.bak_r29`): `yahoo()` now keeps the open. `bot()` fills a stop/TP at the open when the open gaps through it, ignoring Yahoo opens that equal the prior close (bad data). Turn it off with `RD_GAPFILL=0`. mixA_paper.py uses `bot()`, so it gets the fix too.
+- Replay Jun 2025 - Dec 2026, all indices summed, without vs with gap fills:
+  - wr10: $592 -> $653
+  - down3: $378 -> $416
+  - down3q: $12 -> $106
+  - down3q4: $94 -> $170
+  - cvr3: $9 -> $9 (no target)
+- So the old paper rows were understating the quick dips.
+- pension_paper.py was left as is: its own backtest used exact levels with the stop first, and its US500 Yahoo opens are mostly the prior close anyway.
+- Live ledgers re-run fine at 22:55 UTC (all start Dec 2-4, still flat).
+- Mishap: one patch attempt briefly left `yahoo()` returning nothing. It was caught in the replay and fixed within minutes; no ledger was written in between (files last written at 22:22).
