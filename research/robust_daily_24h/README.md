@@ -321,3 +321,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Trail 0.3-0.4 ATR: 2020-23 gets worse (+$137-148) and the win rate falls to 80-90%.
 - Trailing stop of 1.0-2.0 ATR instead of the fixed 3 ATR stop: win rate falls to 65-82% and profit falls in every era. Fail.
 - Not adopted: the candidate keeps fixed TPs, which are also simpler for the EA.
+
+### Round 26 (Dec 4 ~22:45 UTC): overnight hold on 8 indices, FAIL
+- `r3ae.py`: buy the cash close, sell the next cash open, using Yahoo daily official open/close, real min-lot notionals and full Exness spread.
+- Data warning: Yahoo daily opens are often just the previous close for ^GSPC (42% of days), ^NDX (30%), ^FTSE (68%) and ^AXJO (36%), so their overnight numbers are unreliable. GER/FR/JP/HK are clean. The minute data was not used this round.
+- All up-trend nights: +$186 to +$382 per yr, but win rate only 37-46% and drops $407-732. It breaks the drop gate and is the opposite of Hazza's many-small-wins style.
+- Down days only: +$61 / +$138 / +$116 / +$52 per yr, the same as random nights of the same count. Fail.
+- The existing USTEC overnight paper bot is unchanged.
