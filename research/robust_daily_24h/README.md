@@ -228,3 +228,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   Uncapped split: +$118 dd $352 | +$117 dd $292 | +$110 dd $124 | +$284 dd $148. Fixed drop thresholds (>=2-3 ATR) instead of a cap: too few trades, weak.
   PASS as a real-money CANDIDATE (sizing of the existing 3-down rule, all gates incl. drop < $400). Shadow paper: candidate_paper.py (ledger_candidate.json, dashboard group robust_candidate), start Dec 4.
   Honest note: replaying the candidate on Yahoo daily bars Jun 1 - Dec 3 2026 gives -$83 (82 half-trades, 16 stops; JP225 -$54, GER40 -$27, USTEC +$31).
+- Round 12 (r3n.py): keep the split EA under $400 at Exness MIN lots. US500 0.14 lot (~$1,020) and USTEC 0.05 lot (~$1,250) are 2-2.5x the $500 half, so the plain split at min lots has drops $474/$544/$190/$216 (1990-2011/2012-19/2020-23/2024+; MT5 tester showed $493).
+  Fix: US500/USTEC trade ONE min-lot order, TP 0.4 ATR (others keep the $500 split):
+    no cap: +$116/$123/$125/$267 per yr, drops $367/$274/$137/$144, win 88-91%
+    max 2/day (close order): +$97/$96/$126/$247, drops $324/$230/$107/$135
+  EA updated to v1.10 (mt5/TA_Down3Q_EA.mq5): single-order mode when min-lot notional > 1.5 x InpNotional. Candidate paper updated the same way. Needs a new MT5 tester run to confirm.

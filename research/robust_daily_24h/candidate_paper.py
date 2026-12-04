@@ -1,13 +1,15 @@
 """Run 3 real-money CANDIDATE (Dec 4 2026, research/robust_daily_24h/README.md Run 3 round 11). SHADOW paper, tradingagents only.
 Rule: 3 down closes in a row on an index that is above its 200-day average -> buy at that index's cash close, ~$1,000 notional split in two halves:
 half takes profit at +0.3 ATR14, half at +0.8 ATR14; both stop at -3 ATR14 (ATR fixed at entry). No other exit, no adds.
+US500/USTEC (round 12, Exness min lots): one min-lot order (0.14 / 0.05 lot), TP +0.4 ATR, stop -3 ATR.
 Cap: at most 2 new signals per calendar day, taken in close-time order (AUS200, JP225, HK50, UK100, GER40, FR40, US500, USTEC); skip an index already holding.
-Tests (minute CFD 2012-26, DST-checked; daily 1990-2011): 1990-2011 +$102/yr dd $300 | 2012-19 +$88 dd $264 | 2020-23 +$101 dd $123 | 2024+ +$254 dd $135,
+Tests at Exness min lots (minute CFD 2012-26, DST-checked; daily 1990-2011): 1990-2011 +$97/yr dd $324 | 2012-19 +$96 dd $230 | 2020-23 +$126 dd $107 | 2024+ +$247 dd $135,
 win 88-92%; random-day versions much worse. Costs: assumed Exness spreads (non-US min lots unverified). Within a day stop is assumed before target."""
 import json, os, sys, numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from robust_dip_paper import yahoo, MK
 START=os.environ.get('CAND_START','2026-12-04'); ORDER=['AUS200','JP225','HK50','UK100','DE30 (GER40)','FR40','US500','USTEC']; KILL=-300.0
+MINLOT_USD={'US500':0.14*7300.0,'USTEC':0.05*25000.0}   # min-lot notional at about today's prices (round 12)
 def main():
     data={}
     for n in ORDER:
@@ -30,8 +32,11 @@ def main():
                 elif h>=ent+tpm*a: px,why=ent+tpm*a,'target'
                 if px is not None: trades.append(dict(index=n,part=half[1],opened=str(d0.date()),closed=str(d.date()),why=why,pnl=round(qty*(px-ent)-qty*cp*c,2))); del pos[half]
             if sig.iloc[i] and not any(k[0]==n for k in pos) and taken<2:
-                qty=500.0/c
-                for part,tpm in (('quick 0.3',0.3),('big 0.8',0.8)): pos[(n,part)]=(c,atr.iloc[i],qty,d,tpm)
+                if n in MINLOT_USD:   # Exness min lot is too big to split (US500 0.14 lot, USTEC 0.05 lot): ONE min-lot order, TP 0.4 ATR
+                    pos[(n,'single 0.4')]=(c,atr.iloc[i],MINLOT_USD[n]/c,d,0.4)
+                else:
+                    qty=500.0/c
+                    for part,tpm in (('quick 0.3',0.3),('big 0.8',0.8)): pos[(n,part)]=(c,atr.iloc[i],qty,d,tpm)
                 taken+=1
                 if d==days[-1]: today.append(n)
     fl=0.0
