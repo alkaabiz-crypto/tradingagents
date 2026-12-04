@@ -267,3 +267,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - BTC: -$1 / +$22 / +$88 per yr, drop $453. ETH: -$378 / +$174 / +$50, drop $778.
 - 7 of 12 coins have a drop over $400. Most coins beat random entries in all eras only 0-2 times out of 10 (best XRP 4/10, TRX 3/10).
 - The rule has no crypto edge beyond buying any up-trend day. Not on paper. BTC_WKND_BAND stays the only robust crypto rule.
+
+### Round 18 (Dec 4 ~21:45 UTC): one add for the candidate, FAIL on drop gate
+- `r3w.py`: real min-lot candidate plus one same-size add at -1.0 or -1.5 ATR. TP and 3 ATR stop are measured from the average price (eng2 basket); daily replay for 1990-2011.
+- Base check reproduces exactly: +$105 / +$101 / +$160 / +$236 per yr, drops $336 / $285 / $108 / $133.
+- Add at -1.0: +$110 / +$135 / +$177 / +$305, but drops $627 / $438 / $150 / $184.
+- Add at -1.5: +$132 / +$115 / +$172 / +$292, drops $452 / $487 / $152 / $182.
+- Both break the $400 drop gate, and profit per $ of drop is no better than without the add (worse in 2012-19). Random entries with the add lose up to $1,123 in drops. Not adopted.
+- Next-day limit entry (0.5 ATR below the close) was not run this round; it needs an engine change.
