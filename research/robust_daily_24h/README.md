@@ -240,3 +240,7 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   EA v1.11: skip an index when its min lot is worth > 3 x InpNotional (GER40). Candidate paper: JP225 single at $1,250, GER40 skipped.
   Note: MT5 tester Jul 8 - Dec 3 2026 was net negative (-$172 with v1.10), same weak recent stretch as the Jun-Dec paper replay.
   Threshold later set to 3.5 x $500 = $1,750 (USTEC min lot reached $1,361-1,500 in the tester). Same result: only GER40 skipped; paper and Python unchanged.
+- Round 13 (r3p.py), expectations for the min-lot candidate (US500/USTEC/JP225 one min-lot order TP 0.4, GER40 off, others $500 split; 1991-2011 daily, 2012-26 minute):
+  6-month P&L negative 32% of the time in 1991-2011 and 22% in 2012-26; worse than -$80 in 4-8% of windows, worse than -$170 in 1-2%; worst 6 months -$263 / -$244.
+  12-month windows negative 20-24% of the time, worst -$299. Losing calendar years: 1991, 1994, 1998, 2002, 2004, 2008, 2010, 2015, 2018, 2022 (10 of 36; worst -$118 in 2010).
+  So the -$83 paper replay (Jun-Dec 2026) and the MT5 tester's -$172 (Jul-Dec 2026) are a bad but not unusual stretch (about the worst 2% of 6-month windows for -$172).
