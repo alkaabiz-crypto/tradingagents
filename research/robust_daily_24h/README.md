@@ -281,3 +281,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Limit -0.3: +$1 / +$62 / +$69 / +$96 per yr, drop $455 in 1990-2011.
 - Limit -0.5: -$10 / +$34 / +$58 / +$83 per yr, drop $430 in 1990-2011.
 - Both are far worse than buying at the close (+$105 / +$101 / +$160 / +$236). The best bounces start right at the close, so waiting for a lower price misses them. Not adopted.
+
+### Round 20 (Dec 4 ~21:55 UTC): turn-of-month tilt, FAIL
+- `r3y.py`: candidate signals on the last 4 or first 3 trading days of the month (TOM) vs other days.
+- Average P&L per TOM trade vs other days: 1990-2011 +1.52 vs +1.59, 2012-19 -0.29 vs +1.70, 2020-23 +1.94 vs +1.98, 2024+ +2.50 vs +1.68. TOM is only better in 2024+.
+- 1.5x size in TOM is no better than 1.5x on random days.
+- Pre-holiday was already tested in run 2 (`wholi.py`, fail). Not adopted.
