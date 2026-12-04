@@ -293,3 +293,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Short only: +$17 / -$35 / +$60 / -$247 per yr, drops $865 / $389 / $346 / $790. Barely better than random shorts.
 - Adding it to the long candidate raises every drop (1990-2011 $336 -> $606, 2024+ $133 -> $536) and turns 2024+ negative.
 - Shorts are also not halal by the majority view. Not adopted.
+
+### Round 22 (Dec 4 ~22:10 UTC): gold/silver 3-down quick at Exness min lot, FAIL
+- `r3aa.py`: GLD scaled to 1 oz (~$4,000) and SLV to 0.01 lot silver (~$2,500); split TP 0.3/0.8, stop 3 ATR; 2005-11 / 2012-23 / 2024+.
+- Gold: +$229 / +$41 / +$43 per yr, drops $332 / $313 / $432. It beats random entries before 2024 but loses to random in 2024+ (+$43 vs +$177 to +$415), and the 2024+ drop breaks the $400 gate.
+- Silver: +$39 / -$5 / +$190 per yr, drop $435. Fail.
+- Confirms round 3 (commodity ETFs at $1k). The 1 oz minimum lot is too big for $1k.
