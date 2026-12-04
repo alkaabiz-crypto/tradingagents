@@ -346,3 +346,13 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - FIX: `candidate_paper.py` (backup `.bak_r28`) now keeps the Yahoo open and fills a TP/stop at the open when the open gaps through it, like the engines and a real MT5 TP/SL order. It ignores Yahoo opens that just equal the prior close (bad data on ^GSPC/^NDX/^FTSE/^AXJO). Jun 2025 - Dec 2026 replay: $135 -> $235. The live ledger (start Dec 4) is unchanged at $0.
 - Small engine difference noted: the backtest lets one half re-enter while the other half is still open; the paper blocks the index until both halves close. Effect is small (+$73-178 vs +$85-159/yr in the same simple sim).
 - The remaining 2020-23 gap (+$64 paper-style vs +$96 to +$160 backtest) comes from Yahoo daily bars missing opens on 4 indices plus the close-time price difference. Expect the paper to read a bit worse than the backtest.
+
+### Round 28b (Dec 4 ~23:30 UTC): paper bot now decides at the backtest/EA decision time
+- `candidate_paper.py` (backup `.bak_r28b`; copy in `paper/`) plus a new `dec5m.py`. Signals, entries and the 200-day/ATR inputs now use the index price at the backtest decision time from Yahoo 5-minute bars (last ~60 days): 15:55 NY for US500/USTEC, 14:55 Tokyo, 15:55 Sydney/HK, 16:25 London, 17:25 Paris/Berlin. Older days keep the official close.
+- Exits now follow the 5-minute path. Inside a bar the stop is assumed first; a gap through a level fills at the bar open.
+- Day up/down agreement with the minute backtest's CFD bars, over 44-45 overlapping days:
+  - Decision-time price: 91-100% (SPX 96%, NDX 100%, UK 95%, JP 100%, FR 100%, AUS 91%, HK 100%, GER 100%).
+  - Official close (before the fix): 86-100%.
+- Signal-day match over the overlap window (Sep 15 - Oct 30 2026, the only period with both 5-minute and minute data): 5 of 6. The one miss is US500 taken Sep 30 by the paper vs Oct 1 by the engine, a near-flat day. Before the fix the match was 47 of 82 (57%) over 12 months.
+- Replay Sep 15 - Dec 4 2026: -$171. This matches the MT5 tester's -$172 for Jul-Dec, so paper, EA and backtest now line up.
+- The live ledger (start Dec 4) is still at $0, and the dashboard runner runs it fine.
