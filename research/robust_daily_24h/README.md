@@ -210,3 +210,6 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Split exit (half size TP 0.3 + half size TP 0.8, i.e. the two existing 3-down shadow rules at half size each): best profit per drop so far. 1990-2011 +$121/yr dd $355 | 2012-19 +$117 dd $292 | 2020-23 +$110 dd $124 | 2024+ +$284 dd $148, win 88-91%. Not a new rule (both halves already on shadow paper), a sizing choice for real money.
   - Cost stress (all spreads x1.5 / x2): TP 0.4 still +$65/$113/$202 per yr at x1.5 and +$46/$101/$188 at x2 (2012-19/2020-23/2024+). TP 0.3: +$57/$94/$151 at x1.5, +$34/$83/$147 at x2. Survives.
   - US30, Russell 2000, STOXX50 daily 1990-2026 frozen: weak (US30 +$5-12/yr 2012-23 ~ random; Russell and STOXX50 negative 1990-2011). Not added.
+- Round 6 (r3g.py), 3-down TP 0.4:
+  - Month-of-year: Jul and Oct lose in 1990-2011; skipping them makes 2012-26 WORSE (+$60/$101/$189 vs +$85/$114/$215). FAIL.
+  - VIX above VIX3M (backwardation, prior close): only 67 of 1,074 trades, avg $0.56/trade vs $1.66 in contango. Skipping them: +$68/$135/$195 per yr, drops $225/$78/$128 (vs $273/$113/$175). Lower drops but less profit in 2 of 3 eras, VIX3M only from 2006 (no frozen old-year test). Not adopted.
