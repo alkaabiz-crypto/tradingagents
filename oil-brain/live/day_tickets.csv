@@ -103,3 +103,8 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-03,,GLD,error,NONE,8.15,,,,,no trade,,,none
 2026-12-03,,SLV,Sell,SHORT,1.8868,,,,,open,,,mistral codestral+ministral14b
 2026-12-03,,LLY,Sell,SHORT,38.9881,,,,,open,,,mistral codestral+ministral14b
+2026-12-03,,NVDA,Sell,SHORT,12.8486,,,,,open,,,mistral codestral+ministral14b
+2026-12-03,,AAPL,Hold,NONE,7.29,,,,,no trade,,,mistral codestral+ministral14b
+2026-12-03,,MSFT,Sell,SHORT,15.7571,,,,,open,,,mistral codestral+ministral14b
+2026-12-03,,AMZN,Buy,LONG,10.3231,,,,,open,,,mistral codestral+ministral14b
+2026-12-03,,TSLA,Buy,LONG,19.3361,,,,,open,,,mistral codestral+ministral14b
