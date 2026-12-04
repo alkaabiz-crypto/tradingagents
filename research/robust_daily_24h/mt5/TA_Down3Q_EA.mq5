@@ -38,10 +38,16 @@
 //|   stop 3 ATR (magic + 4). Tests at min lots: worst drop $367/$274/|
 //|   $137/$144 (1990-2011/2012-19/2020-23/2024+) vs $474/$544/$190/  |
 //|   $216 for the plain split.                                        |
+//| v1.11: if the min lot is worth more than InpSkipRatio x InpNotional|
+//|   (default 3 x $500 = $1,500; Exness DE30 ~$2,000) the index is    |
+//|   SKIPPED: at ~$2,000 per order GER40 alone dropped $323-366 in    |
+//|   tests. Python re-test at real min lots (US500 $1,020, USTEC/JP225|
+//|   $1,250 single TP 0.4; GER40 off; others $500 split): +$105/$101/ |
+//|   $160/$236 per yr, drops $336/$285/$108/$133.                      |
 //| Not financial advice.                                            |
 //+------------------------------------------------------------------+
 #property copyright "tradingagents lab"
-#property version   "1.10"
+#property version   "1.11"
 #include <Trade/Trade.mqh>
 
 input group "Markets (blank = off). Several names may be given, separated by |"
@@ -62,6 +68,7 @@ input double   InpTP_B      = 0.8;
 input double   InpStopATR   = 3.0;
 input double   InpTP_Single = 0.4;    // one-order mode (min lot too big for a split)
 input double   InpSingleRatio = 1.5;  // single mode when min-lot notional > this x InpNotional
+input double   InpSkipRatio   = 3.0;  // skip the index when min-lot notional > this x InpNotional
 input int      InpEntryWinMin = 15;   // research: holds with 5-15 min late entry, fades at 30-60
 input group "Size and risk"
 input double   InpNotional  = 500;    // USD per order (two orders per signal = the paper's ~$1,000)
@@ -273,6 +280,7 @@ void StepIndex(int k)
    datetime dayStartServer = now - (mm * 60);                       // local midnight in server time
    double tps[2]; int subs[2]; tps[0] = InpTP_A; tps[1] = InpTP_B; subs[0] = 3; subs[1] = 8;
    int nOrd = 2;
+   if(MinNotional(k) > InpSkipRatio * InpNotional) { Log(StringFormat("%s: signal skipped, min lot worth $%.0f > %.1f x $%.0f (too big for this account)", sym[k], MinNotional(k), InpSkipRatio, InpNotional)); return; }
    if(MinNotional(k) > InpSingleRatio * InpNotional) { nOrd = 1; tps[0] = InpTP_Single; subs[0] = 4; Log(StringFormat("%s: min lot worth $%.0f > %.1f x $%.0f, one order at TP %.1f ATR", sym[k], MinNotional(k), InpSingleRatio, InpNotional, InpTP_Single)); }
    SetFilling(sym[k]);
    for(int q = 0; q < nOrd; q++)

@@ -233,3 +233,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
     no cap: +$116/$123/$125/$267 per yr, drops $367/$274/$137/$144, win 88-91%
     max 2/day (close order): +$97/$96/$126/$247, drops $324/$230/$107/$135
   EA updated to v1.10 (mt5/TA_Down3Q_EA.mq5): single-order mode when min-lot notional > 1.5 x InpNotional. Candidate paper updated the same way. Needs a new MT5 tester run to confirm.
+- Round 12b (r3o.py): MT5 thread found GER40 (~$2,000 per min lot) and JP225 (~$1,250) also fall into single mode; my round 12 test had them as $500 splits. Re-test at real Exness min-lot sizes:
+    US+GER+JP single: +$131/$128/$145/$245, drops $391/$296/$157/$316 (GER40 alone: drop $366 old, $323 2024+)
+    US+JP single, GER40 skipped: +$105/$101/$160/$236, drops $336/$285/$108/$133  <- chosen
+    US single, GER+JP skipped: +$95/$75/$130/$190, drops $344/$243/$79/$83
+  EA v1.11: skip an index when its min lot is worth > 3 x InpNotional (GER40). Candidate paper: JP225 single at $1,250, GER40 skipped.
+  Note: MT5 tester Jul 8 - Dec 3 2026 was net negative (-$172 with v1.10), same weak recent stretch as the Jun-Dec paper replay.
