@@ -7,8 +7,8 @@
    "equity_usd": 2998.47,
    "pnl_usd": -1.53,
    "position": "Cash",
-   "reason": "19 NYSE trading days left in the month after 2026-12-03",
-   "price_date": "2026-12-03"
+   "reason": "18 NYSE trading days left in the month after 2026-12-04",
+   "price_date": "2026-12-04"
   },
   {
    "strategy": "Bitcoin trend",
@@ -17,8 +17,8 @@
    "equity_usd": 2500.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "28-day return -26.8%",
-   "price_date": "2026-12-02"
+   "reason": "28-day return -30.5%",
+   "price_date": "2026-12-03"
   },
   {
    "strategy": "Ether trend",
@@ -27,8 +27,8 @@
    "equity_usd": 1500.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "28-day return -32.1%",
-   "price_date": "2026-12-02"
+   "reason": "28-day return -27.9%",
+   "price_date": "2026-12-03"
   },
   {
    "strategy": "Follow big oil days",
@@ -37,34 +37,34 @@
    "equity_usd": 3000.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "no big day in the last 5 sessions (today z -1.19)",
-   "price_date": "2026-12-03"
+   "reason": "no big day in the last 5 sessions (today z -0.44)",
+   "price_date": "2026-12-04"
   },
   {
    "strategy": "TradingAgents verdicts (long-only)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 5057.31,
-   "pnl_usd": 57.31,
+   "equity_usd": 4978.67,
+   "pnl_usd": -21.33,
    "position": "Long",
-   "reason": "targets: NVDA +1.0; buy-and-hold $5,144",
-   "price_date": "2026-12-03"
+   "reason": "targets: NVDA +1.0, GLD +1.0; buy-and-hold $5,038",
+   "price_date": "2026-12-04"
   },
   {
    "strategy": "TradingAgents verdicts (long/short)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 5033.0,
-   "pnl_usd": 33.0,
+   "equity_usd": 4975.08,
+   "pnl_usd": -24.92,
    "position": "Long",
-   "reason": "targets: SPY -1.0, QQQ -0.5, NVDA +1.0, XLE -1.0, GLD -0.5; buy-and-hold $5,144",
-   "price_date": "2026-12-03"
+   "reason": "targets: SPY -1.0, QQQ -0.5, NVDA +1.0, XLE -1.0, GLD +1.0; buy-and-hold $5,038",
+   "price_date": "2026-12-04"
   }
  ],
  "meta": [
   {
    "label": "Paper book updated",
-   "value": "2026-12-03 21:39 UTC"
+   "value": "2026-12-04 21:39 UTC"
   },
   {
    "label": "Started",
