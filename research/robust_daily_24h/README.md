@@ -299,3 +299,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Gold: +$229 / +$41 / +$43 per yr, drops $332 / $313 / $432. It beats random entries before 2024 but loses to random in 2024+ (+$43 vs +$177 to +$415), and the 2024+ drop breaks the $400 gate.
 - Silver: +$39 / -$5 / +$190 per yr, drop $435. Fail.
 - Confirms round 3 (commodity ETFs at $1k). The 1 oz minimum lot is too big for $1k.
+
+### Round 23 (Dec 4 ~22:20 UTC): relative-value dips (index lagging its peers), FAIL
+- `r3ab.py`: buy an index when its 3-day move is 1.0, 1.5 or 2.0 ATR worse than its peers' average, causal peer values, above the 200-day average, candidate sizes and exits.
+- Results per yr for 1990-2011 / 2012-19 / 2020-23 / 2024+:
+  - 1.0 ATR: +$29 / +$114 / -$51 / +$67, drops up to $883.
+  - 1.5 ATR: +$36 / +$11 / -$16 / +$21.
+  - 2.0 ATR: +$21 / +$13 / -$2 / +$54.
+- All are negative in 2020-23 and only slightly better than random. Far weaker than plain 3-down. Not adopted.
