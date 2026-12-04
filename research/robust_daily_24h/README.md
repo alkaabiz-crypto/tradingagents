@@ -261,3 +261,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Only taking 3-down signals above the 50-day average cuts the 1990-2011 drop ($336 -> $143), but profit falls in every era (2012-19 $101 -> $20/yr, 2024+ $236 -> $118).
 - Asia/Europe entries filtered by the previous US session (down day, up day, or < -1%): every version earns less than the base in all eras. Not adopted.
 - US30 was already weak in round 5, so it was not re-run.
+
+### Round 17 (Dec 4 ~21:30 UTC): 3-down quick split on crypto daily (Binance), FAIL
+- `r3v.py`: Binance daily 00:00 UTC bars (`bin_daily.pkl`), BTC/ETH plus 10 other coins, $1k notional, 0.02% cost BTC/ETH and 0.1% others, eras 2018-19 / 2020-23 / 2024+.
+- BTC: -$1 / +$22 / +$88 per yr, drop $453. ETH: -$378 / +$174 / +$50, drop $778.
+- 7 of 12 coins have a drop over $400. Most coins beat random entries in all eras only 0-2 times out of 10 (best XRP 4/10, TRX 3/10).
+- The rule has no crypto edge beyond buying any up-trend day. Not on paper. BTC_WKND_BAND stays the only robust crypto rule.
