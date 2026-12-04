@@ -275,3 +275,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Add at -1.5: +$132 / +$115 / +$172 / +$292, drops $452 / $487 / $152 / $182.
 - Both break the $400 drop gate, and profit per $ of drop is no better than without the add (worse in 2012-19). Random entries with the add lose up to $1,123 in drops. Not adopted.
 - Next-day limit entry (0.5 ATR below the close) was not run this round; it needs an engine change.
+
+### Round 19 (Dec 4 ~21:50 UTC): limit entry below the close, FAIL
+- `r3x.py`: buy limit 0.3 or 0.5 ATR below the 3-down close, live until price first bounces to the TP (eng2: near-zero first order plus a full-size add).
+- Limit -0.3: +$1 / +$62 / +$69 / +$96 per yr, drop $455 in 1990-2011.
+- Limit -0.5: -$10 / +$34 / +$58 / +$83 per yr, drop $430 in 1990-2011.
+- Both are far worse than buying at the close (+$105 / +$101 / +$160 / +$236). The best bounces start right at the close, so waiting for a lower price misses them. Not adopted.
