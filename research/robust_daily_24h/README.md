@@ -313,3 +313,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Stocks alone: +$68 / +$172 / +$334 / +$148 per yr (1999-2011 / 2012-19 / 2020-23 / 2024+). Random up-trend entries on the same stocks make about the same ($62-120, $145-223, $222-295, $81-231). The profit is the stocks' rise (and survivorship: these are today's winners), not the dip signal.
 - Candidate plus stocks: the 2012-19 drop rises to $490, over the $400 gate.
 - Stock CFDs are also not halal (CFD). Not adopted.
+
+### Round 25 (Dec 4 ~22:40 UTC): trailing exits, no change
+- `r3ad.py`: eng2 trade management on the real min-lot candidate (minute data 2012-26 only; the daily replay can't simulate trailing).
+- Trailing after the TP is touched:
+  - Trail 0.1-0.2 ATR: +$101-106 / +$162-163 / +$245-258 per yr vs base +$101 / +$160 / +$236, about the same drops. A small gain that could be noise, and it can't be checked on 1990-2011.
+  - Trail 0.3-0.4 ATR: 2020-23 gets worse (+$137-148) and the win rate falls to 80-90%.
+- Trailing stop of 1.0-2.0 ATR instead of the fixed 3 ATR stop: win rate falls to 65-82% and profit falls in every era. Fail.
+- Not adopted: the candidate keeps fixed TPs, which are also simpler for the EA.
