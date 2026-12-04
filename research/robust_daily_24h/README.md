@@ -384,3 +384,14 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - 1991-2011 months only: 1.4% / 2.7%; up 81%, median +$132, worst 5% below -$151.
 - Caveat: this uses closed trades only. Open losses can push the live total lower for a while, so the real kill risk is somewhat higher.
 - Plain words: in about 1 year in 6 the candidate ends the year down; hitting -$300 within a year is rare (about 1-3%). The advice is unchanged: paper first.
+
+### Round 32 (Dec 5 ~00:10 UTC): kill chance with open losses included
+- `r3al.py`: the paper-logic simulation with gap fills on daily Yahoo data 1990-2026, with equity marked to market every day (open trades valued at the close).
+- Worst marked drop vs worst closed-trade drop, by era:
+  - 1990-2011: $296 vs $293
+  - 2012-19: $318 vs $323
+  - 2020-23: $180 vs $188
+  - 2024+: $254 vs $267
+- Open losses add little because positions are short and the stop is fixed.
+- Monthly block bootstrap on the marked equity: -$300 kill within 6 months 0.4-0.8%, within 12 months 1.4-2.1%. Up after 12 months 79-81% of the time, median about +$127, worst 5% below -$114 to -$151.
+- Same picture as round 31 (closed trades). Advice unchanged.
