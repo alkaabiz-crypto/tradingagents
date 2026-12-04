@@ -1,0 +1,21 @@
+EA clock (NY, London, Paris, Tokyo) vs tz database, every hour 2024-2030: 0 differences
+PASS US500 (SPXUSD) cash-open spike at 09:30 local in winter/summer/mismatch weeks 2024-26 | winter: top local minutes ['08:30', '09:30', '15:50', '10:00']; summer: top local minutes ['08:30', '15:50', '09:30', '15:59']; mismatch: top local minutes ['15:50', '09:30', '15:59', '10:00']
+PASS US500: CFD cash-close up/down days agree with official ^GSPC on 97.1% of 712 days (level gap median 0.02%)
+   US500 wr10: paper 44 trades $193 (win 86%), EA port 44 $159 (win 86%), same entry day 43, same entry+exit day 37 | paper only ['2026-07-29'] EA only ['2026-07-27']
+   US500 down3q: paper 34 trades $108 (win 100%), EA port 37 $118 (win 100%), same entry day 33, same entry+exit day 16 | paper only ['2026-06-26'] EA only ['2025-01-02', '2025-07-31', '2026-03-13', '2026-06-25']
+   US500 tom: paper 22 trades $111 (win 82%), EA port 21 $89 (win 81%), same entry day 20, same entry+exit day 20 | paper only ['2024-01-31', '2024-03-25'] EA only ['2024-03-26']
+PASS USTEC (NSXUSD) cash-open spike at 09:30 local in winter/summer/mismatch weeks 2024-26 | winter: top local minutes ['09:30', '08:30', '09:31', '10:00']; summer: top local minutes ['09:30', '09:31', '08:30', '10:00']; mismatch: top local minutes ['09:30', '15:50', '10:00', '07:18']
+PASS USTEC: CFD cash-close up/down days agree with official ^NDX on 99.0% of 711 days (level gap median 0.02%)
+   USTEC down3: paper 27 trades $351 (win 93%), EA port 28 $364 (win 93%), same entry day 26, same entry+exit day 19 | paper only ['2024-12-31'] EA only ['2024-12-30', '2026-07-27']
+PASS UK100 (UKXGBP) cash-open spike at 08:00 local in winter/summer/mismatch weeks 2024-26 | winter: top local minutes ['08:00', '01:00', '08:01', '07:00']; summer: top local minutes ['08:00', '01:00', '07:59', '08:01']; mismatch: top local minutes ['08:00', '23:00', '01:00', '08:02']
+PASS UK100: CFD cash-close up/down days agree with official ^FTSE on 94.2% of 725 days (level gap median 0.05%)
+   UK100 down3: paper 30 trades $61 (win 83%), EA port 30 $30 (win 80%), same entry day 30, same entry+exit day 24
+PASS JP225 (JPXJPY) cash-open spike at 09:00 local in winter/summer/mismatch weeks 2024-26 | winter: top local minutes ['09:00', '09:01', '08:45', '09:06']; summer: top local minutes ['09:00', '07:06', '09:01', '07:05']; mismatch: top local minutes ['09:00', '07:07', '07:06', '08:45']
+PASS JP225: CFD cash-close up/down days agree with official ^N225 on 95.2% of 691 days (level gap median 0.07%)
+   JP225 down3: paper 34 trades $395 (win 94%), EA port 36 $423 (win 94%), same entry day 34, same entry+exit day 22 | paper only [] EA only ['2025-07-14', '2026-05-19']
+PASS FR40 (FRXEUR) cash-open spike at 09:00 local in winter/summer/mismatch weeks 2024-26 | winter: top local minutes ['08:00', '09:00', '08:59', '09:01']; summer: top local minutes ['08:00', '09:00', '08:59', '09:01']; mismatch: top local minutes ['08:00', '09:00', '08:59', '12:41']
+PASS FR40: CFD cash-close up/down days agree with official ^FCHI on 94.7% of 729 days (level gap median 0.06%)
+   FR40 down3: paper 24 trades $35 (win 83%), EA port 24 $35 (win 83%), same entry day 24, same entry+exit day 20
+
+TOTAL 2024-01-02 to 2026-11-13: paper 215 trades $1253 ($438/yr), EA port 220 trades $1218 ($425/yr); same entry day 210, same entry and exit day 158
+DATA CHECKS ALL PASSED
