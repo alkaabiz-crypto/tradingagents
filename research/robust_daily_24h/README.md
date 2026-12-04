@@ -239,3 +239,4 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
     US single, GER+JP skipped: +$95/$75/$130/$190, drops $344/$243/$79/$83
   EA v1.11: skip an index when its min lot is worth > 3 x InpNotional (GER40). Candidate paper: JP225 single at $1,250, GER40 skipped.
   Note: MT5 tester Jul 8 - Dec 3 2026 was net negative (-$172 with v1.10), same weak recent stretch as the Jun-Dec paper replay.
+  Threshold later set to 3.5 x $500 = $1,750 (USTEC min lot reached $1,361-1,500 in the tester). Same result: only GER40 skipped; paper and Python unchanged.

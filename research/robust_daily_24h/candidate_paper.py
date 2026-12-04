@@ -9,7 +9,7 @@ import json, os, sys, numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from robust_dip_paper import yahoo, MK
 START=os.environ.get('CAND_START','2026-12-04'); ORDER=['AUS200','JP225','HK50','UK100','DE30 (GER40)','FR40','US500','USTEC']; KILL=-300.0
-MINLOT_USD={'US500':0.14*7300.0,'USTEC':0.05*25000.0,'JP225':1250.0}; SKIP={'DE30 (GER40)'}   # round 12b: Exness min lots; GER40 min lot ~$2,000 -> skipped   # min-lot notional at about today's prices (round 12)
+MINLOT_USD={'US500':0.14*7300.0,'USTEC':0.05*25000.0,'JP225':1250.0}; SKIP={'DE30 (GER40)'}   # round 12b: Exness min lots; GER40 min lot ~$2,000 > 3.5 x $500 -> skipped (same threshold as EA v1.11 InpSkipRatio 3.5)   # min-lot notional at about today's prices (round 12)
 def main():
     data={}
     for n in ORDER:

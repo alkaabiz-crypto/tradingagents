@@ -44,6 +44,8 @@
 //|   tests. Python re-test at real min lots (US500 $1,020, USTEC/JP225|
 //|   $1,250 single TP 0.4; GER40 off; others $500 split): +$105/$101/ |
 //|   $160/$236 per yr, drops $336/$285/$108/$133.                      |
+//|   Skip ratio 3.5 ($1,750): USTEC min lot reached $1,500 in Nov 2026, |
+//|   3.0 would skip USTEC at high prices; GER40 (~$1,960+) still off.   |
 //| Not financial advice.                                            |
 //+------------------------------------------------------------------+
 #property copyright "tradingagents lab"
@@ -68,7 +70,7 @@ input double   InpTP_B      = 0.8;
 input double   InpStopATR   = 3.0;
 input double   InpTP_Single = 0.4;    // one-order mode (min lot too big for a split)
 input double   InpSingleRatio = 1.5;  // single mode when min-lot notional > this x InpNotional
-input double   InpSkipRatio   = 3.0;  // skip the index when min-lot notional > this x InpNotional
+input double   InpSkipRatio   = 3.5;  // skip the index when min-lot notional > this x InpNotional
 input int      InpEntryWinMin = 15;   // research: holds with 5-15 min late entry, fades at 30-60
 input group "Size and risk"
 input double   InpNotional  = 500;    // USD per order (two orders per signal = the paper's ~$1,000)
