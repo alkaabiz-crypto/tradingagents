@@ -336,3 +336,13 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Wednesday: +0.66 / +2.20 / +0.26 / +0.86.
   - All days: +1.57 / +1.05 / +1.97 / +1.94.
 - With no consistent weak day, a weekday skip or a Friday-close exit has nothing to fix, so neither was run. Not adopted.
+
+### Round 28 (Dec 4 ~23:10 UTC): paper bot vs backtest parity, 1 fix applied
+- `r3ag.py`: candidate_paper.py replayed (Yahoo daily, Jun 2025 - Nov 2026) vs the minute engine's signal days (max 2/day). Only 47 of 82 signal days match.
+  - Cause: the paper reads Yahoo official closes, while the backtest and the MT5 EA use the CFD price at decision time. Day up/down signs agree only 90-97% per index (dates line up, no DST shift), so a 3-down pattern differs about 1 time in 4 or 5. This is not a bug. The EA follows CFD prices, so it should track the minute backtest more closely than the paper does.
+- `r3ah.py`: the exact paper logic on full Yahoo history gave +$85 / +$67 / +$25 / +$159 per yr, below the backtests. The main gap is that the paper filled every TP/stop at the exact level, even when the next day opened beyond it.
+  - With gap fills at the open: +$116 / +$94 / +$64 / +$231 per yr.
+  - `r3ai.py`: the daily replay engine over 2012-26 gives +$122 / +$96 / +$251, close to the minute engine's +$101 / +$160 / +$236.
+- FIX: `candidate_paper.py` (backup `.bak_r28`) now keeps the Yahoo open and fills a TP/stop at the open when the open gaps through it, like the engines and a real MT5 TP/SL order. It ignores Yahoo opens that just equal the prior close (bad data on ^GSPC/^NDX/^FTSE/^AXJO). Jun 2025 - Dec 2026 replay: $135 -> $235. The live ledger (start Dec 4) is unchanged at $0.
+- Small engine difference noted: the backtest lets one half re-enter while the other half is still open; the paper blocks the index until both halves close. Effect is small (+$73-178 vs +$85-159/yr in the same simple sim).
+- The remaining 2020-23 gap (+$64 paper-style vs +$96 to +$160 backtest) comes from Yahoo daily bars missing opens on 4 indices plus the close-time price difference. Expect the paper to read a bit worse than the backtest.
