@@ -475,3 +475,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - USTEC: +$6-11 | +$12-32 | +$20-36; random days +$1 to -9 | +$19-26 | +$16-37. Not better than random.
 - Other 6 indices: mostly -$13 to +$9/yr. Daily 1990-2011: +$8-17/yr per $1k.
 - Too rare and no better than random. Nothing to paper.
+
+## Run 3 round 44: gap-down open recovery intraday (r3ax.py) - FAIL
+- Open gaps > 0.5 ATR below the prior decision price (above 200-day): buy 5 min after the session open, TP 0.2/0.3 ATR, stop 1 ATR, exit at decision time. Open spread US500 0.6, USTEC 2.5 pt. Per $1k notional, 2012-19 | 2020-23 | 2024+.
+- US500: -$9 | -$7 | -$2 /yr (TP 0.2), -$4 | -$10 | -$9 (TP 0.3); win 66-80%. USTEC: -$6 | +$4 | -$15 and -$6 | +$9 | -$3. Random days similar or better.
+- Other 6 indices: mostly negative (JP225 down to -$71/yr, AUS200 -$16 to -$36). Matches the earlier gap-fill fail. Nothing to paper.
