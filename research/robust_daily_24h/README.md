@@ -521,3 +521,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Cost 0.02% per trade (near Exness BTC/ETH spread): NR4 12 | 10; Williams 9 | 7; trend 12 | 8; random 5 | 6.
 - BTC itself at 0.02%: NR4 +405 | +279, Williams +707 | +219, trend +534 | +331; at 0.1% Williams 2024+ is -22.
 - Plan A is not BTC-only luck: NR4 and the 50-day trend hold on almost every coin. Williams is the weak leg: it only works with very low costs and has faded since 2024. Keep Plan A paper as is; watch the Williams leg.
+
+## Run 3 round 50: NR4 breakout basket on 9 other coins (r3bd.py) - FAIL
+- Plan A NR4 rule frozen on ETH, XRP, LTC, BNB, SOL, ADA, DOGE, DOT, LINK at $200 notional each (~$1.8k), 0.1% cost per trade.
+- 2018-23: +$525/yr, drop $378, 1 losing year. 2024+: +$79/yr, drop $391, 2 of 3 years losing (2024 -13, 2025 +275, 2026 -32).
+- Random direction on the same days: -$37 to -$462/yr, so the entry direction is real, but the edge has mostly faded since 2023 and the drop is near the $400 limit. Both coin halves fade the same way.
+- Not added to paper. BTC NR4 in Plan A stays as is; watch it for the same fade.
