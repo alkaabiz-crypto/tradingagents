@@ -463,3 +463,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Mix A + T2: +180, drop 281 | +386, drop 326
 - Monthly correlation with Mix A is about 0 (T1 -0.01, T2 0.02). In Feb-Apr 2020 Mix A lost $210 while T1 made $54 and T2 $20.
 - Adding either lowers the 2018-23 drop but raises the 2024+ drop ($225 to $326-377). Not better in every era, and Binance history starts in 2017 (no unseen years). Mix A unchanged; T1/T2 stay on their own paper ledgers.
+
+## Run 3 round 42: Mix A by calendar (r3av.py)
+- Daily paper logic, trade P&L by exit month, 1990-2011 vs 2012-26: no month is negative in both spans (Aug -$96 then +$97; Feb +$612 then -$112; Oct +$248 then -$97).
+- Quad-witching weeks: +$2.8 and +$3.8 per trade (normal is +$4.4 and +$3.6). US holiday weeks: +$7.9 and +$3.5 per trade. Nothing to skip.
+- FOMC/CPI/NFP already tested on Nov 30 (no help). Mix A unchanged.
