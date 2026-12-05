@@ -540,3 +540,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - All 8, TP 0.3: +15 | +59 | +25 per yr (2012-19 | 2020-23 | 2024+), random days +8 | -14 | +108.
   - All 8, TP 0.5: +33 | +85 | -20, random +38 | -7 | +142.
 - Rare (about 3 trades per index per year) and no better than random in 2012-19 or 2024+. Nothing to paper.
+
+## Run 3 round 53: halal Mix A on Shariah ETFs with cash (r3bg.py; env SL, FEE) - FAIL vs holding
+- Mix A US rules frozen (wr10, 3-down quick, 3-down, TOM), long only, $1k cash in 4 sleeves of $250, 0.05% spread. SPUS (2020+) and HLAL (2019+) are halal; SPY/QQQ older years are non-halal proxies only. Data: Yahoo daily official closes.
+- With a $1 fee per order (IBKR fixed minimum): loses $33-70/yr everywhere; the fee is 0.8% of each $250 trade.
+- With $0 fees: SPUS +$14 | +$36 per yr (2020-23 | 2024+), drop $54 | $42; HLAL +$24 | +$34, drop $37 | $35. Random days: about -$9 to +$21. Holding SPUS: +$186 | +$219 per yr (drop $479 | $304); holding HLAL +$204 | +$171.
+- The signals beat random a little, but holding the Shariah ETF earns 5-10x more. Confirms the Dec 3 halal finding: for halal money, the monthly SPUS/HLAL plan is better than halal dip trading. Nothing to paper.
