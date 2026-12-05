@@ -487,3 +487,12 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - 2x when ATR% is in its calm bottom third: +201 | +202 | +473, drop 338 | 197 | 135
   - 2x always: +291 | +364 | +875, drop 547 | 254 | 151 (fails $400 in 2012-19)
 - Calm-regime trades earn less ($1.87 per trade vs $3.57), so doubling them raises drop more than profit after 2020. Profit/drop worse in 2 of 3 eras. Keep 1x min lot.
+
+## Run 3 round 46: Mix A volatile-regime sizing (r3az.py) - FAIL
+- Minute legs 2012-19 | 2020-23 | 2024+:
+  - 1x: +146 | +182 | +437, drop 274 | 127 | 76
+  - 2x when ATR% in top third: +207 | +251 | +704, drop 428 | 207 | 95 (over $400 in 2012-19)
+  - Skip calm (bottom third): +90 | +162 | +401, drop 227 | 99 | 76 (profit/drop worse in 2012-19)
+  - Both: +152 | +231 | +668, drop 392 | 194 | 78
+  - 2x on random 28% of trades: +188-192 | +216-243 | +503-586, drop 244-341 | 155-188 | 81-135
+- Volatile-regime 2x adds about as much as random 2x and breaks the $400 limit. Daily 1990-2011 check not needed. Keep 1x.
