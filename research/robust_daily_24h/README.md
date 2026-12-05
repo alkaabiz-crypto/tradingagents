@@ -527,3 +527,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - 2018-23: +$525/yr, drop $378, 1 losing year. 2024+: +$79/yr, drop $391, 2 of 3 years losing (2024 -13, 2025 +275, 2026 -32).
 - Random direction on the same days: -$37 to -$462/yr, so the entry direction is real, but the edge has mostly faded since 2023 and the drop is near the $400 limit. Both coin halves fade the same way.
 - Not added to paper. BTC NR4 in Plan A stays as is; watch it for the same fade.
+
+## Run 3 round 51: Plan A Williams leg on BTC at real Exness cost (r3be.py)
+- Exact planA_paper.py formula at 0.01 lot ($6.40/coin spread + 2 bp; both sides hit = 2 costs), Binance daily.
+- Williams by year: 2018 +85, 2019 +56, 2020 +110, 2021 -18, 2022 +31, 2023 +94, 2024 +425, 2025 -154, 2026 +95. Rolling 12-month positive 82-86% of days; last 12 months -$71.
+- Crypto legs (Williams + NR4 + ETH trend), 2018-23 | 2024+: with Williams +142/yr drop 400 | +404 drop 431; without +82 drop 272 | +279 drop 220.
+- At Exness's low BTC cost (unlike R49's 0.1%) Williams still earns, but it doubles the drop. Mixed result (profit/drop better with it in 2018-23, worse in 2024+), so no change to the Plan A paper bot. Watch: if Williams' rolling 12 months stays negative into 2027, consider dropping it.
