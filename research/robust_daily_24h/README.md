@@ -423,3 +423,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 ## Run 3 round 36: 3-down USTEC weakness and unseen indices (r3ap.py)
 - 3-down USTEC (TP 0.8 ATR, stop 3) lost in 2012, 2015 and 2016 on minute CFD data; 2017-26 every year positive. No TP/stop variant (0.3-1.2 ATR, stop 1.5/3) fixes 2012-19 (all -$16 to +$25/yr per $1k). Keep as is; it is the weak leg of Mix A.
 - Frozen 3-down rule on unseen GER40 / AUS200 / HK50 (per $1k notional, 2012-19 | 2020-23 | 2024+): GER +38 | (data hole) | +37; AUS +24 | +22 | -2; HK +5 | +38 | +55. Random days: GER ~+2, AUS ~+28 | -39 | +8, HK ~+33 | -18 | +18. Mildly positive, beats random in some eras only. No new bot; pick unchanged (Mix A).
+
+## Run 3 round 37: Mix A weak-leg check (r3aq.py)
+- Half weight on 3-down USTEC is impossible (already min lot). Minute CFD data, 2012-19 | 2020-23 | 2024+:
+  - Mix A as is: +146 | +182 | +437 per yr, drop 274 | 127 | 76
+  - Without USTEC leg: +146 | +93 | +298, drop 118 | 140 | 76
+  - USTEC swapped for 3-down GER40: +184 | +74 | +335, drop 118 | 140 | 158
+- Dropping/swapping only helps the 2012-19 drop and costs $90-140/yr after 2020. Not better in every era, so the 1990-2011 daily check was skipped. Mix A unchanged.
