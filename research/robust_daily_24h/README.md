@@ -554,3 +554,6 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - SPUS 2020-26: current +25% | -4%; 80/20 trend +36% | -6%; no trend +38% | -4%; 100% no trend +72% | -9%; 100% trend +47% | -8%.
 - Variant (b) (dip trades with part of the cash) was not run: round 53 showed halal dip trades lose to fees at $1/order.
 - 80/20 with the trend switch earns more than the current 60/40 in every span for about 1.5x the drop. It is a risk choice, not a free improvement, so the plan stays as is (Hazza asked for low risk). Drops look small because monthly deposits dilute them.
+
+## Run 3 round 56: US30 / Russell 2000 - already covered
+- Mix A-style dips on ^DJI and ^RUT 1990-2026 were tested frozen in round 5 (line "US30, Russell 2000, STOXX50 daily 1990-2026 frozen: weak"). Not re-run. Research ideas on index dips are now largely exhausted; next rounds move to forward-tracking of the paper bots.
