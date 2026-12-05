@@ -575,3 +575,12 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Gold/silver dips at Exness min lot (round 22) and the oil brain (round 15, plus Nov 28 batch 48) were already tested and failed. No untested tradingagents idea is left on the list that is not a repeat.
 - Summary of Dec 5 rounds 36-58: Mix A held every stress test (minute data, 5x costs, missed entries, decision minute, kill switch); every new entry/sizing idea failed or matched random. Real-money pick after paper stays Mix A.
 - The research loop is paused here; daily paper triggers keep running.
+
+## Run 3 round 60: bots for when US500/USTEC are below their 200-day (r3bj, r3bj2, r3bk, r3bl) - FAIL
+Coordinator's direction (Hazza's standing ask): find tradingagents bots that work while Mix A is idle in US downtrends.
+- (1) US dips below the 200-day with tighter TP (0.2/0.3 ATR) and short holds (1/2/5 days), stop 1.5/3 ATR, 4 signals (3-down, 2-down, IBS<0.1, %R10), US500/USTEC minute CFD 2012-26: 48 variants, almost all within +-$20/yr per $1k. The two best (US500 3-down TP 0.3 hold 2 days: +9 | +20 | +11; USTEC 3-down TP 0.3 stop 1.5 hold 1 day: +2 | +13 | +23) were re-tested frozen on unseen daily 1990-2011: US500 -$12.7/yr (same as random); USTEC +$3.3/yr with a $349 drop (2000-02 +$325 but tiny elsewhere). Fail.
+- (2a) UK100/FR40/JP225/GER40/AUS200/HK50 3-down legs only on days when the index is above its own 200-day and US500 is below: rare (54-184 qualifying days in 14 years), all six together -$4 | -$8 | -$22 per yr, worse than random. Fail.
+- (2b) Gold (GLD, per $1k) 3-down above its own 200-day while US500 is below its 200-day, TP 0.3 ATR: 2005-11 +$197 total (33 trades, 97% wins, beats random), 2012-23 +$41 (8 trades), 2024+ -$32 (3 trades). Too few trades and 2024+ negative. Fail (could be watched, not papered).
+- (3) Mix A plus new legs: nothing passed, so not needed.
+- Fallback (Mix A legs on other Exness index CFDs): Exness's index list is US500, USTEC, US30, UK100, GER40, FR40, JP225, AUS200, HK50, STOXX50. All were already tested (rounds 5, 36). Nothing left to run there.
+- Conclusion: in US downtrends the best choice for this account is to sit in cash. Mix A's 200-day filter is doing its job.
