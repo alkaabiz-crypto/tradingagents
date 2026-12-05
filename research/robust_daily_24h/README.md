@@ -557,3 +557,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 
 ## Run 3 round 56: US30 / Russell 2000 - already covered
 - Mix A-style dips on ^DJI and ^RUT 1990-2026 were tested frozen in round 5 (line "US30, Russell 2000, STOXX50 daily 1990-2026 frozen: weak"). Not re-run. Research ideas on index dips are now largely exhausted; next rounds move to forward-tracking of the paper bots.
+
+## Run 3 round 57: forward tracking of tradingagents paper ledgers (Dec 5 04:30 UTC)
+- All ledgers updated within the last hour (hourly runner) and cover the Dec 4 sessions; no stale bot, no errors, no kill hit.
+- Plan A 20k: +$178 (654 AED) in 7 days, worst drop -$101. Far above its backtest pace (~$20 per week at 2x lots); the gain is mostly the BTC/ETH shorts in this week's crypto drop, so treat it as luck, not a sign.
+- Index dip bots (robust_dip_paper incl. Mix A and candidate, dca_paper): 0 trades since Dec 2-4. That is correct, not a bug: US500 (SPY 728 vs 200-day 735), USTEC (QQQ 654 vs 685) and JP225 are below their 200-day averages, so the US/JP dip rules are switched off; UK100 and FR40 are above but had no 3-down run (FR40 has 1 down day).
+- Expect Mix A to stay quiet while US indices are below their 200-day; the TOM leg also needs US500 above its 200-day.
