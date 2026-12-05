@@ -453,3 +453,13 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - "Pause 20 days after a $200 drop from peak": almost never triggers and changes nothing (+143 vs +146/yr 2012-19 minute; +140 vs +136/yr 2020-23 daily).
 - Daily paper logic 1990-2011: +$236/yr, worst drop $261.
 - Keep the EA's -$400 kill as a safety net only. No pause rule.
+
+## Run 3 round 41: Mix A plus a crypto day bot (r3au.py)
+- tradingagents' own T1 BTC Williams (0.01 BTC) and T2 ETH Williams (0.1 ETH), frozen daily3_paper.py rules, Binance daily. 2018-23 | 2024+ (per yr / worst drop):
+  - Mix A (daily paper logic): +119, drop 312 | +372, drop 225
+  - T1 alone: +64, drop 260 | +135, drop 283
+  - T2 alone: +61, drop 192 | +14, drop 192
+  - Mix A + T1: +183, drop 246 | +507, drop 377
+  - Mix A + T2: +180, drop 281 | +386, drop 326
+- Monthly correlation with Mix A is about 0 (T1 -0.01, T2 0.02). In Feb-Apr 2020 Mix A lost $210 while T1 made $54 and T2 $20.
+- Adding either lowers the 2018-23 drop but raises the 2024+ drop ($225 to $326-377). Not better in every era, and Binance history starts in 2017 (no unseen years). Mix A unchanged; T1/T2 stay on their own paper ledgers.
