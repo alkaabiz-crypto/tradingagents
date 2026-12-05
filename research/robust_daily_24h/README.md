@@ -438,3 +438,12 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - x3: +98 | +176 | +420, drop 330 | 127 | 82
   - x5: +72 | +156 | +386, drop 393 | 127 | 83
 - Still profitable in every era at 5x costs; drop stays under $400. Late entry was not simulated bar by bar; a 1-2 minute delay is roughly covered by the extra cost. Mix A unchanged.
+
+## Run 3 round 39: Mix A missed entries (r3as.py)
+- Minute CFD data, 2012-19 | 2020-23 | 2024+ (per yr / worst drop):
+  - Base: +146 | +182 | +437, drop 274 | 127 | 76
+  - Skip 10% of entries at random: +126-135 | +154-167 | +379-389, drop up to 297
+  - Skip 25%: +101-117 | +126-134 | +304-386, drop up to 305
+  - Skip 50%: +91 | +92-115 | +216-256, drop up to 313
+  - Enter one session late instead: +21 | +150 | +242, drop 663 | 161 | 152 (FAILS the $400 limit)
+- Lesson: a missed entry should be skipped, never caught up the next day. TA_MixA_EA already does this (it only enters within InpEntryWinMin=15 minutes after the cash close). No change needed.
