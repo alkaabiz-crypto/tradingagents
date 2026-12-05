@@ -405,3 +405,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Without gap fills the order is the same (Mix A +$129 to +$335 vs candidate +$25 to +$159).
 - Mix A makes about twice the profit with a smaller worst drop in 3 of 4 eras. It was picked on 1990-2011 but holds on unseen 2012-26. The candidate's stronger minute-data numbers do not carry over to daily official-price bars as well.
 - Pick: Mix A (7 bots at min lots: %R10 US500, 3-down quick US500, 3-down USTEC/UK100/JP225/FR40, Turn of Month US500) is the tradingagents real-money pick after paper. The candidate stays on shadow paper for comparison.
+
+### Round 34 (Dec 5 ~01:35 UTC): Mix A deep checks, no change
+- `r3an.py`, daily paper logic with gap fills. All 7 bots: +$234 / +$232 / +$136 / +$375 per yr, drops $244 / $200 / $276 / $222.
+- Each bot alone is positive in nearly every era. The 3-down USTEC bot is the biggest contributor ($36-134/yr). JP225 (-$6 in 2020-23) and FR40 (-$12 in 2020-23) are the weakest.
+- Leave-one-out: dropping any single bot never improves profit per $ of drop in all four eras. Keep all 7.
+- Bootstrap (closed trades, monthly blocks, 10,000 paths): -$400 Mix A kill within 6 months 0.1%, within 12 months 0.3%. Up after 12 months 91% of the time, median +$247, worst 5% below -$65.
