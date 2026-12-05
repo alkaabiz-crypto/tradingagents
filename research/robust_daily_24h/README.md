@@ -496,3 +496,13 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Both: +152 | +231 | +668, drop 392 | 194 | 78
   - 2x on random 28% of trades: +188-192 | +216-243 | +503-586, drop 244-341 | 155-188 | 81-135
 - Volatile-regime 2x adds about as much as random 2x and breaks the $400 limit. Daily 1990-2011 check not needed. Keep 1x.
+
+## Run 3 round 47: Mix A decision-minute sensitivity, US legs (r3ba_build.py, r3ba.py)
+- Minute data rebuilt with decision 15:45 / 15:50 / 15:55 / 15:58 NY (separate files, main data untouched). US legs total (wr10 US500 + 3-down quick US500 + 3-down USTEC), 2012-19 | 2020-23 | 2024+:
+  - 15:45: +28 | -5 | +267 per yr, drop 308 | 279 | 63
+  - 15:50: +31 | +52 | +247, drop 309 | 237 | 63
+  - 15:55: +35 | +98 | +270, drop 274 | 127 | 56
+  - 15:58: +50 | +83 | +276, drop 400 | 187 | 57
+- wr10 US500 is stable at every minute (+23-42 | +17-25 | +86-92). 2024+ is stable for all legs.
+- The 3-down legs in 2020-23 swing with the minute (USTEC -12 to +89/yr), and 3-down USTEC is about $0 in 2012-19 at every minute. The 2020-23 figure at 15:55 (+$98) is on the lucky side; plan on roughly +$50/yr there.
+- No change to the pick (the edge stays positive overall at every minute, and 2024+ is steady), but expect less than the 15:55 backtest in choppy years. The EA must keep deciding at 15:55-15:56.
