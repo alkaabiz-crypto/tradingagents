@@ -506,3 +506,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - wr10 US500 is stable at every minute (+23-42 | +17-25 | +86-92). 2024+ is stable for all legs.
 - The 3-down legs in 2020-23 swing with the minute (USTEC -12 to +89/yr), and 3-down USTEC is about $0 in 2012-19 at every minute. The 2020-23 figure at 15:55 (+$98) is on the lucky side; plan on roughly +$50/yr there.
 - No change to the pick (the edge stays positive overall at every minute, and 2024+ is steady), but expect less than the 15:55 backtest in choppy years. The EA must keep deciding at 15:55-15:56.
+
+## Run 3 round 48: decision-minute check, UK100/JP225/FR40 3-down legs (r3bb_build.py, r3bb.py)
+- Rebuilt at the normal minute, each file gives exactly the main-file result (data build is reproducible).
+- 2012-19 | 2020-23 | 2024+ per yr at Mix A min lots, across 4 decision minutes:
+  - UK100 (16:15-16:28): +4 to +12 | +6 to +14 | +6 to +23
+  - JP225 (14:45-14:58): +28 to +36 | -12 to +16 | +72 to +104
+  - FR40 (17:15-17:28): +20 to +26 | +3 to +7 | +14 to +16
+- All positive in 2012-19 and 2024+ at every minute; JP225 2020-23 swings around $0. Stable enough. Mix A unchanged.
