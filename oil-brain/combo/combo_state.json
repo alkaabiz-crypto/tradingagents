@@ -1,15 +1,20 @@
 {
  "BTC_BREAKOUT": {
   "cash": 2000,
-  "open": null,
-  "pending": {
+  "open": {
    "side": -1,
-   "risk_per_unit": 6627.890625,
-   "signal_day": "2026-12-03"
+   "entry": 52760.890625,
+   "qty": 0.003017551304265827,
+   "stop": 59388.78125,
+   "risk": 6627.890625,
+   "target": 26249.328125,
+   "opened": "2026-12-04",
+   "days": 1
   },
+  "pending": null,
   "trades": [],
-  "last_day": "2026-12-03",
-  "equity": 2000
+  "last_day": "2026-12-04",
+  "equity": 2022.34
  },
  "GLD_PULLBACK": {
   "cash": 2000,
@@ -32,7 +37,7 @@
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-03",
+  "last_day": "2026-12-04",
   "equity": 2000
  }
 }
