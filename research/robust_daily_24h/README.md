@@ -514,3 +514,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - JP225 (14:45-14:58): +28 to +36 | -12 to +16 | +72 to +104
   - FR40 (17:15-17:28): +20 to +26 | +3 to +7 | +14 to +16
 - All positive in 2012-19 and 2024+ at every minute; JP225 2020-23 swings around $0. Stable enough. Mix A unchanged.
+
+## Run 3 round 49: Plan A crypto legs on 12 coins (r3bc.py; cost via env C)
+- Frozen Plan A legs on Binance daily, per $1k notional per yr, coins positive out of 12 (2018-23 | 2024+):
+  - Cost 0.1% per trade: NR4 breakout 12 | 10; Williams 8 | 2; above 50-day trend 12 | 8; random direction on NR4 days 3 | 3.
+  - Cost 0.02% per trade (near Exness BTC/ETH spread): NR4 12 | 10; Williams 9 | 7; trend 12 | 8; random 5 | 6.
+- BTC itself at 0.02%: NR4 +405 | +279, Williams +707 | +219, trend +534 | +331; at 0.1% Williams 2024+ is -22.
+- Plan A is not BTC-only luck: NR4 and the 50-day trend hold on almost every coin. Williams is the weak leg: it only works with very low costs and has faded since 2024. Keep Plan A paper as is; watch the Williams leg.
