@@ -447,3 +447,9 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Skip 50%: +91 | +92-115 | +216-256, drop up to 313
   - Enter one session late instead: +21 | +150 | +242, drop 663 | 161 | 152 (FAILS the $400 limit)
 - Lesson: a missed entry should be skipped, never caught up the next day. TA_MixA_EA already does this (it only enters within InpEntryWinMin=15 minutes after the cash close). No change needed.
+
+## Run 3 round 40: Mix A kill switch and pause rule (r3at.py)
+- Closed-trade P&L from every monthly start (minute data 2012-26: 166 starts; daily paper logic 1990-2026: 425 starts): a -$300, -$400 or -$500 kill (P&L since start) never fired. The worst drops ($255-276) all came after profits had built up, so P&L since start never went below -$300.
+- "Pause 20 days after a $200 drop from peak": almost never triggers and changes nothing (+143 vs +146/yr 2012-19 minute; +140 vs +136/yr 2020-23 daily).
+- Daily paper logic 1990-2011: +$236/yr, worst drop $261.
+- Keep the EA's -$400 kill as a safety net only. No pause rule.
