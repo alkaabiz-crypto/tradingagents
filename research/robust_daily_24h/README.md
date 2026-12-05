@@ -468,3 +468,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Daily paper logic, trade P&L by exit month, 1990-2011 vs 2012-26: no month is negative in both spans (Aug -$96 then +$97; Feb +$612 then -$112; Oct +$248 then -$97).
 - Quad-witching weeks: +$2.8 and +$3.8 per trade (normal is +$4.4 and +$3.6). US holiday weeks: +$7.9 and +$3.5 per trade. Nothing to skip.
 - FOMC/CPI/NFP already tested on Nov 30 (no help). Mix A unchanged.
+
+## Run 3 round 43: IBS < 0.1 plus new 5-day low (r3aw.py) - FAIL
+- Buy at decision time when the close is in the bottom 10% of the day range and below the prior 5-day low (above 200-day). TP 0.3/0.5 ATR, stop 3 ATR, max 5 days. Per $1k notional.
+- US500: +$4-6/yr 2012-19, -$9 to $0 2020-23, +$24-37 2024+; random days give the same (+$4-6 | -9 to +8 | -24 to +23).
+- USTEC: +$6-11 | +$12-32 | +$20-36; random days +$1 to -9 | +$19-26 | +$16-37. Not better than random.
+- Other 6 indices: mostly -$13 to +$9/yr. Daily 1990-2011: +$8-17/yr per $1k.
+- Too rare and no better than random. Nothing to paper.
