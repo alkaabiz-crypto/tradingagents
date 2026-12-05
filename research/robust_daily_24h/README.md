@@ -584,3 +584,11 @@ Coordinator's direction (Hazza's standing ask): find tradingagents bots that wor
 - (3) Mix A plus new legs: nothing passed, so not needed.
 - Fallback (Mix A legs on other Exness index CFDs): Exness's index list is US500, USTEC, US30, UK100, GER40, FR40, JP225, AUS200, HK50, STOXX50. All were already tested (rounds 5, 36). Nothing left to run there.
 - Conclusion: in US downtrends the best choice for this account is to sit in cash. Mix A's 200-day filter is doing its job.
+
+## Run 3 round 61: new test window (Hazza, Dec 5): nothing before 2000 (r3bm.py, r3bn.py)
+- Rule from now on: judge bots on 2012-2023 and 2024+. 2000-2011 is only a crash check (worst drop, incl. 2008, must stay under $400), not a profit test. No data before 2000.
+- Mix A (daily paper logic, real min lots), 2000-11 | 2012-23 | 2024+: +$195 | +$200 | +$371 per yr, worst drop $236 | $312 | $225, losing years 2 | 1 | 0, win 85-87%. Worst drop since 2000 = $312 (Jul 2020). Minute CFD data: 2012-23 +$158 (drop $255), 2024+ +$433 (drop $155).
+  - Legs (2000-11 | 2012-23 | 2024+ per yr): wr10 +24 | +36 | +38; 3-down quick +19 | +10 | +37; 3-down (4 indices) +102 | +105 | +260; TOM +51 | +50 | +37.
+- Re-check of things that failed only because of 1990s data:
+  - Union rule (3-down OR RSI4 OR %R10, TP 0.3, 8 indices): still FAILS. 2012-23 drop $656 (daily), 2000-11 drop $432.
+  - Other old-data fails (weekly dips, pre-holiday, max-hold exits, US/bear dips in round 60) also failed against random or on profit in 2012+, so the new window does not rescue them.
