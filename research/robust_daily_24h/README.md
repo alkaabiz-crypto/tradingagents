@@ -570,3 +570,8 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Random below-200 days: +29 to +42 | -45 to +71 | +14 to +72, drops up to $553.
 - Daily 1990-2011 3-down below the 200-day: US500 +$10/yr per $1k (drop $165), Nasdaq-100 +$7/yr (drop $418).
 - No better than random days and the old-years Nasdaq drop breaks $400. The 200-day filter stays; Mix A simply sits out while US indices are below it.
+
+## Run 3 round 59: gold and oil ideas already covered - research loop paused
+- Gold/silver dips at Exness min lot (round 22) and the oil brain (round 15, plus Nov 28 batch 48) were already tested and failed. No untested tradingagents idea is left on the list that is not a repeat.
+- Summary of Dec 5 rounds 36-58: Mix A held every stress test (minute data, 5x costs, missed entries, decision minute, kill switch); every new entry/sizing idea failed or matched random. Real-money pick after paper stays Mix A.
+- The research loop is paused here; daily paper triggers keep running.
