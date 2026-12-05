@@ -592,3 +592,12 @@ Coordinator's direction (Hazza's standing ask): find tradingagents bots that wor
 - Re-check of things that failed only because of 1990s data:
   - Union rule (3-down OR RSI4 OR %R10, TP 0.3, 8 indices): still FAILS. 2012-23 drop $656 (daily), 2000-11 drop $432.
   - Other old-data fails (weekly dips, pre-holiday, max-hold exits, US/bear dips in round 60) also failed against random or on profit in 2012+, so the new window does not rescue them.
+
+## Run 3 round 62: re-pick the $1k mix on 2012-2023 only (r3bo.py) - Mix A stays
+- Pool: 31 passed shadow rules (%R10, 3-down, 3-down quick on 9 indices; TOM, WVF, CVR3), same daily paper logic and min-lot notionals as Mix A (US30/AUS200/HK50/STOXX50 at an assumed $1k). Picked only on 2012-23 profit per drop; 2000-11 used as crash check (drop < $400).
+- Results 2000-11 | 2012-23 | 2024+ (per yr, worst drop):
+  - Mix A: +195 dd 236 | +200 dd 312 | +371 dd 222
+  - Re-pick A (greedy on profit, drop cap 400): +170 dd 398 | +232 dd 396 | +270 dd 254
+  - Re-pick B (greedy on profit per drop, 8 legs, mostly Europe): +91 dd 217 | +173 dd 121 | +155 dd 173
+- Picking on 2012-23 gives either more 2012-23 profit with a drop at the limit, or a smoother set, but both earn much less than Mix A in 2024+ (unseen for the re-pick). Mix A stays the pick.
+- Side note: STOXX50 %R10 and 3-down did well in 2012-23 (+$43 and +$38/yr, drops $56-64) but are flat in 2000-11; Exness STOXX50 min lot unverified. Not added.
