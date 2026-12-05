@@ -563,3 +563,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Plan A 20k: +$178 (654 AED) in 7 days, worst drop -$101. Far above its backtest pace (~$20 per week at 2x lots); the gain is mostly the BTC/ETH shorts in this week's crypto drop, so treat it as luck, not a sign.
 - Index dip bots (robust_dip_paper incl. Mix A and candidate, dca_paper): 0 trades since Dec 2-4. That is correct, not a bug: US500 (SPY 728 vs 200-day 735), USTEC (QQQ 654 vs 685) and JP225 are below their 200-day averages, so the US/JP dip rules are switched off; UK100 and FR40 are above but had no 3-down run (FR40 has 1 down day).
 - Expect Mix A to stay quiet while US indices are below their 200-day; the TOM leg also needs US500 above its 200-day.
+
+## Run 3 round 58: Mix A US rules below the 200-day (r3bi.py) - FAIL
+- Same frozen rules, only when the index is under its 200-day. Minute CFD, Mix A min lots, 2012-19 | 2020-23 | 2024+:
+  - US legs total: +27 | +90 | +74 per yr, drop 164 | 174 | 60 (wr10 alone -6 and -20 after 2020).
+  - Random below-200 days: +29 to +42 | -45 to +71 | +14 to +72, drops up to $553.
+- Daily 1990-2011 3-down below the 200-day: US500 +$10/yr per $1k (drop $165), Nasdaq-100 +$7/yr (drop $418).
+- No better than random days and the old-years Nasdaq drop breaks $400. The 200-day filter stays; Mix A simply sits out while US indices are below it.
