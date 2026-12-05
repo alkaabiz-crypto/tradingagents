@@ -480,3 +480,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Open gaps > 0.5 ATR below the prior decision price (above 200-day): buy 5 min after the session open, TP 0.2/0.3 ATR, stop 1 ATR, exit at decision time. Open spread US500 0.6, USTEC 2.5 pt. Per $1k notional, 2012-19 | 2020-23 | 2024+.
 - US500: -$9 | -$7 | -$2 /yr (TP 0.2), -$4 | -$10 | -$9 (TP 0.3); win 66-80%. USTEC: -$6 | +$4 | -$15 and -$6 | +$9 | -$3. Random days similar or better.
 - Other 6 indices: mostly negative (JP225 down to -$71/yr, AUS200 -$16 to -$36). Matches the earlier gap-fill fail. Nothing to paper.
+
+## Run 3 round 45: Mix A calm-regime 2x sizing (r3ay.py) - not adopted
+- Minute legs 2012-19 | 2020-23 | 2024+ (TOM leg 1x):
+  - 1x: +146 | +182 | +437 per yr, drop 274 | 127 | 76
+  - 2x when ATR% is in its calm bottom third: +201 | +202 | +473, drop 338 | 197 | 135
+  - 2x always: +291 | +364 | +875, drop 547 | 254 | 151 (fails $400 in 2012-19)
+- Calm-regime trades earn less ($1.87 per trade vs $3.57), so doubling them raises drop more than profit after 2020. Profit/drop worse in 2 of 3 eras. Keep 1x min lot.
