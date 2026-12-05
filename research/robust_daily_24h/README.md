@@ -533,3 +533,10 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Williams by year: 2018 +85, 2019 +56, 2020 +110, 2021 -18, 2022 +31, 2023 +94, 2024 +425, 2025 -154, 2026 +95. Rolling 12-month positive 82-86% of days; last 12 months -$71.
 - Crypto legs (Williams + NR4 + ETH trend), 2018-23 | 2024+: with Williams +142/yr drop 400 | +404 drop 431; without +82 drop 272 | +279 drop 220.
 - At Exness's low BTC cost (unlike R49's 0.1%) Williams still earns, but it doubles the drop. Mixed result (profit/drop better with it in 2018-23, worse in 2024+), so no change to the Plan A paper bot. Watch: if Williams' rolling 12 months stays negative into 2027, consider dropping it.
+
+## Run 3 round 52: candle brain repeat skipped; 20-day-low dip (r3bf.py) - FAIL
+- The reversal-candle filter on 3-down days was already tested in round 14b (all 21 candle-brain patterns, no help in every era), so it was not rerun.
+- Close at or below the prior 20-day low (above 200-day), buy at decision time, TP 0.3/0.5 ATR, stop 3 ATR, max 5 days, 8 indices, per $1k notional each:
+  - All 8, TP 0.3: +15 | +59 | +25 per yr (2012-19 | 2020-23 | 2024+), random days +8 | -14 | +108.
+  - All 8, TP 0.5: +33 | +85 | -20, random +38 | -7 | +142.
+- Rare (about 3 trades per index per year) and no better than random in 2012-19 or 2024+. Nothing to paper.
