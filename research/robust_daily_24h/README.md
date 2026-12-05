@@ -411,3 +411,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Each bot alone is positive in nearly every era. The 3-down USTEC bot is the biggest contributor ($36-134/yr). JP225 (-$6 in 2020-23) and FR40 (-$12 in 2020-23) are the weakest.
 - Leave-one-out: dropping any single bot never improves profit per $ of drop in all four eras. Keep all 7.
 - Bootstrap (closed trades, monthly blocks, 10,000 paths): -$400 Mix A kill within 6 months 0.1%, within 12 months 0.3%. Up after 12 months 91% of the time, median +$247, worst 5% below -$65.
+
+### Round 35 (Dec 5 ~01:55 UTC): Mix A holds on minute CFD data
+- `r3ao.py`: Mix A's six minute-tradable bots on the minute CFD engine (histdata, DST-fixed, decision times per prep.CFG) at Mix A's min-lot sizes. The Turn of Month US500 bot uses daily data.
+- Mix A on minute data (2012-19 / 2020-23 / 2024+): +$146 / +$182 / +$437 per yr, drops $274 / $127 / $76, win 84-89%.
+- Mix A on the daily paper logic: +$232 / +$136 / +$375, drops $194 / $146 / $135.
+- Random-day versions of the minute bots (plus the real TOM bot): +$75 to +$111 / +$38 to +$121 / -$2 to +$267, drops $188-425. Mix A beats every random run in every era.
+- Weak spot: 3-down USTEC made $0/yr in 2012-19 on minute data, with a $274 drop. It is positive after that.
+- Mix A stays the tradingagents pick.
