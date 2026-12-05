@@ -546,3 +546,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - With a $1 fee per order (IBKR fixed minimum): loses $33-70/yr everywhere; the fee is 0.8% of each $250 trade.
 - With $0 fees: SPUS +$14 | +$36 per yr (2020-23 | 2024+), drop $54 | $42; HLAL +$24 | +$34, drop $37 | $35. Random days: about -$9 to +$21. Holding SPUS: +$186 | +$219 per yr (drop $479 | $304); holding HLAL +$204 | +$171.
 - The signals beat random a little, but holding the Shariah ETF earns 5-10x more. Confirms the Dec 3 halal finding: for halal money, the monthly SPUS/HLAL plan is better than halal dip trading. Nothing to paper.
+
+## Run 3 round 54: halal monthly plan variants (r3bh.py)
+- $136 (500 AED) a month, cash earns 0, month-end 10-month trend with 1% buffer, $1 per trade. Gain over money put in | worst drop of the account:
+  - SPY 1993-2018 (non-halal proxy): current 60/40 trend +113% | -7%; 80/20 trend +181% | -11%; 60/40 no trend +99% | -29%; 100% no trend +219% | -48%; 100% trend +275% | -14%.
+  - HLAL 2019-26: current +32% | -4%; 80/20 trend +45% | -6%; 60/40 no trend +37% | -5%; 100% no trend +69% | -9%; 100% trend +60% | -9%.
+  - SPUS 2020-26: current +25% | -4%; 80/20 trend +36% | -6%; no trend +38% | -4%; 100% no trend +72% | -9%; 100% trend +47% | -8%.
+- Variant (b) (dip trades with part of the cash) was not run: round 53 showed halal dip trades lose to fees at $1/order.
+- 80/20 with the trend switch earns more than the current 60/40 in every span for about 1.5x the drop. It is a risk choice, not a free improvement, so the plan stays as is (Hazza asked for low risk). Drops look small because monthly deposits dilute them.
