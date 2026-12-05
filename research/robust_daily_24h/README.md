@@ -430,3 +430,11 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
   - Without USTEC leg: +146 | +93 | +298, drop 118 | 140 | 76
   - USTEC swapped for 3-down GER40: +184 | +74 | +335, drop 118 | 140 | 158
 - Dropping/swapping only helps the 2012-19 drop and costs $90-140/yr after 2020. Not better in every era, so the 1990-2011 daily check was skipped. Mix A unchanged.
+
+## Run 3 round 38: Mix A cost stress (r3ar.py)
+- Minute CFD legs with spread+slip multiplied (2012-19 | 2020-23 | 2024+, per yr / worst drop):
+  - x1: +146 | +182 | +437, drop 274 | 127 | 76
+  - x2: +107 | +179 | +423, drop 328 | 127 | 81
+  - x3: +98 | +176 | +420, drop 330 | 127 | 82
+  - x5: +72 | +156 | +386, drop 393 | 127 | 83
+- Still profitable in every era at 5x costs; drop stays under $400. Late entry was not simulated bar by bar; a 1-2 minute delay is roughly covered by the extra cost. Mix A unchanged.
