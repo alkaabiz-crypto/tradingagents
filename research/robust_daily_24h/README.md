@@ -419,3 +419,7 @@ design = 1990-2011 daily + 2012-19 minute, test = 2020-23 and 2024+ minute):
 - Random-day versions of the minute bots (plus the real TOM bot): +$75 to +$111 / +$38 to +$121 / -$2 to +$267, drops $188-425. Mix A beats every random run in every era.
 - Weak spot: 3-down USTEC made $0/yr in 2012-19 on minute data, with a $274 drop. It is positive after that.
 - Mix A stays the tradingagents pick.
+
+## Run 3 round 36: 3-down USTEC weakness and unseen indices (r3ap.py)
+- 3-down USTEC (TP 0.8 ATR, stop 3) lost in 2012, 2015 and 2016 on minute CFD data; 2017-26 every year positive. No TP/stop variant (0.3-1.2 ATR, stop 1.5/3) fixes 2012-19 (all -$16 to +$25/yr per $1k). Keep as is; it is the weak leg of Mix A.
+- Frozen 3-down rule on unseen GER40 / AUS200 / HK50 (per $1k notional, 2012-19 | 2020-23 | 2024+): GER +38 | (data hole) | +37; AUS +24 | +22 | -2; HK +5 | +38 | +55. Random days: GER ~+2, AUS ~+28 | -39 | +8, HK ~+33 | -18 | +18. Mildly positive, beats random in some eras only. No new bot; pick unchanged (Mix A).
