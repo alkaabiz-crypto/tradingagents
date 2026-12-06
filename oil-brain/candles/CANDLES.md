@@ -283,6 +283,9 @@ gives the same +36 bp as QQQ; the Exness UTC-midnight candle gives only +19 bp. 
 - DONE 2026-11-26: momentum versions on oil, metals, BTC, ETH (270 systems): 0 pass; crypto strength-following best (t 2.8).
 
 ## 8. Change log
+
+- 2026-12-06: NR4/NR7 breakout (REF_evidence row 15) tested as a trade on 7 markets (smallwins/nr_breakout.py): 0 of 28
+  pass; every version loses after costs. Quiet-day breakouts fail in these markets (OURS).
 - 2026-11-26: momentum reverse-sign test and deflated Sharpe on QQQ IBS (plausible, not proven).
 - 2026-11-25 (morning run): EIA-hour oil test (fail), IBS Monday effect (holds), section 7 updated.
 - 2026-11-25: WIDE test, 51 markets x daily/weekly x 5 contexts (2,550 pooled combos, 0 pass); section 4d.

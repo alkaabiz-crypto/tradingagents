@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 258** (+35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 286** (+28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,15 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-06 — Narrow-range (NR4 / NR7) breakout, oil first (smallwins/nr_breakout.py, 28 systems): 0 PASS
+
+After the narrowest day of the last 4 or 7, buy a break of yesterday's high / sell a break of yesterday's low,
+stop at the other side, exit at the close (Crabel 1990 lore). USO XLE GLD SLV SPY QQQ IWM x NR4/NR7 x long/short.
+All 28 lose money post-2014 (USO -11 to -24 bp a trade, QQQ short -22 bp, IWM about -25 bp); win rates 31-49%.
+Caveat: when a day broke both sides we counted the stop (worst case), which biases results down, but even
+IS/OOS/HOLDOUT means before that effect are negative almost everywhere. Verdict: in these markets a quiet day's
+breakout tends to fail (fade it rather than follow it?) -- the breakout direction is not an edge. LORE busted.
 
 ## 2026-12-05 — Day-of-week effect, oil first (smallwins/weekday.py, 35 systems): 0 PASS
 
