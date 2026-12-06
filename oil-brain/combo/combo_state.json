@@ -9,12 +9,12 @@
    "risk": 6627.890625,
    "target": 26249.328125,
    "opened": "2026-12-04",
-   "days": 1
+   "days": 2
   },
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-04",
-  "equity": 2022.34
+  "last_day": "2026-12-05",
+  "equity": 2029.4
  },
  "GLD_PULLBACK": {
   "cash": 2000,
@@ -37,7 +37,7 @@
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-04",
+  "last_day": "2026-12-05",
   "equity": 2000
  }
 }
