@@ -1,0 +1,44 @@
+US500 tp=None sl=None: real in -214 out 80 | rand-dir pctile in 32% out 86% | naive-momentum random-day pctile in 10% out 60% (naive median in 20 out 51)
+US500 tp=None sl=0.25: real in 77 out 109 | rand-dir pctile in 60% out 85% | naive-momentum random-day pctile in 40% out 73% (naive median in 104 out 58)
+US500 tp=None sl=0.5: real in -20 out 54 | rand-dir pctile in 44% out 75% | naive-momentum random-day pctile in 31% out 51% (naive median in 61 out 54)
+US500 tp=0.5 sl=0.5: real in -40 out -18 | rand-dir pctile in 56% out 53% | naive-momentum random-day pctile in 32% out 26% (naive median in 30 out 34)
+  US500 band 1.0 orb 0 vwap True: in -0.5/yr dd 484.8 t -0.02 | 24+ 45.6/yr dd 69.8
+  US500 band 1.0 orb 0 vwap False: in -0.5/yr dd 484.8 t -0.02 | 24+ 45.6/yr dd 69.8
+  US500 band 1.0 orb 0.3 vwap True: in 0.7/yr dd 278.5 t 0.04 | 24+ 13.1/yr dd 82.0
+  US500 band 1.0 orb 0.3 vwap False: in 0.7/yr dd 278.5 t 0.04 | 24+ 13.1/yr dd 82.0
+  US500 band 1.0 orb 0.5 vwap True: in 6.7/yr dd 100.9 t 0.59 | 24+ -4.2/yr dd 64.4
+  US500 band 1.0 orb 0.5 vwap False: in 6.7/yr dd 100.9 t 0.59 | 24+ -4.2/yr dd 64.4
+  US500 band 1.25 orb 0 vwap True: in 9.1/yr dd 328.7 t 0.38 | 24+ 64.9/yr dd 87.3
+  US500 band 1.25 orb 0 vwap False: in 9.1/yr dd 328.7 t 0.38 | 24+ 64.9/yr dd 87.3
+  US500 band 1.25 orb 0.3 vwap True: in -1.7/yr dd 276.6 t -0.1 | 24+ 18.9/yr dd 82.2
+  US500 band 1.25 orb 0.3 vwap False: in -1.7/yr dd 276.6 t -0.1 | 24+ 18.9/yr dd 82.2
+  US500 band 1.25 orb 0.5 vwap True: in 5.6/yr dd 106.0 t 0.49 | 24+ -2.0/yr dd 65.4
+  US500 band 1.25 orb 0.5 vwap False: in 5.6/yr dd 106.0 t 0.49 | 24+ -2.0/yr dd 65.4
+  US500 band 1.5 orb 0 vwap True: in 17.8/yr dd 275.3 t 0.8 | 24+ 45.0/yr dd 90.9
+  US500 band 1.5 orb 0 vwap False: in 17.8/yr dd 275.3 t 0.8 | 24+ 45.0/yr dd 90.9
+  US500 band 1.5 orb 0.3 vwap True: in -0.2/yr dd 260.5 t -0.01 | 24+ 6.6/yr dd 90.8
+  US500 band 1.5 orb 0.3 vwap False: in -0.2/yr dd 260.5 t -0.01 | 24+ 6.6/yr dd 90.8
+  US500 band 1.5 orb 0.5 vwap True: in 5.7/yr dd 96.6 t 0.51 | 24+ -8.9/yr dd 86.3
+  US500 band 1.5 orb 0.5 vwap False: in 5.7/yr dd 96.6 t 0.51 | 24+ -8.9/yr dd 86.3
+USTEC tp=None sl=None: real in 397 out 366 | rand-dir pctile in 92% out 100% | naive-momentum random-day pctile in 74% out 94% (naive median in 234 out 155)
+USTEC tp=None sl=0.25: real in 603 out 241 | rand-dir pctile in 97% out 96% | naive-momentum random-day pctile in 92% out 80% (naive median in 292 out 105)
+USTEC tp=None sl=0.5: real in 682 out 213 | rand-dir pctile in 98% out 98% | naive-momentum random-day pctile in 93% out 70% (naive median in 238 out 119)
+USTEC tp=0.5 sl=0.5: real in 514 out 119 | rand-dir pctile in 98% out 84% | naive-momentum random-day pctile in 90% out 69% (naive median in 195 out 77)
+  USTEC band 1.0 orb 0 vwap True: in 63.1/yr dd 409.5 t 1.49 | 24+ 105.6/yr dd 111.7
+  USTEC band 1.0 orb 0 vwap False: in 63.1/yr dd 409.5 t 1.49 | 24+ 105.6/yr dd 111.7
+  USTEC band 1.0 orb 0.3 vwap True: in 53.2/yr dd 227.3 t 1.76 | 24+ 40.0/yr dd 109.7
+  USTEC band 1.0 orb 0.3 vwap False: in 53.2/yr dd 227.3 t 1.76 | 24+ 40.0/yr dd 109.7
+  USTEC band 1.0 orb 0.5 vwap True: in 49.6/yr dd 220.5 t 2.54 | 24+ 18.1/yr dd 135.9
+  USTEC band 1.0 orb 0.5 vwap False: in 49.6/yr dd 220.5 t 2.54 | 24+ 18.1/yr dd 135.9
+  USTEC band 1.25 orb 0 vwap True: in 74.3/yr dd 441.4 t 1.86 | 24+ 126.7/yr dd 112.5
+  USTEC band 1.25 orb 0 vwap False: in 74.3/yr dd 441.4 t 1.86 | 24+ 126.7/yr dd 112.5
+  USTEC band 1.25 orb 0.3 vwap True: in 56.9/yr dd 250.4 t 1.93 | 24+ 74.4/yr dd 88.9
+  USTEC band 1.25 orb 0.3 vwap False: in 56.9/yr dd 250.4 t 1.93 | 24+ 74.4/yr dd 88.9
+  USTEC band 1.25 orb 0.5 vwap True: in 51.1/yr dd 236.6 t 2.62 | 24+ 16.6/yr dd 138.8
+  USTEC band 1.25 orb 0.5 vwap False: in 51.1/yr dd 236.6 t 2.62 | 24+ 16.6/yr dd 138.8
+  USTEC band 1.5 orb 0 vwap True: in 73.2/yr dd 431.4 t 1.99 | 24+ 137.6/yr dd 76.4
+  USTEC band 1.5 orb 0 vwap False: in 73.2/yr dd 431.4 t 1.99 | 24+ 137.6/yr dd 76.4
+  USTEC band 1.5 orb 0.3 vwap True: in 52.0/yr dd 230.3 t 1.83 | 24+ 72.0/yr dd 77.3
+  USTEC band 1.5 orb 0.3 vwap False: in 52.0/yr dd 230.3 t 1.83 | 24+ 72.0/yr dd 77.3
+  USTEC band 1.5 orb 0.5 vwap True: in 46.1/yr dd 202.9 t 2.4 | 24+ 30.4/yr dd 93.5
+  USTEC band 1.5 orb 0.5 vwap False: in 46.1/yr dd 202.9 t 2.4 | 24+ 30.4/yr dd 93.5

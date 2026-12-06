@@ -1,0 +1,57 @@
+SPXUSD winter Jan 2015              expected open 14:30 UTC: vol after/before x2.49 | same test 1h earlier x1.32 | 1h later x0.88  OK
+SPXUSD summer Jul 2015              expected open 13:30 UTC: vol after/before x1.93 | same test 1h earlier x0.93 | 1h later x0.84  OK
+SPXUSD mismatch Mar 2018 (old rule) expected open 13:30 UTC: vol after/before x2.23 | same test 1h earlier x1.33 | 1h later x1.00  OK
+SPXUSD winter Jan 2023              expected open 14:30 UTC: vol after/before x2.29 | same test 1h earlier x1.36 | 1h later x0.87  OK
+SPXUSD summer Jul 2023              expected open 13:30 UTC: vol after/before x1.87 | same test 1h earlier x1.05 | 1h later x0.80  OK
+SPXUSD mismatch Mar 2021            expected open 13:30 UTC: vol after/before x2.46 | same test 1h earlier x1.12 | 1h later x0.84  OK
+SPXUSD mismatch Mar 2022            expected open 13:30 UTC: vol after/before x2.45 | same test 1h earlier x0.99 | 1h later x0.82  OK
+SPXUSD mismatch Mar 2024            expected open 13:30 UTC: vol after/before x1.89 | same test 1h earlier x1.24 | 1h later x0.82  OK
+SPXUSD mismatch Mar 2025            expected open 13:30 UTC: vol after/before x2.18 | same test 1h earlier x1.22 | 1h later x0.87  OK
+SPXUSD mismatch Nov 2022            expected open 13:30 UTC: vol after/before x2.79 | same test 1h earlier x1.27 | 1h later x0.98  OK
+SPXUSD mismatch Nov 2024            expected open 13:30 UTC: vol after/before x2.56 | same test 1h earlier x1.11 | 1h later x0.92  OK
+SPXUSD summer Jul 2026              expected open 13:30 UTC: vol after/before x2.61 | same test 1h earlier x1.00 | 1h later x0.92  OK
+SPXUSD winter Jan 2026              expected open 14:30 UTC: vol after/before x2.36 | same test 1h earlier x1.28 | 1h later x0.81  OK
+NSXUSD winter Jan 2015              expected open 14:30 UTC: vol after/before x3.06 | same test 1h earlier x1.33 | 1h later x0.84  OK
+NSXUSD summer Jul 2015              expected open 13:30 UTC: vol after/before x3.79 | same test 1h earlier x1.07 | 1h later x0.76  OK
+NSXUSD mismatch Mar 2018 (old rule) expected open 13:30 UTC: vol after/before x2.58 | same test 1h earlier x1.17 | 1h later x0.92  OK
+NSXUSD winter Jan 2023              expected open 14:30 UTC: vol after/before x2.84 | same test 1h earlier x1.42 | 1h later x0.90  OK
+NSXUSD summer Jul 2023              expected open 13:30 UTC: vol after/before x2.79 | same test 1h earlier x1.31 | 1h later x0.75  OK
+NSXUSD mismatch Mar 2021            expected open 13:30 UTC: vol after/before x3.21 | same test 1h earlier x1.09 | 1h later x0.80  OK
+NSXUSD mismatch Mar 2022            expected open 13:30 UTC: vol after/before x3.00 | same test 1h earlier x1.13 | 1h later x0.90  OK
+NSXUSD mismatch Mar 2024            expected open 13:30 UTC: vol after/before x2.49 | same test 1h earlier x1.30 | 1h later x0.87  OK
+NSXUSD mismatch Mar 2025            expected open 13:30 UTC: vol after/before x2.79 | same test 1h earlier x1.25 | 1h later x0.77  OK
+NSXUSD mismatch Nov 2022            expected open 13:30 UTC: vol after/before x3.51 | same test 1h earlier x1.15 | 1h later x0.92  OK
+NSXUSD mismatch Nov 2024            expected open 13:30 UTC: vol after/before x3.19 | same test 1h earlier x1.31 | 1h later x1.01  OK
+NSXUSD summer Jul 2026              expected open 13:30 UTC: vol after/before x3.14 | same test 1h earlier x0.93 | 1h later x0.86  OK
+NSXUSD winter Jan 2026              expected open 14:30 UTC: vol after/before x2.49 | same test 1h earlier x1.17 | 1h later x0.90  OK
+ALL 9:30 OPEN ANCHORS PASS
+SPXUSD shift -60m winter: ret corr 0.8582 n=544
+SPXUSD shift -60m summer: ret corr 0.9026 n=593
+SPXUSD shift -60m ALL: ret corr 0.8698, median |price diff| 0.188%  days 3451
+SPXUSD shift +0m winter: ret corr 0.9989 n=566
+SPXUSD shift +0m summer: ret corr 0.9989 n=622
+SPXUSD shift +0m ALL: ret corr 0.9985, median |price diff| 0.041%  days 3577
+SPXUSD shift +60m winter: ret corr 0.9786 n=165
+SPXUSD shift +60m summer: ret corr 0.9757 n=171
+SPXUSD shift +60m ALL: ret corr 0.9766, median |price diff| 0.159%  days 1092
+SPXUSD per-year corr: 2012:0.996 2013:0.996 2014:0.996 2015:0.997 2016:0.997 2017:0.996 2018:0.999 2019:0.999 2020:0.999 2021:0.998 2022:0.999 2023:0.999 2024:0.998 2025:0.999 2026:0.998
+NSXUSD shift -60m winter: ret corr 0.8758 n=568
+NSXUSD shift -60m summer: ret corr 0.9466 n=622
+NSXUSD shift -60m ALL: ret corr 0.8953, median |price diff| 0.183%  days 3575
+NSXUSD shift +0m winter: ret corr 0.9993 n=568
+NSXUSD shift +0m summer: ret corr 0.9996 n=622
+NSXUSD shift +0m ALL: ret corr 0.9992, median |price diff| 0.032%  days 3574
+NSXUSD shift +60m winter: ret corr 0.9533 n=241
+NSXUSD shift +60m summer: ret corr 0.9580 n=256
+NSXUSD shift +60m ALL: ret corr 0.9607, median |price diff| 0.121%  days 1506
+NSXUSD per-year corr: 2012:0.999 2013:0.998 2014:0.998 2015:0.999 2016:0.999 2017:0.998 2018:0.999 2019:1.000 2020:0.999 2021:0.999 2022:1.000 2023:1.000 2024:0.999 2025:1.000 2026:1.000
+XAU 2015 winter: bars in 17:00 NY hour=3, 16:00 hour=886, 18:00 hour=967
+XAU 2015 summer: bars in 17:00 NY hour=2, 16:00 hour=1042, 18:00 hour=1030
+XAU 2015 Mar mismatch wk: bars in 17:00 NY hour=0, 16:00 hour=294, 18:00 hour=284
+XAU 2023 winter: bars in 17:00 NY hour=0, 16:00 hour=958, 18:00 hour=1078
+XAU 2023 summer: bars in 17:00 NY hour=0, 16:00 hour=420, 18:00 hour=718
+XAU 2023 Mar mismatch wk: bars in 17:00 NY hour=0, 16:00 hour=240, 18:00 hour=180
+XAU 2025 winter: bars in 17:00 NY hour=0, 16:00 hour=960, 18:00 hour=1074
+XAU 2025 summer: bars in 17:00 NY hour=0, 16:00 hour=1140, 18:00 hour=1140
+XAU 2025 Mar mismatch wk: bars in 17:00 NY hour=0, 16:00 hour=360, 18:00 hour=359
+CLOSE CHECK PASS
