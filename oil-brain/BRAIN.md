@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 286** (+28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 300** (+14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,14 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-07 — Day-of-week effect in crypto (smallwins/crypto_weekday.py, 14 systems): 0 PASS
+
+BTC and ETH, hold one UTC day on one weekday, side picked from pre-2019 data only; luck bar for 14 (t 3.38).
+Nothing passes. BTC Monday long is the best (+39 bp a day post-2019, positive in OOS and HOLDOUT, t 2.15) -- in line
+with Caporale & Plastun 2019, but far below the bar and a single day can lose 16%. The in-sample weekday signs mostly
+FLIPPED after 2019 (BTC/ETH Wednesday: short in-sample, then -49/-66 bp as shorts), so crypto weekday effects are
+unstable. Verdict: no trade; at most note that the crypto trend tickets have done no worse on Mondays.
 
 ## 2026-12-06 — Narrow-range (NR4 / NR7) breakout, oil first (smallwins/nr_breakout.py, 28 systems): 0 PASS
 
