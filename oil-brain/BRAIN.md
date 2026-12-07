@@ -645,7 +645,7 @@ BTC and ETH, hold one UTC day on one weekday, side picked from pre-2019 data onl
 Nothing passes. BTC Monday long is the best (+39 bp a day post-2019, positive in OOS and HOLDOUT, t 2.15) -- in line
 with Caporale & Plastun 2019, but far below the bar and a single day can lose 16%. The in-sample weekday signs mostly
 FLIPPED after 2019 (BTC/ETH Wednesday: short in-sample, then -49/-66 bp as shorts), so crypto weekday effects are
-unstable. Verdict: no trade; at most note that the crypto trend tickets have done no worse on Mondays.
+unstable. Verdict: no trade.
 
 ## 2026-12-06 — Narrow-range (NR4 / NR7) breakout, oil first (smallwins/nr_breakout.py, 28 systems): 0 PASS
 
