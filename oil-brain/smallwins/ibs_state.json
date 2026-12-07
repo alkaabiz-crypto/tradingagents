@@ -5,18 +5,18 @@
    "entry": 654.4099731445312,
    "qty": 3.0561881421056603,
    "opened": "2026-12-04",
-   "days": 0,
+   "days": 1,
    "weight": 1.0
   },
   "trades": [],
-  "last_day": "2026-12-04",
-  "equity": 2000.0
+  "last_day": "2026-12-07",
+  "equity": 1968.67
  },
  "SPY_IBS_COMPARE": {
   "cash": 2000.0,
   "open": null,
   "trades": [],
-  "last_day": "2026-12-04",
+  "last_day": "2026-12-07",
   "equity": 2000.0
  },
  "QQQ_IBS_VOLSIZED": {
@@ -25,12 +25,12 @@
    "entry": 654.4099731445312,
    "qty": 0.9416528763444282,
    "opened": "2026-12-04",
-   "days": 0,
+   "days": 1,
    "weight": 0.308
   },
   "trades": [],
-  "last_day": "2026-12-04",
-  "equity": 2000.0
+  "last_day": "2026-12-07",
+  "equity": 1990.35
  },
  "QQQ_IBS_UPCLOSE": {
   "cash": 0.0,
@@ -38,11 +38,11 @@
    "entry": 654.4099731445312,
    "qty": 3.0561881421056603,
    "opened": "2026-12-04",
-   "days": 0,
+   "days": 1,
    "weight": 1.0
   },
   "trades": [],
-  "last_day": "2026-12-04",
-  "equity": 2000.0
+  "last_day": "2026-12-07",
+  "equity": 1968.67
  }
 }
