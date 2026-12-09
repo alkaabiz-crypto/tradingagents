@@ -14,14 +14,14 @@
     "why": "IBS > 0.5"
    }
   ],
-  "last_day": "2026-12-08",
+  "last_day": "2026-12-09",
   "equity": 1983.7
  },
  "SPY_IBS_COMPARE": {
   "cash": 2000.0,
   "open": null,
   "trades": [],
-  "last_day": "2026-12-08",
+  "last_day": "2026-12-09",
   "equity": 2000.0
  },
  "QQQ_IBS_VOLSIZED": {
@@ -39,7 +39,7 @@
     "why": "IBS > 0.5"
    }
   ],
-  "last_day": "2026-12-08",
+  "last_day": "2026-12-09",
   "equity": 1994.98
  },
  "QQQ_IBS_UPCLOSE": {
@@ -57,7 +57,7 @@
     "why": "up close"
    }
   ],
-  "last_day": "2026-12-08",
+  "last_day": "2026-12-09",
   "equity": 1983.7
  }
 }
