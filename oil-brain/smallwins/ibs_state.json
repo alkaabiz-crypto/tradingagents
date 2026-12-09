@@ -1,48 +1,63 @@
 {
  "QQQ_IBS": {
-  "cash": 0.0,
-  "open": {
-   "entry": 654.4099731445312,
-   "qty": 3.0561881421056603,
-   "opened": "2026-12-04",
-   "days": 1,
-   "weight": 1.0
-  },
-  "trades": [],
-  "last_day": "2026-12-07",
-  "equity": 1968.67
+  "cash": 1983.7042133481964,
+  "open": null,
+  "trades": [
+   {
+    "opened": "2026-12-04",
+    "closed": "2026-12-08",
+    "entry": 654.41,
+    "exit": 649.73,
+    "days": 2,
+    "pnl": -16.3,
+    "pct": -0.00815,
+    "why": "IBS > 0.5"
+   }
+  ],
+  "last_day": "2026-12-08",
+  "equity": 1983.7
  },
  "SPY_IBS_COMPARE": {
   "cash": 2000.0,
   "open": null,
   "trades": [],
-  "last_day": "2026-12-07",
+  "last_day": "2026-12-08",
   "equity": 2000.0
  },
  "QQQ_IBS_VOLSIZED": {
-  "cash": 1383.7729664799722,
-  "open": {
-   "entry": 654.4099731445312,
-   "qty": 0.9416528763444282,
-   "opened": "2026-12-04",
-   "days": 1,
-   "weight": 0.308
-  },
-  "trades": [],
-  "last_day": "2026-12-07",
-  "equity": 1990.35
+  "cash": 1994.979047866342,
+  "open": null,
+  "trades": [
+   {
+    "opened": "2026-12-04",
+    "closed": "2026-12-08",
+    "entry": 654.41,
+    "exit": 649.73,
+    "days": 2,
+    "pnl": -5.02,
+    "pct": -0.00815,
+    "why": "IBS > 0.5"
+   }
+  ],
+  "last_day": "2026-12-08",
+  "equity": 1994.98
  },
  "QQQ_IBS_UPCLOSE": {
-  "cash": 0.0,
-  "open": {
-   "entry": 654.4099731445312,
-   "qty": 3.0561881421056603,
-   "opened": "2026-12-04",
-   "days": 1,
-   "weight": 1.0
-  },
-  "trades": [],
-  "last_day": "2026-12-07",
-  "equity": 1968.67
+  "cash": 1983.7042133481964,
+  "open": null,
+  "trades": [
+   {
+    "opened": "2026-12-04",
+    "closed": "2026-12-08",
+    "entry": 654.41,
+    "exit": 649.73,
+    "days": 2,
+    "pnl": -16.3,
+    "pct": -0.00815,
+    "why": "up close"
+   }
+  ],
+  "last_day": "2026-12-08",
+  "equity": 1983.7
  }
 }
