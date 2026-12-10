@@ -25,3 +25,5 @@ day,coin,side,atr,weight,notional,open,stop,close,result,pnl,pnl_shadow035
 2026-12-08,ETHUSD,SHORT,112.76,0.254,431.56,1442.1,1498.48,1428.83,close,3.75,3.75
 2026-12-09,BTCUSD,SHORT,3823.3,0.247,420.61,,,,open,,
 2026-12-09,ETHUSD,SHORT,109.52,0.261,443.56,,,,open,,
+2026-12-10,BTCUSD,SHORT,3823.3,0.247,420.61,,,,open,,
+2026-12-10,ETHUSD,SHORT,109.52,0.261,443.56,,,,open,,
