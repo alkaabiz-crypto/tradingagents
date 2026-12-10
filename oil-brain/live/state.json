@@ -5,41 +5,41 @@
    "cash": 2998.472627590468,
    "qty": 0.0,
    "symbol": "IEF",
-   "last_price": 91.26000213623047,
-   "last_date": "2026-12-09",
+   "last_price": 91.5199966430664,
+   "last_date": "2026-12-10",
    "equity": 2998.47,
    "target": 0.0,
-   "reason": "15 NYSE trading days left in the month after 2026-12-09"
+   "reason": "14 NYSE trading days left in the month after 2026-12-10"
   },
   "BTC_TREND": {
    "cash": 2500,
    "qty": 0.0,
    "symbol": "BTC-USD",
-   "last_price": 47297.51953125,
-   "last_date": "2026-12-08",
+   "last_price": 50420.12890625,
+   "last_date": "2026-12-09",
    "equity": 2500.0,
    "target": 0.0,
-   "reason": "28-day return -35.8%"
+   "reason": "28-day return -31.8%"
   },
   "ETH_TREND": {
    "cash": 1500,
    "qty": 0.0,
    "symbol": "ETH-USD",
-   "last_price": 1428.8314208984375,
-   "last_date": "2026-12-08",
+   "last_price": 1509.607177734375,
+   "last_date": "2026-12-09",
    "equity": 1500.0,
    "target": 0.0,
-   "reason": "28-day return -30.3%"
+   "reason": "28-day return -26.6%"
   },
   "USO_FOLLOW": {
    "cash": 3000,
    "qty": 0.0,
    "symbol": "USO",
-   "last_price": 137.22000122070312,
-   "last_date": "2026-12-09",
+   "last_price": 136.3300018310547,
+   "last_date": "2026-12-10",
    "equity": 3000.0,
    "target": 0.0,
-   "reason": "no big day in the last 5 sessions (today z +0.01)"
+   "reason": "no big day in the last 5 sessions (today z -0.26)"
   }
  },
  "trades": [
@@ -176,15 +176,23 @@
    "BTC_TREND": 2500.0,
    "ETH_TREND": 1500.0,
    "USO_FOLLOW": 3000.0
+  },
+  {
+   "date": "2026-12-10",
+   "total": 9998.47,
+   "IEF_MONTH_END": 2998.47,
+   "BTC_TREND": 2500.0,
+   "ETH_TREND": 1500.0,
+   "USO_FOLLOW": 3000.0
   }
  ],
- "updated": "2026-12-09 21:39 UTC",
+ "updated": "2026-12-10 21:39 UTC",
  "total": 9998.47,
  "orders": [
-  "IEF_MONTH_END: FLAT (cash) IEF  [15 NYSE trading days left in the month after 2026-12-09]",
-  "BTC_TREND: FLAT (cash) BTC-USD  [28-day return -35.8%]",
-  "ETH_TREND: FLAT (cash) ETH-USD  [28-day return -30.3%]",
-  "USO_FOLLOW: FLAT (cash) USO  [no big day in the last 5 sessions (today z +0.01)]"
+  "IEF_MONTH_END: FLAT (cash) IEF  [14 NYSE trading days left in the month after 2026-12-10]",
+  "BTC_TREND: FLAT (cash) BTC-USD  [28-day return -31.8%]",
+  "ETH_TREND: FLAT (cash) ETH-USD  [28-day return -26.6%]",
+  "USO_FOLLOW: FLAT (cash) USO  [no big day in the last 5 sessions (today z -0.26)]"
  ],
  "pnl": -1.53
 }

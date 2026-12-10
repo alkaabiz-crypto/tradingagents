@@ -1,6 +1,6 @@
 rule,days,net_pct,hold_pct,max_dd_pct,hold_max_dd_pct
-D IEF last 3 days (2 bp),10,-0.05,-0.41,-0.49,-1.81
-D IEF last 3 days (5 bp),10,-0.11,-0.41,-0.52,-1.81
-A1 BTC-USD 28-day trend,15,0.0,-15.96,0.0,-28.89
-A2 BTC-USD above 100-day avg,15,0.0,-15.96,0.0,-28.89
-B1 ETH-USD 28-day trend,15,0.0,-9.98,0.0,-21.46
+D IEF last 3 days (2 bp),11,-0.05,0.2,-0.49,-1.49
+D IEF last 3 days (5 bp),11,-0.11,0.2,-0.52,-1.49
+A1 BTC-USD 28-day trend,16,0.0,-20.68,0.0,-28.89
+A2 BTC-USD above 100-day avg,16,0.0,-20.68,0.0,-28.89
+B1 ETH-USD 28-day trend,16,0.0,-12.97,0.0,-21.46
