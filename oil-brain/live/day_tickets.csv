@@ -161,3 +161,6 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-09,2026-12-10,TSLA,Sell,SHORT,22.8579,349.348,360.7769,326.4901,360.7769,stop,-1.031,-0.03372,mistral codestral+ministral14b
 2026-12-10,,XOM,Sell,SHORT,2.9196,,,,,open,,,mistral codestral+ministral14b
 2026-12-10,,CVX,Sell,SHORT,3.8211,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,COP,Sell,SHORT,3.1186,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,OXY,Sell,SHORT,1.2179,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,XLE,Sell,SHORT,1.1371,,,,,open,,,mistral codestral+ministral14b
