@@ -159,3 +159,5 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-09,2026-12-10,MSFT,Sell,SHORT,17.1264,453.413,461.9762,436.2866,461.9762,stop,-1.053,-0.01989,mistral codestral+ministral14b
 2026-12-09,,AMZN,Hold,NONE,9.7079,,,,,no trade,,,mistral codestral+ministral14b
 2026-12-09,2026-12-10,TSLA,Sell,SHORT,22.8579,349.348,360.7769,326.4901,360.7769,stop,-1.031,-0.03372,mistral codestral+ministral14b
+2026-12-10,,XOM,Sell,SHORT,2.9196,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,CVX,Sell,SHORT,3.8211,,,,,open,,,mistral codestral+ministral14b
