@@ -164,3 +164,5 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-10,,COP,Sell,SHORT,3.1186,,,,,open,,,mistral codestral+ministral14b
 2026-12-10,,OXY,Sell,SHORT,1.2179,,,,,open,,,mistral codestral+ministral14b
 2026-12-10,,XLE,Sell,SHORT,1.1371,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,USO,Sell,SHORT,4.1393,,,,,open,,,mistral codestral+ministral14b
+2026-12-10,,SPY,Sell,SHORT,14.84,,,,,open,,,mistral codestral+ministral14b
