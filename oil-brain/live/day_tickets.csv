@@ -175,3 +175,11 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-11,,SPY,Sell,SHORT,13.275,,,,,open,,,mistral codestral+ministral14b
 2026-12-11,,QQQ,Sell,SHORT,18.2289,,,,,open,,,mistral codestral+ministral14b
 2026-12-11,,IWM,Sell,SHORT,5.0161,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,GLD,Sell,SHORT,8.3279,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,SLV,Sell,SHORT,1.8236,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,LLY,Buy,LONG,37.8793,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,NVDA,Sell,SHORT,11.2864,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,AAPL,Sell,SHORT,7.0421,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,MSFT,Hold,NONE,15.6379,,,,,no trade,,,mistral codestral+ministral14b
+2026-12-11,,AMZN,Hold,NONE,8.525,,,,,no trade,,,mistral codestral+ministral14b
+2026-12-11,,TSLA,Sell,SHORT,20.9421,,,,,open,,,mistral codestral+ministral14b
