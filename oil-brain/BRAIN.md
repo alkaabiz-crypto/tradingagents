@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 328** (+14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 342** (+14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,16 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-12 — Option-expiration week, oil first (smallwins/opex_week.py, 14 systems): 0 PASS
+ACADEMIC idea (Stivers & Sun 2013): stocks rise in the week ending on the monthly option expiry (3rd Friday).
+Tested (W) hold the 5 days into expiry and (F) the expiry Friday only; side from IS; luck bar t >= 3.38; seed 141.
+- Oil: USO W short +9 bp (t 0.19), USO F long +3 bp; XLE both negative post-2014. Nothing in oil.
+- Stocks: the opex week worked 2014-19 (SPY +49 bp, QQQ +60 bp, IWM +42 bp a week) and then FLIPPED 2020+
+  (SPY -37, QQQ -25, IWM -66 bp): the published effect has faded since 2013 (OURS).
+- Best: QQQ expiry-Friday SHORT +17 bp (t 1.68, OOS and HOLDOUT both > 0), far below the bar. The week AFTER
+  expiry did better than opex week on SPY/QQQ (+36/+51 bp), the opposite of the paper.
+- Verdict: no edge. Do not trade expiry weeks.
 
 ## 2026-12-11 — Jobs-report (NFP) day, oil first (smallwins/jobs_day.py, 14 systems): 0 PASS
 
