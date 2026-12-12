@@ -166,3 +166,6 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-10,2026-12-11,XLE,Sell,SHORT,1.1371,59.64,60.2085,58.5029,58.82,close,1.337,0.01275,mistral codestral+ministral14b
 2026-12-10,2026-12-11,USO,Sell,SHORT,4.1393,129.39,131.4596,125.2507,128.87,close,0.189,0.00302,mistral codestral+ministral14b
 2026-12-10,2026-12-11,SPY,Sell,SHORT,14.84,702.84,710.26,688.0,710.26,stop,-1.095,-0.01156,mistral codestral+ministral14b
+2026-12-11,,XOM,Hold,NONE,3.335,,,,,no trade,,,mistral codestral+ministral14b
+2026-12-11,,CVX,Buy,LONG,4.3782,,,,,open,,,mistral codestral+ministral14b
+2026-12-11,,COP,Sell,SHORT,3.4307,,,,,open,,,mistral codestral+ministral14b
