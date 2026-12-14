@@ -82,12 +82,15 @@ def ticket(balance):
 
 def ai():
     import day_ticket as T
-    tomorrow = str(dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)); done = {(r["for_day"], r["coin"]) for r in read(AILOG)}
+    tomorrow = str(dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)); done = {(r["for_day"], r["coin"]) for r in read(AILOG) if r["rating"] not in ("error", "None", "")}
     today = str(dt.datetime.now(dt.timezone.utc).date())
     for sym, ex in COINS.items():
         if (tomorrow, ex) in done: continue
         rating, model, _ = T.verdict(sym, today)
         side = {"Buy": "LONG", "Overweight": "LONG", "Sell": "SHORT", "Underweight": "SHORT"}.get(rating, "NONE")
+        if os.path.exists(AILOG):  # drop an earlier failed row for the same day/coin, so a retry replaces it (C2)
+            keep = [l for l in open(AILOG) if not l.startswith(f"{today},{tomorrow},{ex},")]
+            open(AILOG, "w").writelines(keep)
         new = not os.path.exists(AILOG)
         with open(AILOG, "a", newline="") as f:
             w = csv.writer(f)
