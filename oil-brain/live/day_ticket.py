@@ -39,7 +39,7 @@ class DayMandate:
         return MANDATE
 
 
-def bars(ticker, period="6mo"):
+def bars(ticker, period="6mo", strict=False):
     df = yf.download(ticker, period=period, auto_adjust=False, progress=False, threads=False)
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
@@ -47,6 +47,8 @@ def bars(ticker, period="6mo"):
     ny = pd.Timestamp.now(tz="America/New_York")
     if ny.hour * 60 + ny.minute < 16 * 60 + 10:  # today's bar is not final yet
         df = df[df.index < ny.tz_localize(None).normalize()]
+    if strict and len(df) and pd.isna(df.Close.iloc[-1]):  # E11: Yahoo sometimes serves an empty newest bar
+        raise RuntimeError(f"Yahoo's newest bar for {ticker} ({df.index[-1].date()}) is empty (E11); try again later")
     return df.dropna()
 
 
@@ -93,7 +95,11 @@ def write_log(rows):
 def make(tickers):
     rows = read_log()
     for t in tickers:
-        df = bars(t); day = str(df.index[-1].date()); a = atr14(df)
+        try:
+            df = bars(t, strict=True)
+        except RuntimeError as e:
+            print(f"{t}: SKIPPED - {e}"); continue
+        day = str(df.index[-1].date()); a = atr14(df)
         if any(r["made"] == day and r["ticker"] == t and r["rating"] != "error" for r in rows):
             print(f"{t}: ticket for after {day} already made"); continue
         rows = [r for r in rows if not (r["made"] == day and r["ticker"] == t)]  # retry a failed one
