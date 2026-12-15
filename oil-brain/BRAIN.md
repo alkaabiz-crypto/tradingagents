@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 370** (+14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 384** (+14 lead-lag 2026-12-15, +14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,15 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-15 — Cross-market lead-lag, oil first (smallwins/lead_lag.py, 14 systems): 0 PASS
+ACADEMIC idea (Driesprong et al. 2008; Hong, Torous & Valkanov 2007): one market's big move predicts another's next day.
+Signal: leader's day move beyond 1 sd (60-day); trade the follower close->close next day, follow/fade side from IS;
+pairs dollar->USO, SPY->USO, XLE->USO, USO->XLE, USO->SPY, TLT->SPY, GLD->SLV, up and down moves; seed 144.
+- Oil: nothing. The dollar, SPY and XLE moves do not predict USO's next day (all |t| < 1 except XLE-down fade, which
+  LOST -25 bp, t -2.04). USO's moves do not predict XLE or SPY.
+- Best: TLT up-day -> SPY follows +6 bp (t 1.17, OOS and HOLDOUT both > 0), far below the 3.38 bar.
+- Verdict: daily lead-lag between these liquid markets is gone (prices adjust the same day) (OURS).
 
 ## 2026-12-14 — 52-week high / low, oil first (smallwins/high52.py, 14 systems): 0 PASS, one lead
 ACADEMIC idea (George & Hwang 2004): prices at a new 52-week high keep rising. Signal = new 252-day closing high (H) or
