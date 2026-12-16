@@ -7,8 +7,8 @@
    "equity_usd": 2998.47,
    "pnl_usd": -1.53,
    "position": "Cash",
-   "reason": "11 NYSE trading days left in the month after 2026-12-15",
-   "price_date": "2026-12-15"
+   "reason": "10 NYSE trading days left in the month after 2026-12-16",
+   "price_date": "2026-12-16"
   },
   {
    "strategy": "Bitcoin trend",
@@ -17,8 +17,8 @@
    "equity_usd": 2500.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "28-day return -29.5%",
-   "price_date": "2026-12-14"
+   "reason": "28-day return -31.8%",
+   "price_date": "2026-12-15"
   },
   {
    "strategy": "Ether trend",
@@ -27,8 +27,8 @@
    "equity_usd": 1500.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "28-day return -24.0%",
-   "price_date": "2026-12-14"
+   "reason": "28-day return -24.3%",
+   "price_date": "2026-12-15"
   },
   {
    "strategy": "Follow big oil days",
@@ -37,34 +37,34 @@
    "equity_usd": 3000.0,
    "pnl_usd": 0.0,
    "position": "Cash",
-   "reason": "no big day in the last 5 sessions (today z -0.64)",
-   "price_date": "2026-12-15"
+   "reason": "no big day in the last 5 sessions (today z +1.55)",
+   "price_date": "2026-12-16"
   },
   {
    "strategy": "TradingAgents verdicts (long-only)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 4873.65,
-   "pnl_usd": -126.35,
+   "equity_usd": 4883.55,
+   "pnl_usd": -116.45,
    "position": "Long",
-   "reason": "targets: QQQ +1.0, XLE +0.5, GLD +1.0; buy-and-hold $4,691",
-   "price_date": "2026-12-15"
+   "reason": "targets: QQQ +1.0, XLE +0.5, GLD +1.0; buy-and-hold $4,739",
+   "price_date": "2026-12-16"
   },
   {
    "strategy": "TradingAgents verdicts (long/short)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 5068.14,
-   "pnl_usd": 68.14,
+   "equity_usd": 5032.95,
+   "pnl_usd": 32.95,
    "position": "Long",
-   "reason": "targets: SPY -1.0, QQQ +1.0, NVDA -1.0, XLE +0.5, GLD +1.0; buy-and-hold $4,691",
-   "price_date": "2026-12-15"
+   "reason": "targets: SPY -1.0, QQQ +1.0, NVDA -1.0, XLE +0.5, GLD +1.0; buy-and-hold $4,739",
+   "price_date": "2026-12-16"
   }
  ],
  "meta": [
   {
    "label": "Paper book updated",
-   "value": "2026-12-15 21:39 UTC"
+   "value": "2026-12-16 21:40 UTC"
   },
   {
    "label": "Started",

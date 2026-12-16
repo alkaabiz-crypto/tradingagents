@@ -13,3 +13,4 @@ date,ticker,rating,target,close
 2026-12-11,GLD,Buy,1.0,340.79
 2026-12-14,SPY,Sell,-1.0,697.43
 2026-12-15,QQQ,Buy,1.0,626.53
+2026-12-16,NVDA,Sell,-1.0,123.28
