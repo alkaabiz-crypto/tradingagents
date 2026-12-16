@@ -213,3 +213,7 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-15,,SLV,Sell,SHORT,1.6779,,,,,open,,,mistral codestral+ministral14b
 2026-12-15,,LLY,Buy,LONG,35.2057,,,,,open,,,mistral codestral+ministral14b
 2026-12-15,,NVDA,Hold,NONE,7.7236,,,,,no trade,,,gemini
+2026-12-15,,AAPL,Buy,LONG,6.7821,,,,,open,,,mistral codestral+ministral14b
+2026-12-15,,MSFT,Sell,SHORT,15.0636,,,,,open,,,mistral codestral+ministral14b
+2026-12-15,,AMZN,Sell,SHORT,8.0829,,,,,open,,,mistral codestral+ministral14b
+2026-12-15,,TSLA,Sell,SHORT,19.185,,,,,open,,,mistral codestral+ministral14b
