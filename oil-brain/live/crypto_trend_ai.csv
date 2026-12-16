@@ -35,3 +35,5 @@ made,for_day,coin,rating,ai_side,model
 2026-12-14,2026-12-15,BTCUSD,Sell,SHORT,mistral codestral+ministral14b
 2026-12-15,2026-12-16,BTCUSD,Hold,NONE,mistral codestral+ministral14b
 2026-12-15,2026-12-16,ETHUSD,Sell,SHORT,mistral codestral+ministral14b
+2026-12-16,2026-12-17,BTCUSD,Underweight,SHORT,mistral codestral+ministral14b
+2026-12-16,2026-12-17,ETHUSD,Sell,SHORT,mistral codestral+ministral14b
