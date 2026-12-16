@@ -9,19 +9,19 @@
    "risk": 6627.890625,
    "target": 26249.328125,
    "opened": "2026-12-04",
-   "days": 11
+   "days": 12
   },
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-14",
-  "equity": 2021.32
+  "last_day": "2026-12-15",
+  "equity": 2025.73
  },
  "GLD_PULLBACK": {
   "cash": 2000,
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-15",
+  "last_day": "2026-12-16",
   "equity": 2000
  },
  "USO_TURTLE": {
@@ -34,19 +34,19 @@
    "risk": 8.894005584716798,
    "target": null,
    "opened": "2026-12-14",
-   "days": 2
+   "days": 3
   },
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-15",
-  "equity": 2005.94
+  "last_day": "2026-12-16",
+  "equity": 1994.81
  },
  "BTC_BREAKOUT_LONG": {
   "cash": 2000,
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-14",
+  "last_day": "2026-12-15",
   "equity": 2000
  }
 }
