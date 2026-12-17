@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 398** (+14 volume spike 2026-12-16, +14 lead-lag 2026-12-15, +14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 412** (+14 extreme-week reversal 2026-12-17, +14 volume spike 2026-12-16, +14 lead-lag 2026-12-15, +14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,14 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-17 — Extreme-week reversal, oil first (smallwins/weekly_reversal.py, 14 systems): 0 PASS, one lead
+- Idea (ACADEMIC: Lehmann 1990, Lo & MacKinlay 1990): after a week in the 10% tail of the last 52 weeks, trade the next week.
+- Luck bar t >= 3.38 (14 systems), 2x cost, placebo seed 146. Results csv: smallwins/weekly_reversal_results.csv.
+- Oil: USO buy-after-bad-week was SHORT in-sample (oil keeps falling); post-2014 +94 bp a week but t 1.08, worst -32%. No edge.
+- Lead (OURS): SPY buy after a bad week +98 bp a week net, 65% wins, positive 2014-19 and 2020+, t 2.51 (< 3.38).
+  QQQ same +93 bp t 2.06, IWM +75 bp t 1.60. Index "buy the bad week" agrees with the QQQ IBS dip edge; not proven alone.
+- Verdict: 0 PASS. Not a new sleeve.
 
 ## 2026-12-16 — High-volume days, oil first (smallwins/volume_spike.py, 14 systems): 0 PASS
 ACADEMIC idea (Gervais, Kaniel & Mingelgrin 2001): unusually high volume is followed by higher prices. Signal = volume >
