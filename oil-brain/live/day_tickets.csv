@@ -245,3 +245,5 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-17,,IWM,Sell,SHORT,4.5086,,,,,open,,,mistral codestral+ministral14b
 2026-12-17,,GLD,Sell,SHORT,6.9514,,,,,open,,,mistral codestral+ministral14b
 2026-12-17,,SLV,Sell,SHORT,1.48,,,,,open,,,mistral codestral+ministral14b
+2026-12-17,,LLY,Sell,SHORT,33.7907,,,,,open,,,mistral codestral+ministral14b
+2026-12-17,,NVDA,Buy,LONG,7.7643,,,,,open,,,mistral codestral+ministral14b
