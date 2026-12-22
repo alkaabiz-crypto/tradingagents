@@ -268,3 +268,16 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-18,2026-12-21,MSFT,Buy,LONG,15.1607,460.44,452.8597,475.6007,458.76,close,-0.282,-0.00465,mistral codestral+ministral14b
 2026-12-18,2026-12-21,AMZN,Buy,LONG,7.3553,268.06,264.3823,275.4153,269.62,close,0.351,0.00482,mistral codestral+ministral14b
 2026-12-18,2026-12-21,TSLA,Buy,LONG,18.0721,401.52,392.4839,419.5921,392.4839,stop,-1.044,-0.0235,mistral codestral+ministral14b
+2026-12-21,,XOM,Sell,SHORT,3.3479,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,CVX,Sell,SHORT,4.2929,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,COP,Sell,SHORT,3.2629,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,OXY,Sell,SHORT,1.2543,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,XLE,Sell,SHORT,1.2357,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,USO,Sell,SHORT,3.6679,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,SPY,Sell,SHORT,12.0382,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,QQQ,Buy,LONG,15.2596,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,IWM,Sell,SHORT,4.4739,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,GLD,Sell,SHORT,6.9925,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,SLV,Sell,SHORT,1.5,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,LLY,Sell,SHORT,32.5821,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,NVDA,Buy,LONG,7.6836,,,,,open,,,mistral codestral+ministral14b
