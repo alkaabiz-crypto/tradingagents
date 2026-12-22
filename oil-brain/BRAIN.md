@@ -376,7 +376,7 @@ Neither is a 1-3 day trading edge.
 8. ~~EIA 10:30 Wednesday reaction~~ done (study 4); ~~EIA-day intraday momentum~~ done (study 5).
 9. ~~Basis-momentum on USO/USL~~ done (study 5): positive, not significant.
 
-**Rules tried so far: 468** (+14 dollar breakout 2026-12-21, +14 yield shock 2026-12-20, +14 VIX term structure 2026-12-19, +14 pairs spread 2026-12-18, +14 extreme-week reversal 2026-12-17, +14 volume spike 2026-12-16, +14 lead-lag 2026-12-15, +14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
+**Rules tried so far: 482** (+14 credit stress 2026-12-22, +14 dollar breakout 2026-12-21, +14 yield shock 2026-12-20, +14 VIX term structure 2026-12-19, +14 pairs spread 2026-12-18, +14 extreme-week reversal 2026-12-17, +14 volume spike 2026-12-16, +14 lead-lag 2026-12-15, +14 52-week high/low 2026-12-14, +14 lunar 2026-12-13, +14 opex week 2026-12-12, +14 jobs day 2026-12-11, +14 Turnaround Tuesday 2026-12-10, +14 crypto weekday 2026-12-07, +28 NR4/NR7 breakout 2026-12-06, +35 weekday 2026-12-05, +8 loser bounce 2026-12-04, +14 gap follow 2026-12-03, +14 gap fade 2026-12-03, +9 fear spike 2026-12-02, +60 energy residual 2026-11-28, +24 turn of month 2026-11-29, +14 pre-holiday 2026-11-30, +6 roll window 2026-12-01) (oil brain; the tournament adds ~2,930) (study 1: 9, study 2: 14, study 4: 4, study 5: 9, study 6: 4,
 study 7: 7, study 8: 5, study 9: 2, study 10: 3, study 11: 6, study 12: 7, study 13: 4; study 3 re-scored old rules). At this count, a couple of t = 2 results are expected by chance alone.
 
 ## 2026-11-25 Oil DCA study (dca/dca_study.py, dca/dca_neighbours.py, notes in dca/RESEARCH_NOTES.md)
@@ -638,6 +638,15 @@ Trade WITH the gap at the open (gap up -> long, gap down -> short), exit at the 
 - Oil: USO gap-up long -8.6 bp, gap-down short +2.6 bp (t 0.4). No edge either way in oil gaps.
 - Lesson: when BOTH a rule and its mirror lose after costs, the price move is too small for the spread (no edge, just cost).
 - Rules tried: 215.
+
+## 2026-12-22 — Credit stress breakouts (smallwins/credit_stress.py, 14 systems): 0 PASS
+
+- Idea (ACADEMIC: Gilchrist & Zakrajsek 2012; LORE "credit leads equities"): HYG/IEF ratio at a new 20-day low
+  (stress) or high (easing) -> hold 5 days, 7 markets x 2 = 14 systems, seed 151, luck bar t >= 3.38.
+- Best: QQQ long after credit STRESS +81 bp a trade post-2014 (t 2.78, 64% wins, 118 trades; OOS +65, holdout +98);
+  SPY long after stress +54 bp (t 2.15). Neither reaches the 3.38 bar. Oil: nothing (USO long after stress loses).
+- OURS: fifth study in a row where buying US indexes after fear (bad week, VIX inversion, yield drop, credit stress)
+  is the best row but no single signal passes. A pre-registered COMBINED "fear score" test is the next logical step.
 
 ## 2026-12-21 — Dollar breakout days, oil first (smallwins/dollar_breakout.py, 14 systems): 0 PASS, nothing close
 - Idea (ACADEMIC: Lustig, Roussanov & Verdelhan 2011; commodity-dollar link): dollar index at a new 20-day high / low
