@@ -9,44 +9,46 @@
    "risk": 6627.890625,
    "target": 26249.328125,
    "opened": "2026-12-04",
-   "days": 17
+   "days": 18
   },
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-20",
-  "equity": 2019.18
+  "last_day": "2026-12-21",
+  "equity": 2023.47
  },
  "GLD_PULLBACK": {
   "cash": 2000,
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-21",
+  "last_day": "2026-12-22",
   "equity": 2000
  },
  "USO_TURTLE": {
-  "cash": 2000,
-  "open": {
-   "side": -1,
-   "entry": 130.02999877929688,
-   "qty": 2.248705581472472,
-   "stop": 138.92400436401368,
-   "risk": 8.894005584716798,
-   "target": null,
-   "opened": "2026-12-14",
-   "days": 6
-  },
+  "cash": 1972.4982495551596,
+  "open": null,
   "pending": null,
-  "trades": [],
-  "last_day": "2026-12-21",
-  "equity": 1982.21
+  "trades": [
+   {
+    "opened": "2026-12-14",
+    "closed": "2026-12-22",
+    "side": -1,
+    "entry": 130.03,
+    "exit": 142.13,
+    "why": "stop",
+    "pnl": -27.5,
+    "R": -1.38
+   }
+  ],
+  "last_day": "2026-12-22",
+  "equity": 1972.5
  },
  "BTC_BREAKOUT_LONG": {
   "cash": 2000,
   "open": null,
   "pending": null,
   "trades": [],
-  "last_day": "2026-12-20",
+  "last_day": "2026-12-21",
   "equity": 2000
  }
 }
