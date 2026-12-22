@@ -281,3 +281,4 @@ made,session,ticker,rating,side,atr,entry,stop,target,exit,result,R,pct,model
 2026-12-21,,SLV,Sell,SHORT,1.5,,,,,open,,,mistral codestral+ministral14b
 2026-12-21,,LLY,Sell,SHORT,32.5821,,,,,open,,,mistral codestral+ministral14b
 2026-12-21,,NVDA,Buy,LONG,7.6836,,,,,open,,,mistral codestral+ministral14b
+2026-12-21,,AAPL,Sell,SHORT,6.8379,,,,,open,,,mistral codestral+ministral14b
