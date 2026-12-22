@@ -44,21 +44,21 @@
    "strategy": "TradingAgents verdicts (long-only)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 4952.69,
-   "pnl_usd": -47.31,
+   "equity_usd": 4935.41,
+   "pnl_usd": -64.59,
    "position": "Long",
-   "reason": "targets: SPY +1.0, QQQ +1.0; buy-and-hold $5,010",
-   "price_date": "2026-12-21"
+   "reason": "targets: SPY +1.0; buy-and-hold $4,960",
+   "price_date": "2026-12-22"
   },
   {
    "strategy": "TradingAgents verdicts (long/short)",
    "symbol": "SPY QQQ NVDA XLE GLD",
    "start_usd": 5000,
-   "equity_usd": 4882.8,
-   "pnl_usd": -117.2,
+   "equity_usd": 4901.01,
+   "pnl_usd": -98.99,
    "position": "Long",
-   "reason": "targets: SPY +1.0, QQQ +1.0, NVDA -1.0, XLE -1.0, GLD -1.0; buy-and-hold $5,010",
-   "price_date": "2026-12-21"
+   "reason": "targets: SPY +1.0, QQQ -1.0, NVDA -1.0, XLE -1.0, GLD -1.0; buy-and-hold $4,960",
+   "price_date": "2026-12-22"
   }
  ],
  "meta": [
